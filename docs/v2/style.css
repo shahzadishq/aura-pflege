@@ -48,7 +48,6 @@ a{color:var(--blau);text-underline-offset:.2em}
 .schleier{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at var(--mx) var(--my),rgb(0 0 0/.08) 2.6rem,#000 9rem);mask:radial-gradient(circle at var(--mx) var(--my),rgb(0 0 0/.08) 2.6rem,#000 9rem);background:radial-gradient(58% 66% at 18% 47%,rgb(var(--sl)/var(--sa)),rgb(var(--sl)/calc(var(--sa)*.78)) 45%,transparent)}
 .auf{--mx:calc(50% - .16*var(--bw));--my:7.5rem}[data-zeit=morgen] .auf{--mx:calc(50% - .104*var(--bw));--my:8.4rem}[data-zeit=abend] .auf{--mx:calc(50% - .416*var(--bw));--my:calc(100% - .172*var(--bw))}
 :root{--sl:255 255 255;--sa:.7}[data-zeit=morgen]{--sl:255 244 236;--sa:.66}[data-zeit=abend]{--sl:38 18 44;--sa:.64}[data-zeit=nacht]{--sl:4 16 34;--sa:.66}
-.skyline{position:absolute;left:0;bottom:9%;width:100%;height:32%}
 .auf-raster{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;padding-top:4.4rem}
 .auf-text{padding-bottom:21vh;position:relative;z-index:2}
 .auf h1{font-size:clamp(1.9rem,min(3.1vw,7.4vh),3rem);line-height:1.16;letter-spacing:-.03em;text-wrap:wrap}.auf h1>span{display:block}
@@ -78,23 +77,25 @@ a{color:var(--blau);text-underline-offset:.2em}
 
 /* Tour durch den Tag */
 .tour{position:relative;height:100vh;height:100svh;min-height:32rem;overflow:hidden;--t1:#7db9e4;--t2:#cfe5f2;--t3:#ffd7a3;--tt:#0b2c45;background:linear-gradient(var(--t1),var(--t2) 52%,var(--t3) 88%)}
-.tour .gestirn{left:0;top:0;width:7rem;height:7rem;margin:-3.5rem;background:var(--ball,#ff9d4a);box-shadow:0 0 4rem 1rem var(--ball,#ff9d4a),0 0 9rem 4rem rgb(255 190 110/.3)}
-.tour-fern{position:absolute;left:0;bottom:4.6rem;width:150%;height:26%;opacity:.4}.tour-fern .skyline{bottom:0;height:100%;fill:var(--t1)}
+.tour .gestirn{left:0;top:0;width:7rem;height:7rem;margin:-3.5rem;background:radial-gradient(#fffdf6 22%,var(--ball,#ff9d4a) 74%);box-shadow:0 0 4rem 1rem var(--ball,#ff9d4a),0 0 9rem 4rem rgb(255 190 110/.3)}
+.tour-fern{position:absolute;left:0;bottom:5.2rem;opacity:.85;filter:saturate(.8) brightness(calc(1 - .74*var(--licht,0)))}.tour-fern img{height:min(19rem,40vh);width:auto;max-width:none}.tour-fern::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,color-mix(in srgb,var(--t3) 62%,transparent));-webkit-mask:url(../assets/img/haus-stadt.webp) 0 0/100% 100%;mask:url(../assets/img/haus-stadt.webp) 0 0/100% 100%}
 .tour-uhr{position:absolute;z-index:4;right:max(var(--rand),calc(50% - 41rem + var(--rand)));top:1.6rem;display:flex;align-items:center;gap:1rem;color:var(--tt);transition:color .4s;font-weight:700;font-size:clamp(1.5rem,2.4vw,2.2rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .tour-uhr i{display:block;width:clamp(5rem,12vw,11rem);height:.35rem;border-radius:1rem;background:rgb(255 255 255/.5)}.tour-uhr b{display:block;height:100%;width:100%;border-radius:1rem;background:var(--orange);transform-origin:0 50%;scale:0 1}
 .tour-weiter{position:absolute;z-index:4;left:max(var(--rand),calc(50% - 41rem + var(--rand)));top:1.9rem;color:var(--tt);transition:color .4s;font-weight:600;font-size:.92rem}
-.tour-spur{position:absolute;left:0;bottom:4.6rem;display:flex;align-items:flex-end;width:max-content;padding-inline:max(var(--rand),calc(50vw - 41rem + var(--rand))) 8vw}
-.tour-start{width:min(27rem,80vw);margin-right:4rem;align-self:center;color:var(--tinte)}.tour-start h2{font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.1}.tour-start p{margin-top:1rem}
+.tour{--hh:min(25rem,54vh)}.tour-spur{position:absolute;left:0;bottom:4.9rem;display:flex;align-items:flex-end;width:max-content;padding-inline:max(var(--rand),calc(50vw - 41rem + var(--rand))) 8vw}
+.tour-start{width:min(27rem,80vw);margin-right:4rem;margin-bottom:min(20rem,41vh);color:var(--tinte)}.tour-start h2{font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.1}.tour-start p{margin-top:1rem}
 .halt-stelle{display:flex;align-items:flex-end;margin-right:clamp(2rem,5vw,5rem)}
-.haus{height:min(23rem,50vh);width:auto;max-width:none;flex:none;margin-right:-1.2rem}
-.tafel{position:relative;width:min(23rem,80vw);margin-bottom:1.6rem;border-radius:1.2rem;background:#fff;box-shadow:0 1.8rem 3.5rem -1.5rem rgb(6 28 46/.55)}
+.haus{height:calc(var(--hh)*var(--k,1));width:auto;max-width:none;flex:none;margin-right:-3.5rem}
+.tafel{position:relative;z-index:1;width:min(23rem,80vw);margin-bottom:1.6rem;border-radius:1.2rem;background:#fff;box-shadow:0 1.8rem 3.5rem -1.5rem rgb(6 28 46/.55)}
 .tafel::before,.tafel::after{content:"";position:absolute;top:100%;width:.5rem;height:1.6rem;background:#8fa3b2;left:20%}.tafel::after{left:auto;right:20%}
 .tafel-bild{position:relative;height:min(13rem,27vh);overflow:hidden;border-radius:1.2rem 1.2rem 0 0}.tafel-bild img{width:112%;max-width:none;height:100%;object-fit:cover}
 .tafel time{position:absolute;left:1rem;bottom:1rem;padding:.3rem .8rem;border-radius:.5rem;background:var(--tinte);color:#fff;font-weight:700}
 .tafel-text{padding:1.2rem 1.4rem 1.4rem}.tafel-text h3{font-size:1.2rem}.tafel-text p{margin:.45rem 0 .7rem;font-size:.95rem;line-height:1.5;color:var(--grau)}.tafel-text a{font-weight:600}.tafel-text .neu{margin-left:.8rem}
-.strasse{position:absolute;inset:auto 0 0;height:4.6rem;background:#39495a;border-top:.5rem solid #c3ccd3}
-.strasse i{position:absolute;inset:50% 0 auto;height:.3rem;translate:0 -50%;background:repeating-linear-gradient(90deg,#fff 0 3rem,transparent 3rem 6rem);opacity:.8}
-.tour-auto{position:absolute;z-index:3;left:clamp(1rem,9vw,11rem);bottom:1.3rem;width:clamp(9.5rem,15vw,14.5rem)}.tour-auto .kegel{opacity:var(--licht,0)}
+.strasse{position:absolute;inset:auto 0 0;height:4rem;background:#4a4e53 url(../assets/img/asphalt.webp) 0 0/40rem 10rem;box-shadow:inset 0 .5rem .6rem -.4rem rgb(0 0 0/.55)}
+.gehweg{position:absolute;inset:auto 0 4rem;height:1.5rem;background:url(../assets/img/gehweg.webp) 0 0/15rem 1.5rem}
+.strasse::after,.gehweg::after{content:"";position:absolute;inset:0;background:rgb(4 14 28/calc(var(--licht,0)*.62))}
+.strasse i{position:absolute;inset:50% 0 auto;height:.3rem;translate:0 -50%;background:repeating-linear-gradient(90deg,#f3f1ea 0 3rem,transparent 3rem 6rem);opacity:.72}
+.tour-auto{position:absolute;z-index:3;left:clamp(1rem,9vw,11rem);bottom:.9rem;width:clamp(10rem,17vw,16rem)}.tour-auto .kegel{opacity:var(--licht,0)}
 .ruhig .tour{overflow-x:auto}.ruhig .tour-auto,.ruhig .tour-uhr{display:none}
 
 /* Treppe */
@@ -195,8 +196,8 @@ a{color:var(--blau);text-underline-offset:.2em}
 .wahlkarten label{border-radius:.9rem}.wahlkarten .icon{border-radius:.7rem}
 
 .fuss{background:var(--nacht);color:var(--hell);font-size:.95rem}
-.fuss-stadt{position:relative;height:11rem;background:#14466b;overflow:hidden}.fuss-stadt .skyline{bottom:2.4rem;height:7rem;fill:#082437}
-.fuss-stadt .strasse{height:2.6rem;border-top-width:.3rem;background:#1a2b3a;border-color:#3b5368}.fuss-auto{position:absolute;bottom:.5rem;left:60%;width:11rem}
+.fuss-stadt{position:relative;height:max(14rem,18vw);background:#14466b;overflow:hidden}.fuss-fern{position:absolute;left:0;bottom:2.4rem;width:max(100%,68rem);height:auto;max-width:none;filter:brightness(.3) saturate(.7)}
+.fuss-stadt .strasse{height:2.6rem;filter:brightness(.5)}.fuss-auto{position:absolute;bottom:.5rem;left:60%;width:11rem}
 .fuss-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 3rem;padding-block:2.2rem 1rem}.fuss-zeile img{width:8rem;margin-right:auto}
 .fuss nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.fuss a{color:inherit;text-decoration:none}.fuss a:hover{color:#fff;text-decoration:underline}
 .recht{padding-block:.6rem 1.6rem;font-size:.88rem}
@@ -216,7 +217,7 @@ a{color:var(--blau);text-underline-offset:.2em}
   .post-raster,.psyche-raster,.einstieg-raster,.kontakt-raster{grid-template-columns:minmax(0,1fr)}
   .einstieg-bild{height:20rem;min-height:0;margin-inline:calc(var(--rand)*-1)}.einstieg-raster>div:last-child{padding-top:0}
   .stapel{height:24rem;margin-right:.6rem}.stapel li{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.post-text{padding:1.4rem 1.4rem .6rem}.post-seite{border:0;border-top:2px solid var(--himmel);padding:1rem 1.4rem;justify-content:center}.post-seite i{display:none}.marke-post{top:.7rem;width:3.2rem;height:3.7rem}.marke-post img{width:2.1rem}
-  .haus{height:min(13rem,26svh);margin-right:-2.4rem;align-self:flex-end}.halt-stelle{margin-right:2.4rem}.tafel{width:min(19rem,76vw)}.tafel-bild{height:min(14rem,27svh)}.tour-auto{left:1rem}
+  .tour{--hh:min(14rem,29svh)}.haus{margin-right:-2.4rem;align-self:flex-end}.halt-stelle{margin-right:2.4rem}.tafel{width:min(19rem,76vw)}.tafel-bild{height:min(14rem,27svh)}.tour-auto{left:1rem}
   .mond{left:auto;right:1.5rem;top:1.5rem;width:3rem;height:3rem;box-shadow:inset -.9rem -.25rem 0 0 #f3eed9}
   .trichter{min-height:31rem}.feld-paar{grid-template-columns:minmax(0,1fr)}
 }

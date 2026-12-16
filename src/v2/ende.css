@@ -3,8 +3,8 @@
 .wahlkarten label{border-radius:.9rem}.wahlkarten .icon{border-radius:.7rem}
 
 .fuss{background:var(--nacht);color:var(--hell);font-size:.95rem}
-.fuss-stadt{position:relative;height:11rem;background:#14466b;overflow:hidden}.fuss-stadt .skyline{bottom:2.4rem;height:7rem;fill:#082437}
-.fuss-stadt .strasse{height:2.6rem;border-top-width:.3rem;background:#1a2b3a;border-color:#3b5368}.fuss-auto{position:absolute;bottom:.5rem;left:60%;width:11rem}
+.fuss-stadt{position:relative;height:max(14rem,18vw);background:#14466b;overflow:hidden}.fuss-fern{position:absolute;left:0;bottom:2.4rem;width:max(100%,68rem);height:auto;max-width:none;filter:brightness(.3) saturate(.7)}
+.fuss-stadt .strasse{height:2.6rem;filter:brightness(.5)}.fuss-auto{position:absolute;bottom:.5rem;left:60%;width:11rem}
 .fuss-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 3rem;padding-block:2.2rem 1rem}.fuss-zeile img{width:8rem;margin-right:auto}
 .fuss nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.fuss a{color:inherit;text-decoration:none}.fuss a:hover{color:#fff;text-decoration:underline}
 .recht{padding-block:.6rem 1.6rem;font-size:.88rem}
@@ -24,7 +24,7 @@
   .post-raster,.psyche-raster,.einstieg-raster,.kontakt-raster{grid-template-columns:minmax(0,1fr)}
   .einstieg-bild{height:20rem;min-height:0;margin-inline:calc(var(--rand)*-1)}.einstieg-raster>div:last-child{padding-top:0}
   .stapel{height:24rem;margin-right:.6rem}.stapel li{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.post-text{padding:1.4rem 1.4rem .6rem}.post-seite{border:0;border-top:2px solid var(--himmel);padding:1rem 1.4rem;justify-content:center}.post-seite i{display:none}.marke-post{top:.7rem;width:3.2rem;height:3.7rem}.marke-post img{width:2.1rem}
-  .haus{height:min(13rem,26svh);margin-right:-2.4rem;align-self:flex-end}.halt-stelle{margin-right:2.4rem}.tafel{width:min(19rem,76vw)}.tafel-bild{height:min(14rem,27svh)}.tour-auto{left:1rem}
+  .tour{--hh:min(14rem,29svh)}.haus{margin-right:-2.4rem;align-self:flex-end}.halt-stelle{margin-right:2.4rem}.tafel{width:min(19rem,76vw)}.tafel-bild{height:min(14rem,27svh)}.tour-auto{left:1rem}
   .mond{left:auto;right:1.5rem;top:1.5rem;width:3rem;height:3rem;box-shadow:inset -.9rem -.25rem 0 0 #f3eed9}
   .trichter{min-height:31rem}.feld-paar{grid-template-columns:minmax(0,1fr)}
 }

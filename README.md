@@ -37,7 +37,7 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 
 `src/v2/` enthält einen zweiten Entwurf, gebaut nach `docs/v2/`: „Ein Tag mit AURA“. Der Himmel im Einstieg folgt der Uhrzeit in Hannover. Zum Vorführen `?zeit=morgen`, `mittag`, `abend` oder `nacht` an die Adresse hängen. Die Uhrzeiten in der Tour sind Beispiele. Beide Versionen nutzen dieselben Kontaktdaten, Stimmen und dasselbe Formular.
 
-Das Hero-Bild `paar.webp`, alle Bilder `v2-*.webp`, die Straße (`strasse-*.webp`) und das Auto (`auto.webp`, `rad-*.webp`) sind KI-generiert (Kling). Straße und Auto zeigen keinen echten Ort und keinen echten Dienstwagen; das Logo wurde nachträglich aufgesetzt. `strasse-*-vorn.webp` sind Masken ohne Himmel, damit die Sonne hinter den Häusern aufgeht. Die Personen sind nicht real und dürfen nicht als Team oder Klienten bezeichnet werden.
+Das Hero-Bild `paar.webp`, alle Bilder `v2-*.webp`, die Häuser und die Skyline der Tour (`haus-*.webp`), die Straße (`strasse-*.webp`) und das Auto (`auto.webp`, `rad-*.webp`) sind KI-generiert (Kling). Straße und Auto zeigen keinen echten Ort und keinen echten Dienstwagen; das Logo wurde nachträglich aufgesetzt. `strasse-*-vorn.webp` sind Masken ohne Himmel, damit die Sonne hinter den Häusern aufgeht. Die Personen sind nicht real und dürfen nicht als Team oder Klienten bezeichnet werden.
 
 ## Animationen
 

@@ -99,10 +99,10 @@ function szenen() {
     uhr.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
   }
   messe()
-  const fahrt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tour, start: 'top top', end: () => '+=' + strecke() * .9, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: messe },
+  const fahrt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tour, start: 'top top', end: () => '+=' + strecke() * .72, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: messe },
     onUpdate() { himmel(this.progress()) } })
-  fahrt.to(spur, { x: () => -strecke(), duration: 1 }, 0).to('.tour-fern', { x: () => -wurzel.clientWidth * .45, duration: 1 }, 0)
-    .to('.tour .strasse i', { backgroundPositionX: () => -strecke() + 'px', duration: 1 }, 0).to(raeder, { transformOrigin: '50% 50%', rotation: () => strecke() / 18 * 57.3 * .7, duration: 1 }, 0).to('.tour-uhr b', { scaleX: 1, duration: 1 }, 0)
+  fahrt.to(spur, { x: () => -strecke(), duration: 1 }, 0).to('.tour-fern', { x: () => -Math.max(0, $('.tour-fern').offsetWidth - wurzel.clientWidth) * .95, duration: 1 }, 0)
+    .to('.tour .strasse i, .tour .strasse, .gehweg', { backgroundPositionX: () => -strecke() + 'px', duration: 1 }, 0).to(raeder, { transformOrigin: '50% 50%', rotation: () => strecke() / 18 * 57.3 * .7, duration: 1 }, 0).to('.tour-uhr b', { scaleX: 1, duration: 1 }, 0)
   himmel(0)
   $$('.tafel').forEach(t => {
     gsap.from(t, { y: 90, rotation: 5, transformOrigin: '50% 100%', duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: t, containerAnimation: fahrt, start: 'left 96%', toggleActions: 'play none none none' } })

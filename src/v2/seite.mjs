@@ -2,41 +2,29 @@ import { firma, icon, anrufen, bild, leistungen } from '../parts.mjs'
 import { stimmen, team, stern } from '../pages.mjs'
 import { trichter } from '../formular.mjs'
 
-/* Gezeichnete Stadt: jede Station hat ein Haus in der Farbe ihrer Tageszeit */
-const fenster = (x, y, b, h, an, rahmen) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="2" fill="${an ? '#ffd27a' : rahmen}"/><path d="M${x + b / 2} ${y}v${h}M${x} ${y + h * .38}h${b}" stroke="rgb(255 255 255/.55)" stroke-width="2"/>`
-function haus({ b, h, farbe, dach, form = 'giebel', spalten, reihen, licht = [], glas, tuer = true, extra = '' }) {
-  const H = 340, oben = H - h, sp = b / spalten, rh = (h - 62) / reihen
-  const dachweg = { giebel: `M-8 ${oben}L${b / 2} ${oben - b * .34}L${b + 8} ${oben}Z`, walm: `M-8 ${oben}L${b * .14} ${oben - 48}H${b * .86}L${b + 8} ${oben}Z`, flach: `M-6 ${oben - 12}H${b + 6}V${oben}H-6Z` }[form]
-  let f = '', n = 0
-  for (let r = 0; r < reihen; r++) for (let s = 0; s < spalten; s++, n++) f += fenster(sp * s + sp * .24, oben + 20 + rh * r, sp * .52, rh * .62, licht === true || licht.includes?.(n), glas)
-  return `<g><path d="${dachweg}" fill="${dach}"/><rect y="${oben}" width="${b}" height="${h}" fill="${farbe}"/>${f}${tuer ? `<rect x="${b / 2 - 15}" y="${H - 50}" width="30" height="50" rx="3" fill="${dach}"/>` : ''}${extra}</g>`
-}
-const baum = (x, g, f) => `<g transform="translate(${x} 340) scale(${g})"><path d="M0 0V-46" stroke="#5b4a3a" stroke-width="7"/><path d="M0-34C-44-44-42-104 0-128C42-104 44-44 0-34Z" fill="${f}"/></g>`
-const szene = (inhalt, b) => `<svg class="haus" viewBox="-20 0 ${b + 40} 340" aria-hidden="true">${inhalt}</svg>`
-const versetzt = (x, g) => `<g transform="translate(${x} 0)">${g}</g>`
+/* Häuser der Tour: freigestellte KI-Fotos, jede Station im Licht ihrer Tageszeit. Zweiter Wert: Höhe im Verhältnis zueinander */
+const szene = (name, hoehe, b, h) => `<img class="haus" src="../assets/img/haus-${name}.webp" alt="" width="${b}" height="${h}" style="--k:${hoehe}" loading="lazy">`
 
 const stationen = [
   { zeit: '07:00', name: 'Ambulante Tourenpflege', text: leistungen[0].kurz, img: 'v2-zuhause', pos: '50% 8%', alt: 'Pflegerin legt einer Seniorin im Sessel die Strickjacke um', betreff: 'Ambulante Tourenpflege',
-    haus: szene(haus({ b: 190, h: 250, farbe: '#c8694a', dach: '#7d3b2b', spalten: 3, reihen: 4, glas: '#f3d9c0', licht: [4, 8] }) + versetzt(196, haus({ b: 130, h: 200, farbe: '#efd9b8', dach: '#a6553b', form: 'walm', spalten: 2, reihen: 3, glas: '#9fc3d9', licht: [1] })) + baum(350, .9, '#98be25'), 380) },
+    haus: szene('altbau', 1.08, 1393, 760) },
   { zeit: '08:00', name: 'Kita- und Schulbegleitung', text: leistungen[1].kurz, img: 'v2-schule', pos: '50% 18%', alt: 'Schulbegleiterin und Junge arbeiten gemeinsam an einem Heft', betreff: 'Kita- und Schulbegleitung',
-    haus: szene(haus({ b: 330, h: 150, farbe: '#f6e3bd', dach: '#1b6090', form: 'flach', spalten: 6, reihen: 2, glas: '#8fc1df', extra: '<rect x="130" y="130" width="70" height="60" fill="#f6e3bd"/><path d="M122 132L165 96L208 132Z" fill="#1b6090"/><circle cx="165" cy="158" r="17" fill="#fff"/><path d="M165 158V147M165 158h8" stroke="#0b2c45" stroke-width="3" stroke-linecap="round"/>' }) + baum(365, .75, '#86ab1c'), 390) },
+    haus: szene('schule', 0.88, 1655, 620) },
   { zeit: '10:00', name: 'Medizinische Schulbegleitung', text: 'Kinder und Jugendliche mit chronischer Erkrankung oder Behinderung kommen sicher durch den Schultag.', img: 'v2-schulflur', pos: '50% 34%', alt: 'Pfleger hockt im Schulflur neben einem Mädchen im Rollstuhl, beide lachen', betreff: 'Kita- und Schulbegleitung',
-    haus: szene(baum(20, .8, '#98be25') + versetzt(50, haus({ b: 230, h: 130, farbe: '#ffffff', dach: '#ec7327', form: 'walm', spalten: 4, reihen: 1, glas: '#8fc1df' })) + baum(310, 1, '#86ab1c'), 340) },
+    haus: szene('schulhaus', 0.76, 1832, 540) },
   { zeit: '12:00', name: 'Gesundheitsberatung', text: 'Fachkundiger Rat zu Vorbeugung, Gesundheit und Wohlbefinden. Am Telefon, im Büro oder bei Ihnen.', img: 'v2-beratung', pos: '50% 24%', alt: 'Pflegefachkraft berät eine Seniorin am Küchentisch', betreff: 'Etwas anderes',
-    haus: szene(haus({ b: 210, h: 220, farbe: '#ffffff', dach: '#0f3d5e', form: 'flach', spalten: 4, reihen: 3, glas: '#9ccbe6', extra: '<rect x="45" y="270" width="120" height="0" fill="none"/>' }) + '<rect x="58" y="92" width="94" height="22" rx="4" fill="#1b6090"/><text x="105" y="108" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" fill="#fff">AURA</text>' + versetzt(216, haus({ b: 120, h: 170, farbe: '#d9744f', dach: '#8a3f2a', spalten: 2, reihen: 2, glas: '#f3d9c0' })), 340) },
+    haus: szene('buero', 1.0, 890, 740) },
   { zeit: '15:00', name: 'Seniorenbetreuung', text: 'Persönliche Begleitung für ein aktives und selbstbestimmtes Leben im Alter. Im Gespräch, beim Spaziergang, im Alltag.', img: 'v2-spaziergang', pos: '50% 34%', alt: 'Pflegerin und Senior im Rollstuhl lachen zusammen im Park', betreff: 'Ambulante Tourenpflege',
-    haus: szene(baum(40, 1.5, '#86ab1c') + baum(130, 1.1, '#98be25') + '<path d="M170 300h90M170 316h90M182 300v40M248 300v40M170 282h90" stroke="#7a4a2e" stroke-width="7" stroke-linecap="round"/>' + baum(310, 1.7, '#7a9e16') + baum(390, 1.2, '#98be25'), 420) },
+    haus: szene('park', 0.94, 1576, 640) },
   { zeit: '18:00', name: 'Ambulante psychiatrische Pflege', text: leistungen[3].kurz, img: 'v2-gespraech', pos: '50% 22%', alt: 'Zwei Frauen im vertrauten Gespräch, abends im Wohnzimmer', betreff: 'Ambulante psychiatrische Pflege', neu: true,
-    haus: szene(haus({ b: 150, h: 215, farbe: '#a9553f', dach: '#5c2a26', spalten: 2, reihen: 3, glas: '#5d6b8a', licht: [0, 3] }) + versetzt(156, haus({ b: 190, h: 265, farbe: '#d69a6e', dach: '#6d3430', form: 'walm', spalten: 3, reihen: 4, glas: '#6d7896', licht: [1, 5, 6, 9] })), 350) },
+    haus: szene('abend', 1.12, 1532, 800) },
   { zeit: '22:00', name: 'Intensivpflege zu Hause', text: leistungen[2].kurz, img: 'v2-intensiv', pos: '50% 26%', alt: 'Pfleger sitzt nachts am Bett und hält die Hand eines älteren Mannes', betreff: 'Intensivpflege zu Hause',
-    haus: szene(baum(20, 1, '#1c4a3c') + versetzt(60, haus({ b: 210, h: 190, farbe: '#24486a', dach: '#0a2136', spalten: 3, reihen: 2, glas: '#163450', licht: [1] })) + baum(320, 1.2, '#1c4a3c'), 350) }
+    haus: szene('nacht', 0.94, 1103, 680) }
 ]
 
 // Foto-Auto (KI-Bild, Logo nachträglich auf die Türen gesetzt). Die Felgen liegen einzeln darüber und drehen sich
 const auto = `<span class="auto" aria-hidden="true"><img src="../assets/img/auto.webp" alt="" width="1100" height="429"><img class="rad rad-h" src="../assets/img/rad-hinten.webp" alt=""><img class="rad rad-v" src="../assets/img/rad-vorn.webp" alt=""><i class="kegel"></i></span>`
 
-// Stadtsilhouette mit Rathauskuppel und Türmen
-const skyline = `<svg class="skyline" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200V128h44V96l26-22 26 22v40h52V88h64v40h30V70l12-50 12 50v60h56v-26h74v34h44V92l34-28 34 28v46h60V110h52v28h36v-40h26V74c0-34 22-52 42-58V2h6v14c20 6 42 24 42 58v24h26v40h44v-30h66v26h40V84l30-26 30 26v54h70v-34h58v34h30V62l10-44 10 44v76h52V98h70v38h44V90l32-26 32 26v46h56v-28h60v30h40v62Z"/></svg>`
 const pause = `<button type="button" class="ruhe" aria-label="Animationen anhalten"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p-halt" d="M7 4.500v11M13 4.500v11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="p-los" d="M6.500 4v12l9.500-6Z" fill="currentColor"/></svg></button>`
 
 export const seiteV2 = root => `<!doctype html>
@@ -90,14 +78,14 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
 
 <section class="tour" id="tour" aria-labelledby="tour-t">
   <div class="tour-himmel"><i class="sterne-feld"></i><i class="gestirn"></i></div>
-  <div class="tour-fern">${skyline}</div>
+  <div class="tour-fern"><img src="../assets/img/haus-stadt.webp" alt="" width="2233" height="329" loading="lazy"></div>
   <div class="tour-uhr" aria-hidden="true"><span data-uhr>07:00</span><i><b></b></i></div>
   <a class="tour-weiter" href="#ablauf">Tour überspringen</a>
   <div class="tour-spur">
     <div class="tour-start"><h2 id="tour-t">Ein Tag unterwegs mit AURA</h2><p>Sieben Stationen, sieben Arten zu helfen. Die Uhrzeiten sind nur ein Beispiel: Wir kommen, wenn Sie uns brauchen.</p></div>
     ${stationen.map(s => `<article class="halt-stelle">${s.haus}<div class="tafel"><div class="tafel-bild">${bild(root, s.img, s.alt, s.pos, 'loading="lazy"')}<time>${s.zeit}</time></div><div class="tafel-text"><h3>${s.name}</h3><p>${s.text}</p><a href="#nachricht">Beratung anfragen<span class="nv"> zu ${s.name}</span></a>${s.neu ? '<span class="neu">Neu bei AURA</span>' : ''}</div></div></article>`).join('')}
   </div>
-  <div class="strasse"><i></i></div>
+  <div class="gehweg"></div><div class="strasse"><i></i></div>
   <div class="tour-auto">${auto}</div>
 </section>
 
@@ -143,7 +131,7 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
 </section>
 </main>
 <footer class="fuss">
-  <div class="fuss-stadt">${skyline}<div class="strasse"><i></i></div><div class="fuss-auto">${auto}</div></div>
+  <div class="fuss-stadt"><img class="fuss-fern" src="../assets/img/haus-stadt.webp" alt="" width="2233" height="329" loading="lazy"><div class="strasse"><i></i></div><div class="fuss-auto">${auto}</div></div>
   <div class="r fuss-zeile"><img src="${root}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy">
     <nav aria-label="Fußzeile"><a href="#tour">Leistungen</a><a href="#ueber">Über uns</a><a href="#karriere">Karriere</a><a href="#nachricht">Kontakt</a></nav>
     <nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>
