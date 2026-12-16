@@ -32,20 +32,9 @@ const stationen = [
     haus: szene(baum(20, 1, '#1c4a3c') + versetzt(60, haus({ b: 210, h: 190, farbe: '#24486a', dach: '#0a2136', spalten: 3, reihen: 2, glas: '#163450', licht: [1] })) + baum(320, 1.2, '#1c4a3c'), 350) }
 ]
 
-const auto = `<svg class="auto" viewBox="0 0 260 112" aria-hidden="true">
-  <ellipse cx="130" cy="106" rx="118" ry="5" fill="rgb(6 28 46/.25)"/>
-  <path d="M14 86C9 86 7 81 8 74L12 60C14 54 20 51 30 49L60 44C71 28 88 17 110 15H150C173 15 188 24 204 41L233 48C245 51 251 59 251 71L250 80C249 84 246 86 241 86Z" fill="#fff"/>
-  <path d="M14 86C9 86 7 81 8 74L9 70H251L250 80C249 84 246 86 241 86Z" fill="#dfe8ef"/>
-  <path d="M73 43C82 31 94 24 110 23H121V44ZM129 23H150C168 23 180 31 191 43L129 44Z" fill="#23475f"/><path d="M129 23H140L133 44H129ZM96 27L88 43H80C85 35 90 30 96 27Z" fill="#4d7892"/>
-  <path d="M125 46V84M72 46C68 58 69 74 74 84" stroke="#c4d2dd" stroke-width="2" fill="none"/><path d="M132 54h11" stroke="#9fb3c2" stroke-width="3" stroke-linecap="round"/>
-  <path d="M238 55l11 5v7l-9-3Z" fill="#ffd98a"/><path d="M10 64l8-3v9H9Z" fill="#d9452f"/>
-  <path d="M30 79H222" stroke="#1b6090" stroke-width="3"/><path d="M96 79H160" stroke="#ec7327" stroke-width="3"/>
-  <image href="../assets/img/favicon.svg" x="82" y="46" width="36" height="29"/>
-  ${[58, 202].map(x => `<g transform="translate(${x} 87)"><circle r="18.5" fill="#12222f"/><g class="rad"><circle r="11" fill="#c9d5de"/><path d="M0-10V10M-9.500-3.500L9.500 3.500M-6 8L6-8" stroke="#70838f" stroke-width="2.500"/></g></g>`).join('')}
-  <path class="kegel" d="M250 62L420 38V104L250 70Z" fill="url(#strahl)"/><defs><linearGradient id="strahl"><stop stop-color="#ffe6a6" stop-opacity=".75"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></linearGradient></defs>
-</svg>`
+// Foto-Auto (KI-Bild, Logo nachträglich auf die Türen gesetzt). Die Felgen liegen einzeln darüber und drehen sich
+const auto = `<span class="auto" aria-hidden="true"><img src="../assets/img/auto.webp" alt="" width="1100" height="429"><img class="rad rad-h" src="../assets/img/rad-hinten.webp" alt=""><img class="rad rad-v" src="../assets/img/rad-vorn.webp" alt=""><i class="kegel"></i></span>`
 
-const huegel = (d, klasse) => `<svg class="huegel ${klasse}" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`
 // Stadtsilhouette mit Rathauskuppel und Türmen
 const skyline = `<svg class="skyline" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200V128h44V96l26-22 26 22v40h52V88h64v40h30V70l12-50 12 50v60h56v-26h74v34h44V92l34-28 34 28v46h60V110h52v28h36v-40h26V74c0-34 22-52 42-58V2h6v14c20 6 42 24 42 58v24h26v40h44v-30h66v26h40V84l30-26 30 26v54h70v-34h58v34h30V62l10-44 10 44v76h52V98h70v38h44V90l32-26 32 26v46h56v-28h60v30h40v62Z"/></svg>`
 const pause = `<button type="button" class="ruhe" aria-label="Animationen anhalten"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p-halt" d="M7 4.500v11M13 4.500v11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="p-los" d="M6.500 4v12l9.500-6Z" fill="currentColor"/></svg></button>`
@@ -75,8 +64,7 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
 <main id="inhalt">
 
 <section class="auf" id="oben">
-  <div class="himmel"><i class="sterne-feld"></i><i class="gestirn"></i><i class="wolke w1"></i><i class="wolke w2"></i><i class="wolke w3"></i></div>
-  ${skyline}${huegel('M0 130C220 40 420 60 660 110S1180 190 1600 70V220H0Z', 'h1')}
+  <div class="buehne"><i class="foto"></i><i class="gestirn"></i><i class="foto foto-vorn"></i></div><i class="schleier"></i>
   <div class="r auf-raster">
     <div class="auf-text">
       <h1><span><em data-gruss>Guten Tag</em>, Hannover.</span> <span data-zusatz>Wir sind schon unterwegs.</span></h1>
@@ -85,7 +73,6 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
     </div>
     <img class="paar" src="${root}assets/img/paar.webp" alt="Pflegerin und Klient im Rollstuhl lächeln in die Kamera" fetchpriority="high">
   </div>
-  ${huegel('M0 120C300 190 520 60 860 90S1360 170 1600 110V220H0Z', 'h2')}
   <div class="auf-auto">${auto}</div>
   ${pause}
 </section>

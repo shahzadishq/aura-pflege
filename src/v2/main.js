@@ -57,14 +57,22 @@ const ZEITEN = [7, 7, 8, 10, 12, 15, 18, 22]
 function szenen() {
   // Sonnenaufgang beim Laden, das Auto fährt vor
   const t = gsap.timeline({ defaults: { ease: 'power3.out' } })
-  t.from('.himmel .gestirn', { y: innerHeight * .65, scale: .7, duration: 2.4 }, 0)
-    .from('.auf .skyline', { yPercent: 70, duration: 1.8 }, .1).from('.auf .h1', { yPercent: 60, duration: 1.8 }, .2).from('.auf .h2', { yPercent: 80, duration: 1.8 }, .3)
+  // Morgens und mittags geht die Sonne hinter den Häusern auf, abends sinkt sie, nachts steigt der Mond
+  const abend = document.documentElement.dataset.zeit === 'abend'
+  // Sie steigt im freien Himmel links und zieht dann nach rechts; der Textschleier bleibt um sie herum offen
+  const auf = $('.auf'), sonne = $('.buehne .gestirn'), offen = () => {
+    const r = sonne.getBoundingClientRect(), a = auf.getBoundingClientRect()
+    auf.style.setProperty('--mx', r.left + r.width / 2 - a.left + 'px'); auf.style.setProperty('--my', r.top + r.height / 2 - a.top + 'px')
+  }
+  const dauer = abend ? 4 : 5.2, mobil = innerWidth < 700
+  gsap.from(sonne, { top: abend ? '36%' : mobil ? '62%' : '57%', duration: dauer, ease: abend ? 'sine.inOut' : 'power1.out', delay: .25, onUpdate: offen, onComplete() { auf.style.removeProperty('--mx'); auf.style.removeProperty('--my'); gsap.set(sonne, { clearProps: 'top,left,transform' }) } })
+  gsap.from(sonne, { left: abend ? '15%' : mobil ? '30%' : '18.8%', scale: abend ? 1 : 1.2, duration: dauer, ease: abend ? 'sine.inOut' : 'power2.in', delay: .25 })
+  t.from('.buehne', { scale: 1.06, transformOrigin: '50% 100%', duration: 3.2, ease: 'power2.out' }, 0)
     .from('.paar', { y: 130, opacity: 0, duration: 1.6 }, .5)
     .from('.auf h1 > span', { y: 46, opacity: 0, duration: 1.1, stagger: .16 }, .5).from('.auf-text > p', { y: 30, opacity: 0, duration: 1, stagger: .12 }, .9)
     .from('.auf-auto', { x: -innerWidth * .5, duration: 2.8, ease: 'power2.out' }, .7).fromTo('.auf-auto .rad', { rotation: -1100, transformOrigin: '50% 50%' }, { rotation: 0, duration: 2.8, ease: 'power2.out' }, .7)
-  gsap.to('.w1', { x: 90, duration: 24, yoyo: true, repeat: -1, ease: 'sine.inOut' }); gsap.to('.w2', { x: -110, duration: 30, yoyo: true, repeat: -1, ease: 'sine.inOut' })
   const weg = { ease: 'none', scrollTrigger: { trigger: '.auf', start: 'top top', end: 'bottom top', scrub: true } }
-  gsap.to('.himmel', { yPercent: 22, ...weg }); gsap.to('.auf-raster', { yPercent: 9, ...weg })
+  gsap.to('.buehne', { yPercent: 10, ...weg }); gsap.to('.auf-raster', { yPercent: 9, ...weg })
 
   // Überschriften
   $$('main h2').forEach(h => { if (!h.closest('.tour')) gsap.from(h, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }) })

@@ -1,10 +1,10 @@
 @font-face{font-family:Montserrat;src:url(../assets/fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--tinte:#0b2c45;--tief:#0f3d5e;--blau:#1b6090;--himmel:#e3eef6;--orange:#ec7327;--blatt:#98be25;--grau:#45607a;--nacht:#061c2e;--hell:#bcd3e4;--weiss:#fff;
   --titel:Montserrat,"Trebuchet MS",sans-serif;--text:var(--titel);--ab:clamp(3.5rem,6.5vw,6rem);--rand:clamp(1.25rem,4vw,3.5rem)}
-[data-zeit=morgen]{--s1:#7db9e4;--s2:#cfe5f2;--s3:#ffd7a3;--sonne:#ff9d4a;--schrift:var(--tinte);--hang1:#b5cf6a;--hang2:#98be25;--stadt:#9dbdd2}
-[data-zeit=mittag]{--s1:#5fb0e6;--s2:#a8d6f1;--s3:#eaf6fc;--sonne:#ffd25e;--schrift:var(--tinte);--hang1:#b9d46c;--hang2:#8fb41f;--stadt:#93bedb}
-[data-zeit=abend]{--s1:#23527d;--s2:#cf7a5d;--s3:#ffc078;--sonne:#ff8433;--schrift:#fff;--hang1:#7d8f38;--hang2:#55701a;--stadt:#8d5560}
-[data-zeit=nacht]{--s1:#04131f;--s2:#0b2d48;--s3:#1d5580;--sonne:#f3eed9;--schrift:#fff;--hang1:#174637;--hang2:#0e3327;--stadt:#0a2438}
+[data-zeit=morgen]{--s1:#7db9e4;--s2:#cfe5f2;--s3:#ffd7a3;--sonne:#ff9d4a;--schrift:var(--tinte)}
+[data-zeit=mittag]{--s1:#5fb0e6;--s2:#a8d6f1;--s3:#eaf6fc;--sonne:#ffd25e;--schrift:var(--tinte)}
+[data-zeit=abend]{--s1:#23527d;--s2:#cf7a5d;--s3:#ffc078;--sonne:#ff8433;--schrift:#fff}
+[data-zeit=nacht]{--s1:#04131f;--s2:#0b2d48;--s3:#1d5580;--sonne:#f3eed9;--schrift:#fff}
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:100%;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}html.ruhig{scroll-behavior:auto}
 html,body,main{overflow-x:clip}
@@ -32,25 +32,36 @@ a{color:var(--blau);text-underline-offset:.2em}
 
 /* Einstieg */
 .auf{position:relative;height:100vh;height:100svh;min-height:34rem;overflow:hidden;color:var(--schrift);background:linear-gradient(var(--s1),var(--s2) 48%,var(--s3) 82%)}
-.himmel,.tour-himmel{position:absolute;inset:0}
+.tour-himmel{position:absolute;inset:0}
 .gestirn{position:absolute;border-radius:50%;background:var(--sonne);box-shadow:0 0 5rem 1.5rem color-mix(in srgb,var(--sonne) 70%,transparent),0 0 14rem 7rem color-mix(in srgb,var(--sonne) 34%,transparent)}
-.himmel .gestirn{width:min(27rem,48vh);aspect-ratio:1;right:max(8vw,calc(50% - 33rem));top:19%}
 .sterne-feld{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 82% 52%,#fff,transparent),radial-gradient(1px 1px at 38% 66%,#fff,transparent),radial-gradient(1px 1px at 8% 78%,#fff,transparent);background-size:19rem 15rem,13rem 17rem,23rem 19rem,11rem 13rem,17rem 11rem}
-[data-zeit=nacht] .himmel .sterne-feld,.kontakt .sterne-feld{opacity:.8}
-.wolke{position:absolute;width:15rem;height:3.4rem;border-radius:9rem;background:#fff;opacity:.75;filter:blur(.5px)}
-.wolke::before,.wolke::after{content:"";position:absolute;border-radius:50%;background:#fff}.wolke::before{width:6rem;height:6rem;left:2.6rem;bottom:.6rem}.wolke::after{width:4.6rem;height:4.6rem;right:2.8rem;bottom:.9rem}
-.w1{left:44%;top:20%;scale:.8}.w2{left:78%;top:42%;scale:.55}.w3{left:-4%;top:56%;scale:.65;opacity:.5}
-[data-zeit=abend] .wolke{background:#ffd9bd;opacity:.35}[data-zeit=abend] .wolke::before,[data-zeit=abend] .wolke::after{background:#ffd9bd}[data-zeit=nacht] .wolke{display:none}
-.skyline{position:absolute;left:0;bottom:9%;width:100%;height:32%;fill:var(--stadt)}
-.huegel{position:absolute;left:-2%;bottom:0;width:104%;max-width:none}.h1{height:34%;fill:var(--hang1)}.h2{height:20%;fill:var(--hang2)}
-.auf-raster{position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding-top:4.4rem}
+.kontakt .sterne-feld{opacity:.8}
+/* Bühne: Foto, Gestirn und davor noch einmal das Foto ohne Himmel. So geht die Sonne hinter Dächern und Bäumen auf */
+.auf{--bw:max(104vw,192svh)}.buehne{position:absolute;left:50%;bottom:0;width:var(--bw);aspect-ratio:16/9;translate:-50% 11%}
+.foto{position:absolute;inset:0;background:var(--foto) center/100% 100%}.foto-vorn{-webkit-mask:var(--vorn) center/100% 100%;mask:var(--vorn) center/100% 100%}
+[data-zeit=morgen]{--foto:url(../assets/img/strasse-morgen.webp);--vorn:url(../assets/img/strasse-morgen-vorn.webp);--sx:39.6%;--sy:calc(89% - 100svh + 8.4rem);--sd:6.4%}
+[data-zeit=mittag]{--foto:url(../assets/img/strasse-mittag.webp);--vorn:url(../assets/img/strasse-mittag-vorn.webp);--sx:34%;--sy:calc(89% - 100svh + 7.6rem);--sd:4.6%}
+[data-zeit=abend]{--foto:url(../assets/img/strasse-abend.webp);--vorn:url(../assets/img/strasse-abend-vorn.webp);--sx:8.4%;--sy:58.4%;--sd:4.2%}
+[data-zeit=nacht]{--foto:url(../assets/img/strasse-nacht.webp);--vorn:url(../assets/img/strasse-nacht-vorn.webp);--sx:34%;--sy:calc(89% - 100svh + 7.4rem);--sd:3.7%}
+.buehne .gestirn{left:var(--sx);top:var(--sy);width:var(--sd);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(#fff 35%,var(--sonne));box-shadow:0 0 2.5rem .8rem color-mix(in srgb,var(--sonne) 85%,#fff),0 0 9rem 4rem color-mix(in srgb,var(--sonne) 55%,transparent),0 0 22rem 11rem color-mix(in srgb,var(--sonne) 28%,transparent)}
+[data-zeit=nacht] .buehne .gestirn{background:radial-gradient(circle at 34% 36%,#fffdf2 20%,#e6e2cf 60%,#cfcbb8);box-shadow:0 0 1.6rem .3rem rgb(243 238 217/.45),0 0 9rem 4rem rgb(170 200 235/.2)}
+.schleier{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at var(--mx) var(--my),rgb(0 0 0/.08) 2.6rem,#000 9rem);mask:radial-gradient(circle at var(--mx) var(--my),rgb(0 0 0/.08) 2.6rem,#000 9rem);background:radial-gradient(58% 66% at 18% 47%,rgb(var(--sl)/var(--sa)),rgb(var(--sl)/calc(var(--sa)*.78)) 45%,transparent)}
+.auf{--mx:calc(50% - .16*var(--bw));--my:7.5rem}[data-zeit=morgen] .auf{--mx:calc(50% - .104*var(--bw));--my:8.4rem}[data-zeit=abend] .auf{--mx:calc(50% - .416*var(--bw));--my:calc(100% - .172*var(--bw))}
+:root{--sl:255 255 255;--sa:.7}[data-zeit=morgen]{--sl:255 244 236;--sa:.66}[data-zeit=abend]{--sl:38 18 44;--sa:.64}[data-zeit=nacht]{--sl:4 16 34;--sa:.66}
+.skyline{position:absolute;left:0;bottom:9%;width:100%;height:32%}
+.auf-raster{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;padding-top:4.4rem}
 .auf-text{padding-bottom:21vh;position:relative;z-index:2}
-.auf h1{font-size:clamp(1.9rem,min(3.1vw,7.4vh),3.3rem);line-height:1.16;letter-spacing:-.03em;text-wrap:wrap}.auf h1>span{display:block}
+.auf h1{font-size:clamp(1.9rem,min(3.1vw,7.4vh),3rem);line-height:1.16;letter-spacing:-.03em;text-wrap:wrap}.auf h1>span{display:block}
+[data-zeit=abend] .auf-text :is(h1,p:not([class])),[data-zeit=nacht] .auf-text :is(h1,p:not([class])){text-shadow:0 1px 1.1rem rgb(10 8 24/.55)}
 .auf-text>p{margin-top:1.2rem;max-width:33em;font-size:1.08rem}
 .paar-knoepfe{display:flex;flex-wrap:wrap;gap:.8rem}
 .paar{align-self:end;justify-self:center;height:min(78vh,47rem);width:auto;max-width:none}
-.auf-auto{position:absolute;left:max(var(--rand),calc(50% - 41rem + var(--rand)));bottom:5%;width:clamp(9rem,15vw,14rem)}
-.auto{width:100%;overflow:visible}.kegel{opacity:0}
+.auf-auto{position:absolute;left:max(var(--rand),calc(50% - 41rem + var(--rand)));bottom:4%;width:clamp(11rem,22vw,21rem)}
+.auto{position:relative;display:block}.auto>img:first-child{position:relative;width:100%}.auto::before{content:"";position:absolute;left:1%;right:1%;bottom:-5%;height:15%;background:radial-gradient(closest-side,rgb(5 12 20/.85),rgb(5 12 20/.6) 60%,transparent)}
+.rad{position:absolute;width:12.26%;max-width:none}.rad-h{left:10%;top:63.7%}.rad-v{left:74.16%;top:64.2%}
+.kegel{position:absolute;left:94%;top:38%;width:85%;height:62%;background:linear-gradient(90deg,rgb(255 238 200/.6),rgb(255 230 170/.16) 50%,transparent);clip-path:polygon(0 16%,100% 0,100% 100%,0 30%);opacity:0}
+[data-zeit=abend] .auf-auto .auto>img{filter:brightness(.86) sepia(.16) saturate(1.1)}[data-zeit=nacht] .auf-auto .auto>img{filter:brightness(.66)}
+[data-zeit=abend] .paar{filter:brightness(.95) sepia(.1) saturate(1.06)}[data-zeit=nacht] .paar{filter:brightness(.82)}
 [data-zeit=nacht] .auf-auto .kegel,[data-zeit=abend] .auf-auto .kegel,.fuss .kegel{opacity:1}
 .ruhe{position:absolute;right:1.4rem;bottom:1.4rem;z-index:5;display:grid;place-items:center;width:3rem;height:3rem;border:0;border-radius:.8rem;background:rgb(255 255 255/.85);color:var(--tinte);cursor:pointer}.ruhe svg{width:1.2rem}.p-los,.ruhig .p-halt{display:none}.ruhig .p-los{display:block}
 
@@ -83,7 +94,7 @@ a{color:var(--blau);text-underline-offset:.2em}
 .tafel-text{padding:1.2rem 1.4rem 1.4rem}.tafel-text h3{font-size:1.2rem}.tafel-text p{margin:.45rem 0 .7rem;font-size:.95rem;line-height:1.5;color:var(--grau)}.tafel-text a{font-weight:600}.tafel-text .neu{margin-left:.8rem}
 .strasse{position:absolute;inset:auto 0 0;height:4.6rem;background:#39495a;border-top:.5rem solid #c3ccd3}
 .strasse i{position:absolute;inset:50% 0 auto;height:.3rem;translate:0 -50%;background:repeating-linear-gradient(90deg,#fff 0 3rem,transparent 3rem 6rem);opacity:.8}
-.tour-auto{position:absolute;z-index:3;left:clamp(1rem,9vw,11rem);bottom:1.3rem;width:clamp(8.5rem,13vw,12.5rem)}.tour-auto .kegel{opacity:var(--licht,0)}
+.tour-auto{position:absolute;z-index:3;left:clamp(1rem,9vw,11rem);bottom:1.3rem;width:clamp(9.5rem,15vw,14.5rem)}.tour-auto .kegel{opacity:var(--licht,0)}
 .ruhig .tour{overflow-x:auto}.ruhig .tour-auto,.ruhig .tour-uhr{display:none}
 
 /* Treppe */
@@ -185,7 +196,7 @@ a{color:var(--blau);text-underline-offset:.2em}
 
 .fuss{background:var(--nacht);color:var(--hell);font-size:.95rem}
 .fuss-stadt{position:relative;height:11rem;background:#14466b;overflow:hidden}.fuss-stadt .skyline{bottom:2.4rem;height:7rem;fill:#082437}
-.fuss-stadt .strasse{height:2.6rem;border-top-width:.3rem;background:#1a2b3a;border-color:#3b5368}.fuss-auto{position:absolute;bottom:.5rem;left:62%;width:8.5rem}
+.fuss-stadt .strasse{height:2.6rem;border-top-width:.3rem;background:#1a2b3a;border-color:#3b5368}.fuss-auto{position:absolute;bottom:.5rem;left:60%;width:11rem}
 .fuss-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 3rem;padding-block:2.2rem 1rem}.fuss-zeile img{width:8rem;margin-right:auto}
 .fuss nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.fuss a{color:inherit;text-decoration:none}.fuss a:hover{color:#fff;text-decoration:underline}
 .recht{padding-block:.6rem 1.6rem;font-size:.88rem}
@@ -200,7 +211,7 @@ a{color:var(--blau);text-underline-offset:.2em}
   .leiste-zeile{min-height:3.9rem}.marke img{width:6.4rem}.leiste .knopf span{display:none}.leiste .knopf{min-height:2.9rem;padding:.6rem .9rem;order:2}.leiste .knopf .icon{width:1.4rem;height:1.4rem}
   .auf-raster{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:5.2rem;height:100%}
   .auf-text{padding:0}.auf h1{font-size:clamp(1.45rem,6.7vw,2.1rem)}.auf-text>p{font-size:.98rem;margin-top:.8rem}.paar-knoepfe .knopf{flex:1 1 auto;padding-inline:.9rem}
-  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(13rem,100svh - 24.5rem))}.himmel .gestirn{width:15rem;top:auto;bottom:24%;right:2%}.auf-auto{width:8rem;bottom:3%;left:1rem}.w1{left:-10%;top:52%}
+  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(13rem,100svh - 24.5rem))}.buehne{translate:-36% 4%}.buehne .gestirn{width:5.6rem;top:calc(96% - 100svh + 10rem);left:35%}[data-zeit=nacht] .buehne .gestirn{width:3rem;top:calc(96% - 100svh + 5.7rem);left:43%}[data-zeit=abend] .buehne .gestirn{width:3.4rem;top:57%;left:29%}.auf.auf.auf{--mx:calc(50% - .01*var(--bw));--my:10rem}html:is([data-zeit=abend],[data-zeit=nacht]) .auf.auf{--mx:-20rem}.schleier{background:linear-gradient(rgb(var(--sl)/var(--sa)) 42%,transparent 72%)}.auf-auto{width:9.5rem;bottom:2.5%;left:.8rem}
   .ruhe{right:.8rem;bottom:.8rem}.k-zahl{padding:1.2rem 1rem;font-size:.93rem}.k-text,.k-gruende{padding:1.4rem}
   .post-raster,.psyche-raster,.einstieg-raster,.kontakt-raster{grid-template-columns:minmax(0,1fr)}
   .einstieg-bild{height:20rem;min-height:0;margin-inline:calc(var(--rand)*-1)}.einstieg-raster>div:last-child{padding-top:0}
