@@ -200,7 +200,7 @@ a{color:var(--blau);text-underline-offset:.2em}
   .leiste-zeile{min-height:3.9rem}.marke img{width:6.4rem}.leiste .knopf span{display:none}.leiste .knopf{min-height:2.9rem;padding:.6rem .9rem;order:2}.leiste .knopf .icon{width:1.4rem;height:1.4rem}
   .auf-raster{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:5.2rem;height:100%}
   .auf-text{padding:0}.auf h1{font-size:clamp(1.45rem,6.7vw,2.1rem)}.auf-text>p{font-size:.98rem;margin-top:.8rem}.paar-knoepfe .knopf{flex:1 1 auto;padding-inline:.9rem}
-  .paar{position:absolute;bottom:0;right:-8%;height:min(50svh,27rem)}.himmel .gestirn{width:15rem;top:auto;bottom:24%;right:2%}.auf-auto{width:8rem;bottom:3%;left:1rem}.w1{left:-10%;top:52%}
+  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(13rem,100svh - 24.5rem))}.himmel .gestirn{width:15rem;top:auto;bottom:24%;right:2%}.auf-auto{width:8rem;bottom:3%;left:1rem}.w1{left:-10%;top:52%}
   .ruhe{right:.8rem;bottom:.8rem}.k-zahl{padding:1.2rem 1rem;font-size:.93rem}.k-text,.k-gruende{padding:1.4rem}
   .post-raster,.psyche-raster,.einstieg-raster,.kontakt-raster{grid-template-columns:minmax(0,1fr)}
   .einstieg-bild{height:20rem;min-height:0;margin-inline:calc(var(--rand)*-1)}.einstieg-raster>div:last-child{padding-top:0}
