@@ -87,6 +87,19 @@
   </dl>
 </section>
 
+<section class="willkommen" aria-labelledby="willkommen-t">
+  <div class="rahmen willkommen-raster">
+    <span class="schale schale-breit"><img src="./assets/img/spaziergang.webp" alt="Pflegerin hält lächelnd die Hand eines älteren Herrn" style="object-position:50% 40%" loading="lazy"></span>
+    <div>
+      <h2 id="willkommen-t">Ihre Lebensqualität steht im Mittelpunkt</h2>
+      <p>Wir begleiten Sie und Ihre Angehörigen mit Herz und Fachwissen. Unser Ziel ist, dass Sie sich sicher und geborgen fühlen. <a href="./ueber-uns/index.html">Mehr über uns</a></p>
+      <dl class="gruende">
+        <div><dt>Persönliche Betreuung</dt><dd>Gemeinsam mit Ihnen entwickeln wir ein Pflegekonzept, das zu Ihrem Leben passt.</dd></div><div><dt>Professionelle Versorgung</dt><dd>Ein erfahrenes Team versorgt Sie zuverlässig und sorgfältig.</dd></div><div><dt>Faire Preise</dt><dd>Fair kalkuliert und auf Ihr Budget abgestimmt, ohne Abstriche bei der Qualität.</dd></div><div><dt>Qualifizierte Fachkräfte</dt><dd>Menschen mit Wissen, Erfahrung und Herz an Ihrer Seite.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="leistungen" aria-labelledby="leistungen-t">
   <div class="rahmen">
     <h2 id="leistungen-t">Was wir für Sie tun</h2>
@@ -113,7 +126,11 @@
         <div class="karte-bild"><img src="./assets/img/gespraech.webp" alt="Zwei Frauen im ruhigen Gespräch in einem hellen Raum" style="object-position:4% 50%" loading="lazy"></div>
       </article></li>
     </ul>
-    <p class="ausserdem gross">Außerdem beraten wir Sie zu Gesundheit und Vorbeugung, betreuen ältere Menschen im Alltag und helfen bei Anträgen. <a href="./kontakt/index.html">Fragen Sie uns einfach.</a></p>
+    <ul class="weitere" aria-label="Weitere Leistungen">
+      <li><h3>Seniorenbetreuung</h3><p>Persönliche Begleitung für ein aktives und selbstbestimmtes Leben im Alter.</p></li>
+      <li><h3>Medizinische Schulbegleitung</h3><p>Kinder und Jugendliche mit chronischer Erkrankung oder Behinderung kommen sicher durch den Schultag.</p></li>
+      <li><h3>Gesundheitsberatung</h3><p>Fachkundiger Rat zu Vorbeugung, Gesundheit und Wohlbefinden.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -171,16 +188,38 @@
 </section>
 
 <section class="stimmen" aria-labelledby="stimmen-t">
-  <div class="rahmen stimmen-raster">
-    <h2 id="stimmen-t" class="nur-vorlesen">Was Klienten und Angehörige sagen</h2>
-    <figure class="stimme-gross"><blockquote data-worte>„Termine werden eingehalten, auf Wünsche wird eingegangen. Hier stimmt einfach alles!“</blockquote><figcaption>Markus Wobben auf Google</figcaption></figure>
-    <div class="stimmen-klein">
-      <figure><blockquote>„Super fair und verständnisvoll mit guter Pflegeleistung. […] Mama war sehr zufrieden!“</blockquote><figcaption>P. S. auf Google</figcaption></figure>
-      <figure><blockquote>„Kompetente Beratung. Zuverlässig und sehr freundlich.“</blockquote><figcaption>Der Stieber auf Google</figcaption></figure>
-      <a class="textlink" href="https://www.google.com/maps/search/?api=1&query=AURA+Pflegedienst+Sokelantstra%C3%9Fe+5+30165+Hannover" rel="noopener">Alle Bewertungen bei Google lesen</a>
+  <div class="rahmen stimmen-kopf">
+    <div><h2 id="stimmen-t">Das sagen Klienten und Mitarbeitende</h2>
+    <p>Eine Auswahl aus 33 Google-Bewertungen und Stimmen aus unserem Team. <a href="https://www.google.com/maps/search/?api=1&query=AURA+Pflegedienst+Sokelantstra%C3%9Fe+5+30165+Hannover" rel="noopener">Alle Bewertungen bei Google</a></p></div>
+    <div class="blaettern"><button type="button" data-blatt="-1" aria-label="Vorherige Stimmen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.500 4-6 6 6 6"/></svg></button><button type="button" data-blatt="1" aria-label="Weitere Stimmen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button></div>
+  </div>
+  <ul class="stimmen-band" tabindex="0" aria-label="Stimmen, seitlich scrollbar">
+    <li><figure><blockquote>Absolute Empfehlung! Die Mitarbeiter arbeiten professionell, nehmen sich Zeit und kümmern sich nicht nur um die Pflege, sondern auch um das Wohlbefinden. […]</blockquote><figcaption><span class="initial" aria-hidden="true">M</span><span><b>Markus Wobben</b>Google-Bewertung</span></figcaption></figure></li><li class="team-stimme"><figure><blockquote>Die Weiterbildungsmöglichkeiten bei AURA sind großartig! Ich konnte mein Wissen erweitern und fühle mich bestens unterstützt. […]</blockquote><figcaption><span class="initial" aria-hidden="true">L</span><span><b>Lena S.</b>Pflegeassistentin bei AURA</span></figcaption></figure></li><li><figure><blockquote>Von Herzen zu empfehlen! Man fühlt sich sehr gut aufgehoben. Effizient, lösungsorientiert, schnell und ehrliche Hilfe. DANKE</blockquote><figcaption><span class="initial" aria-hidden="true">S</span><span><b>SeGi KiDi</b>Google-Bewertung</span></figcaption></figure></li><li><figure><blockquote>Super fair und verständnisvoll mit guter Pflegeleistung. […] Mama war sehr zufrieden!</blockquote><figcaption><span class="initial" aria-hidden="true">P</span><span><b>P. S.</b>Google-Bewertung</span></figcaption></figure></li><li class="team-stimme"><figure><blockquote>Dank AURA fühle ich mich endlich wertgeschätzt in meinem Job. Die flexible Dienstplanung und das freundliche Team machen den Arbeitsalltag umso schöner. […]</blockquote><figcaption><span class="initial" aria-hidden="true">J</span><span><b>Jonas K.</b>Krankenpfleger bei AURA</span></figcaption></figure></li><li><figure><blockquote>Kompetente Beratung. Zuverlässig und sehr freundlich. Sehr weiter zu empfehlen!!</blockquote><figcaption><span class="initial" aria-hidden="true">D</span><span><b>Der Stieber</b>Google-Bewertung</span></figcaption></figure></li><li><figure><blockquote>Bin sehr zufrieden, nettes Personal, immer freundlich.</blockquote><figcaption><span class="initial" aria-hidden="true">G</span><span><b>Georgios Andronis</b>Google-Bewertung</span></figcaption></figure></li><li class="team-stimme"><figure><blockquote>[…] AURA bietet mir nicht nur faire Bezahlung, sondern auch ein Umfeld, in dem ich mich wohlfühle.</blockquote><figcaption><span class="initial" aria-hidden="true">S</span><span><b>Sofia M.</b>Pflegekraft bei AURA</span></figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="neues" aria-labelledby="neues-t">
+  <div class="rahmen neues-raster">
+    <div>
+      <span class="neu">Neu in unserem Angebot</span>
+      <h2 id="neues-t">Ambulante psychiatrische Pflege</h2>
+      <p>Für mehr Würde und Stabilität im Leben. Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
+      <p class="aktionen"><a class="knopf" href="./ambulante-psychiatrische-pflege/index.html">Mehr erfahren</a></p>
+      <div class="direkt">
+<div class="halt halt-klein">
+  <div class="halt-bild"><img src="./assets/img/janiszewski.webp" alt="Porträt von Maxim Janiszewski" style="object-position:50% 20%" loading="lazy"></div>
+  <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <g class="griff griff-l"><path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/></g>
+    <g class="griff griff-r"><path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/></g>
+  </svg>
+</div><p><b>Maxim Janiszewski</b>Fachbereichsleitung Psychiatrie<br><a href="tel:+4915115343724">0151&nbsp;15343724</a></p></div>
     </div>
+    <dl class="gruende">
+      <div><dt>Hilfe in akuten Krisen</dt><dd>Mit Krisenrufbereitschaft, wenn es schnell gehen muss.</dd></div><div><dt>Sinnvolle Tagesstruktur</dt><dd>Schritt für Schritt ein Alltag, der trägt.</dd></div><div><dt>Umgang mit Medikamenten</dt><dd>Unterstützung bei Einnahme, Überblick und Fragen.</dd></div><div><dt>Begleitung zu Terminen</dt><dd>Zur Behandlung oder zum Amt. Sie gehen nicht allein.</dd></div>
+    </dl>
   </div>
 </section>
+
 
 <section class="arbeit" aria-labelledby="arbeit-t">
   <div class="rahmen arbeit-raster">
@@ -213,6 +252,7 @@
           <option>Ambulante Tourenpflege</option><option>Kita- und Schulbegleitung</option><option>Intensivpflege zu Hause</option><option>Ambulante psychiatrische Pflege</option><option>Bewerbung</option><option>Etwas anderes</option>
         </select></div>
       <div class="feld"><label for="f-text">Ihre Nachricht <span>(freiwillig)</span></label><textarea id="f-text" name="Nachricht" rows="4"></textarea></div>
+      <label class="falle" aria-hidden="true">Bitte leer lassen<input name="_honey" tabindex="-1" autocomplete="off"></label>
       <button class="knopf" type="submit">E-Mail vorbereiten</button>
       <p class="hinweis" data-status role="status">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Vertrauliche Gesundheitsangaben besprechen Sie bitte lieber am Telefon.</p>
     </form>

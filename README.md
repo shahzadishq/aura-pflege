@@ -27,7 +27,7 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 ## Vor dem Livegang
 
 - **Fotos:** Die Bilder in `docs/assets/img/` sind Arbeitsfassungen von der bisherigen Website. Bitte durch die Originale in voller Auflösung ersetzen, gleiche Dateinamen.
-- **Formular:** Öffnet derzeit das E-Mail-Programm. Für direkten Versand in `src/main.js` an einen Dienst anschließen.
+- **Formular:** Öffnet derzeit das E-Mail-Programm mit einer Nachricht an info@aura-pflegedienst.com. Für direkten Versand die Adresse eines Formulardienstes in `src/parts.mjs` bei `firma.formular` eintragen. Vor dem Livebetrieb klären: Auftragsverarbeitungsvertrag und Eintrag in der Datenschutzerklärung, da auch Gesundheitsangaben ankommen können.
 - **Rechtliches:** Impressum, Datenschutz und Barrierefreiheit verlinken auf die bestehende Website. Diese Seiten müssen vor einem Umzug der Domain übernommen werden.
 - **Texte:** Auf Basis der bisherigen Website neu formuliert. Bitte fachlich prüfen.
 

@@ -1,6 +1,9 @@
 export const firma = {
   tel: '0511 899 491 00', telHref: 'tel:+4951189949100',
   mail: 'info@aura-pflegedienst.com',
+  // Empfänger-Adresse eines Formulardienstes, z. B. https://formsubmit.co/ajax/ADRESSE.
+  // Leer: Das Formular öffnet stattdessen das E-Mail-Programm mit fertiger Nachricht an firma.mail.
+  formular: '',
   strasse: 'Sokelantstraße 5', ort: '30165 Hannover',
   zeiten: 'Montag bis Freitag, 8 bis 16 Uhr',
   karte: 'https://www.google.com/maps/search/?api=1&query=AURA+Pflegedienst+Sokelantstra%C3%9Fe+5+30165+Hannover'
@@ -69,7 +72,7 @@ export const kontakt = (root, anliegen = '', solo = false) => `
       </dl>
       <p class="notfall">Bei Lebensgefahr wählen Sie bitte sofort den Notruf <a href="tel:112">112</a>.</p>
     </div>
-    <form class="formular" data-mailto="${firma.mail}" action="mailto:${firma.mail}" method="post" enctype="text/plain" novalidate>
+    <form class="formular" data-mailto="${firma.mail}"${firma.formular ? ` data-ziel="${firma.formular}"` : ''} action="mailto:${firma.mail}" method="post" enctype="text/plain" novalidate>
       <div class="feld"><label for="f-name">Ihr Name</label><input id="f-name" name="Name" autocomplete="name" required></div>
       <div class="feld"><label for="f-tel">Telefon für den Rückruf</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
       <div class="feld"><label for="f-thema">Worum geht es?</label>
@@ -77,8 +80,9 @@ export const kontakt = (root, anliegen = '', solo = false) => `
           ${['Ambulante Tourenpflege', 'Kita- und Schulbegleitung', 'Intensivpflege zu Hause', 'Ambulante psychiatrische Pflege', 'Bewerbung', 'Etwas anderes'].map(t => `<option${t === anliegen ? ' selected' : ''}>${t}</option>`).join('')}
         </select></div>
       <div class="feld"><label for="f-text">Ihre Nachricht <span>(freiwillig)</span></label><textarea id="f-text" name="Nachricht" rows="4"></textarea></div>
-      <button class="knopf" type="submit">E-Mail vorbereiten</button>
-      <p class="hinweis" data-status role="status">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Vertrauliche Gesundheitsangaben besprechen Sie bitte lieber am Telefon.</p>
+      <label class="falle" aria-hidden="true">Bitte leer lassen<input name="_honey" tabindex="-1" autocomplete="off"></label>
+      <button class="knopf" type="submit">${firma.formular ? 'Nachricht senden' : 'E-Mail vorbereiten'}</button>
+      <p class="hinweis" data-status role="status">${firma.formular ? 'Wir melden uns während der Bürozeiten bei Ihnen.' : 'Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht.'} Vertrauliche Gesundheitsangaben besprechen Sie bitte lieber am Telefon.</p>
     </form>
   </div>
 </section>`

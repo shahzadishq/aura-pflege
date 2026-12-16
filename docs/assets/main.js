@@ -69,7 +69,7 @@ function auswahl() {
 function formulare() {
   $$('form[data-mailto]').forEach(form => {
     const status = $('[data-status]', form)
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault()
       let erstes
       $$('[required]', form).forEach(f => {
@@ -82,7 +82,23 @@ function formulare() {
         status.classList.add('fehler'); erstes.focus(); return
       }
       status.classList.remove('fehler')
-      const d = new FormData(form), text = [...d].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')
+      const d = new FormData(form)
+      if (d.get('_honey')) return
+      d.delete('_honey')
+      if (form.dataset.ziel) {
+        const knopf = $('button[type=submit]', form)
+        knopf.disabled = true; status.textContent = 'Ihre Nachricht wird gesendet …'
+        try {
+          const a = await fetch(form.dataset.ziel, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(d), _subject: 'Website-Anfrage: ' + d.get('Anliegen'), _template: 'table' }) })
+          const r = await a.json()
+          if (!a.ok || String(r.success) !== 'true') throw new Error(r.message)
+          form.reset(); status.textContent = 'Danke, Ihre Nachricht ist bei uns angekommen. Wir rufen Sie während der Bürozeiten zurück.'
+        } catch {
+          status.classList.add('fehler'); status.textContent = 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: 0511 899 491 00.'
+        }
+        knopf.disabled = false; return
+      }
+      const text = [...d].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')
       status.textContent = 'Ihre E-Mail ist vorbereitet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Hat sich nichts geöffnet? Dann rufen Sie uns an: 0511 899 491 00.'
       location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Anfrage: ' + d.get('Anliegen'))}&body=${encodeURIComponent(text)}`
     })
@@ -303,15 +319,16 @@ function szenen() {
   $$('.aufgaben dl > div').forEach(d => gsap.fromTo(d, { opacity: .22, x: 24 }, { opacity: 1, x: 0, ease: 'none', scrollTrigger: { trigger: d, start: 'top 88%', end: 'top 58%', scrub: true } }))
   $$('.stellen li').forEach(d => gsap.from(d, { y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: d, start: 'top 90%', once: true } }))
 
-  $$('.einschub .schale').forEach(s => {
+  $$('.einschub .schale, .willkommen .schale').forEach(s => {
     gsap.from(s, { clipPath: 'inset(45% 22% 45% 22% round 20rem)', ease: 'none', scrollTrigger: { trigger: s, start: 'top 95%', end: 'top 35%', scrub: true } })
     gsap.fromTo($('img', s), { scale: 1.3 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } })
   })
 
-  const zitat = $('.stimmen [data-worte]')
-  if (zitat) {
-    gsap.fromTo(SplitText.create(zitat, { type: 'words', aria: 'none' }).words, { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: zitat, start: 'top 78%', end: 'bottom 48%', scrub: true } })
-    gsap.from('.stimmen-klein > *', { y: 60, opacity: 0, duration: 1, stagger: .15, ease: 'power3.out', scrollTrigger: { trigger: '.stimmen-klein', start: 'top 82%', once: true } })
+  if ($('.stimmen-band')) gsap.from('.stimmen-band li', { x: 140, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.stimmen-band', start: 'top 85%', once: true } })
+  $$('.gruende, .weitere').forEach(g => gsap.from(g.children, { y: 34, opacity: 0, duration: .8, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 86%', once: true } }))
+  if ($('.direkt')) {
+    const t = gsap.timeline({ scrollTrigger: { trigger: '.direkt', start: 'top 92%', once: true }, defaults: { duration: 1.2, ease: 'power3.out', svgOrigin: '300 300' } })
+    t.from('.direkt .hand-l', { rotation: 110, opacity: 0 }, 0).from('.direkt .hand-r', { rotation: -110, opacity: 0 }, 0)
   }
 
   if ($('.arbeit')) {
@@ -321,6 +338,12 @@ function szenen() {
   gsap.from('.formular', { y: 110, rotation: 2.5, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '.formular', start: 'top 95%', once: true } })
   gsap.from('.riese span', { yPercent: 105, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.riese', start: 'top bottom', end: 'bottom bottom', scrub: .4 } })
 }
+
+// Stimmen blättern
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-blatt]'), band = $('.stimmen-band')
+  if (k) band.scrollBy({ left: k.dataset.blatt * (band.children[1].offsetLeft - band.children[0].offsetLeft), behavior: bewegt ? 'smooth' : 'instant' })
+})
 
 // Kopfzeile weicht beim Lesen und kommt beim Zurückscrollen wieder
 let zuletzt = 0

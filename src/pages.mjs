@@ -8,6 +8,18 @@ const team = [
 ]
 const teamListe = (root, nur) => `<ul class="team">${team.filter(t => !nur || nur.includes(t[0])).map(([i, n, r, p]) => `<li>${halt(bild(root, i, `Porträt von ${n}`, p, 'loading="lazy"'), 'halt-klein')}<h3>${n}</h3><p>${r}</p></li>`).join('')}</ul>`
 
+// Wörtliche Zitate von der bisherigen Website, Kürzungen mit […]. Ohne Rolle = Google-Bewertung.
+const stimmen = [
+  ['Absolute Empfehlung! Die Mitarbeiter arbeiten professionell, nehmen sich Zeit und kümmern sich nicht nur um die Pflege, sondern auch um das Wohlbefinden. […]', 'Markus Wobben'],
+  ['Die Weiterbildungsmöglichkeiten bei AURA sind großartig! Ich konnte mein Wissen erweitern und fühle mich bestens unterstützt. […]', 'Lena S.', 'Pflegeassistentin'],
+  ['Von Herzen zu empfehlen! Man fühlt sich sehr gut aufgehoben. Effizient, lösungsorientiert, schnell und ehrliche Hilfe. DANKE', 'SeGi KiDi'],
+  ['Super fair und verständnisvoll mit guter Pflegeleistung. […] Mama war sehr zufrieden!', 'P. S.'],
+  ['Dank AURA fühle ich mich endlich wertgeschätzt in meinem Job. Die flexible Dienstplanung und das freundliche Team machen den Arbeitsalltag umso schöner. […]', 'Jonas K.', 'Krankenpfleger'],
+  ['Kompetente Beratung. Zuverlässig und sehr freundlich. Sehr weiter zu empfehlen!!', 'Der Stieber'],
+  ['Bin sehr zufrieden, nettes Personal, immer freundlich.', 'Georgios Andronis'],
+  ['[…] AURA bietet mir nicht nur faire Bezahlung, sondern auch ein Umfeld, in dem ich mich wohlfühle.', 'Sofia M.', 'Pflegekraft']
+]
+
 // Erste Auswahl im Kopfbereich: für wen wird Hilfe gesucht?
 const lagen = [
   { id: 'zuhause', wahl: 'Für mich oder meine Eltern', titel: '<span>Zu Hause bleiben.</span> <span>Wir kommen vorbei.</span>', text: 'Wir pflegen, versorgen und helfen im Haushalt, dort wo das Leben vertraut ist. Ihr ambulanter Pflegedienst in Hannover.', slug: 'ambulante-tourenpflege', link: 'Mehr zur Tourenpflege', img: 'zuhause', alt: 'Pflegerin und Seniorin schauen gemeinsam ein Fotoalbum an', pos: '22% 50%' },
@@ -52,6 +64,19 @@ const start = {
   </dl>
 </section>
 
+<section class="willkommen" aria-labelledby="willkommen-t">
+  <div class="rahmen willkommen-raster">
+    <span class="schale schale-breit">${bild(root, 'spaziergang', 'Pflegerin hält lächelnd die Hand eines älteren Herrn', '50% 40%', 'loading="lazy"')}</span>
+    <div>
+      <h2 id="willkommen-t">Ihre Lebensqualität steht im Mittelpunkt</h2>
+      <p>Wir begleiten Sie und Ihre Angehörigen mit Herz und Fachwissen. Unser Ziel ist, dass Sie sich sicher und geborgen fühlen. <a href="${href('ueber-uns')}">Mehr über uns</a></p>
+      <dl class="gruende">
+        ${[['Persönliche Betreuung', 'Gemeinsam mit Ihnen entwickeln wir ein Pflegekonzept, das zu Ihrem Leben passt.'], ['Professionelle Versorgung', 'Ein erfahrenes Team versorgt Sie zuverlässig und sorgfältig.'], ['Faire Preise', 'Fair kalkuliert und auf Ihr Budget abgestimmt, ohne Abstriche bei der Qualität.'], ['Qualifizierte Fachkräfte', 'Menschen mit Wissen, Erfahrung und Herz an Ihrer Seite.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="leistungen" aria-labelledby="leistungen-t">
   <div class="rahmen">
     <h2 id="leistungen-t">Was wir für Sie tun</h2>
@@ -63,7 +88,11 @@ const start = {
         <div class="karte-bild">${bild(root, l.img, l.alt, l.pos, 'loading="lazy"')}</div>
       </article></li>`).join('')}
     </ul>
-    <p class="ausserdem gross">Außerdem beraten wir Sie zu Gesundheit und Vorbeugung, betreuen ältere Menschen im Alltag und helfen bei Anträgen. <a href="${href('kontakt')}">Fragen Sie uns einfach.</a></p>
+    <ul class="weitere" aria-label="Weitere Leistungen">
+      <li><h3>Seniorenbetreuung</h3><p>Persönliche Begleitung für ein aktives und selbstbestimmtes Leben im Alter.</p></li>
+      <li><h3>Medizinische Schulbegleitung</h3><p>Kinder und Jugendliche mit chronischer Erkrankung oder Behinderung kommen sicher durch den Schultag.</p></li>
+      <li><h3>Gesundheitsberatung</h3><p>Fachkundiger Rat zu Vorbeugung, Gesundheit und Wohlbefinden.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -78,16 +107,31 @@ ${ablauf()}
 </section>
 
 <section class="stimmen" aria-labelledby="stimmen-t">
-  <div class="rahmen stimmen-raster">
-    <h2 id="stimmen-t" class="nur-vorlesen">Was Klienten und Angehörige sagen</h2>
-    <figure class="stimme-gross"><blockquote data-worte>„Termine werden eingehalten, auf Wünsche wird eingegangen. Hier stimmt einfach alles!“</blockquote><figcaption>Markus Wobben auf Google</figcaption></figure>
-    <div class="stimmen-klein">
-      <figure><blockquote>„Super fair und verständnisvoll mit guter Pflegeleistung. […] Mama war sehr zufrieden!“</blockquote><figcaption>P. S. auf Google</figcaption></figure>
-      <figure><blockquote>„Kompetente Beratung. Zuverlässig und sehr freundlich.“</blockquote><figcaption>Der Stieber auf Google</figcaption></figure>
-      <a class="textlink" href="${firma.karte}" rel="noopener">Alle Bewertungen bei Google lesen</a>
+  <div class="rahmen stimmen-kopf">
+    <div><h2 id="stimmen-t">Das sagen Klienten und Mitarbeitende</h2>
+    <p>Eine Auswahl aus 33 Google-Bewertungen und Stimmen aus unserem Team. <a href="${firma.karte}" rel="noopener">Alle Bewertungen bei Google</a></p></div>
+    <div class="blaettern"><button type="button" data-blatt="-1" aria-label="Vorherige Stimmen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.500 4-6 6 6 6"/></svg></button><button type="button" data-blatt="1" aria-label="Weitere Stimmen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button></div>
+  </div>
+  <ul class="stimmen-band" tabindex="0" aria-label="Stimmen, seitlich scrollbar">
+    ${stimmen.map(([text, name, rolle]) => `<li${rolle ? ' class="team-stimme"' : ''}><figure><blockquote>${text}</blockquote><figcaption><span class="initial" aria-hidden="true">${name[0]}</span><span><b>${name}</b>${rolle ? rolle + ' bei AURA' : 'Google-Bewertung'}</span></figcaption></figure></li>`).join('')}
+  </ul>
+</section>
+
+<section class="neues" aria-labelledby="neues-t">
+  <div class="rahmen neues-raster">
+    <div>
+      <span class="neu">Neu in unserem Angebot</span>
+      <h2 id="neues-t">Ambulante psychiatrische Pflege</h2>
+      <p>Für mehr Würde und Stabilität im Leben. Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
+      <p class="aktionen"><a class="knopf" href="${href('ambulante-psychiatrische-pflege')}">Mehr erfahren</a></p>
+      <div class="direkt">${halt(bild(root, 'janiszewski', 'Porträt von Maxim Janiszewski', '50% 20%', 'loading="lazy"'), 'halt-klein')}<p><b>Maxim Janiszewski</b>Fachbereichsleitung Psychiatrie<br><a href="tel:+4915115343724">0151&nbsp;15343724</a></p></div>
     </div>
+    <dl class="gruende">
+      ${[['Hilfe in akuten Krisen', 'Mit Krisenrufbereitschaft, wenn es schnell gehen muss.'], ['Sinnvolle Tagesstruktur', 'Schritt für Schritt ein Alltag, der trägt.'], ['Umgang mit Medikamenten', 'Unterstützung bei Einnahme, Überblick und Fragen.'], ['Begleitung zu Terminen', 'Zur Behandlung oder zum Amt. Sie gehen nicht allein.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+    </dl>
   </div>
 </section>
+
 
 <section class="arbeit" aria-labelledby="arbeit-t">
   <div class="rahmen arbeit-raster">
