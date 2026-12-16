@@ -37,6 +37,8 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 
 `src/v2/` enthält einen zweiten Entwurf, gebaut nach `docs/v2/`: „Ein Tag mit AURA“. Der Himmel im Einstieg folgt der Uhrzeit in Hannover. Zum Vorführen `?zeit=morgen`, `mittag`, `abend` oder `nacht` an die Adresse hängen. Die Uhrzeiten in der Tour sind Beispiele. Beide Versionen nutzen dieselben Kontaktdaten, Stimmen und dasselbe Formular.
 
+Das Hero-Bild `paar.webp` ist KI-generiert (Kling). Die Personen sind nicht real und dürfen nicht als Team oder Klienten bezeichnet werden.
+
 ## Animationen
 
 GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher können Animationen über den Knopf unten rechts im Einstieg anhalten und fortsetzen. Wer im Betriebssystem reduzierte Bewegung eingestellt hat, sieht die ruhige Fassung automatisch.
