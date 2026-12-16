@@ -16,19 +16,19 @@ const szene = (inhalt, b) => `<svg class="haus" viewBox="-20 0 ${b + 40} 340" ar
 const versetzt = (x, g) => `<g transform="translate(${x} 0)">${g}</g>`
 
 const stationen = [
-  { zeit: '07:00', name: 'Ambulante Tourenpflege', text: leistungen[0].kurz, img: 'zuhause', pos: '30% 40%', alt: 'Pflegerin und Seniorin schauen gemeinsam ein Fotoalbum an', betreff: 'Ambulante Tourenpflege',
+  { zeit: '07:00', name: 'Ambulante Tourenpflege', text: leistungen[0].kurz, img: 'v2-zuhause', pos: '50% 8%', alt: 'Pflegerin legt einer Seniorin im Sessel die Strickjacke um', betreff: 'Ambulante Tourenpflege',
     haus: szene(haus({ b: 190, h: 250, farbe: '#c8694a', dach: '#7d3b2b', spalten: 3, reihen: 4, glas: '#f3d9c0', licht: [4, 8] }) + versetzt(196, haus({ b: 130, h: 200, farbe: '#efd9b8', dach: '#a6553b', form: 'walm', spalten: 2, reihen: 3, glas: '#9fc3d9', licht: [1] })) + baum(350, .9, '#98be25'), 380) },
-  { zeit: '08:00', name: 'Kita- und Schulbegleitung', text: leistungen[1].kurz, img: 'schule', pos: '50% 40%', alt: 'Begleiterin und Schulkind packen gemeinsam eine Brotdose', betreff: 'Kita- und Schulbegleitung',
+  { zeit: '08:00', name: 'Kita- und Schulbegleitung', text: leistungen[1].kurz, img: 'v2-schule', pos: '50% 18%', alt: 'Schulbegleiterin und Junge arbeiten gemeinsam an einem Heft', betreff: 'Kita- und Schulbegleitung',
     haus: szene(haus({ b: 330, h: 150, farbe: '#f6e3bd', dach: '#1b6090', form: 'flach', spalten: 6, reihen: 2, glas: '#8fc1df', extra: '<rect x="130" y="130" width="70" height="60" fill="#f6e3bd"/><path d="M122 132L165 96L208 132Z" fill="#1b6090"/><circle cx="165" cy="158" r="17" fill="#fff"/><path d="M165 158V147M165 158h8" stroke="#0b2c45" stroke-width="3" stroke-linecap="round"/>' }) + baum(365, .75, '#86ab1c'), 390) },
-  { zeit: '10:00', name: 'Medizinische Schulbegleitung', text: 'Kinder und Jugendliche mit chronischer Erkrankung oder Behinderung kommen sicher durch den Schultag.', img: 'hausaufgaben', pos: '50% 20%', alt: 'Schulkind schreibt, eine Begleiterin hilft ihm dabei', betreff: 'Kita- und Schulbegleitung',
+  { zeit: '10:00', name: 'Medizinische Schulbegleitung', text: 'Kinder und Jugendliche mit chronischer Erkrankung oder Behinderung kommen sicher durch den Schultag.', img: 'v2-schulflur', pos: '50% 34%', alt: 'Pfleger hockt im Schulflur neben einem Mädchen im Rollstuhl, beide lachen', betreff: 'Kita- und Schulbegleitung',
     haus: szene(baum(20, .8, '#98be25') + versetzt(50, haus({ b: 230, h: 130, farbe: '#ffffff', dach: '#ec7327', form: 'walm', spalten: 4, reihen: 1, glas: '#8fc1df' })) + baum(310, 1, '#86ab1c'), 340) },
-  { zeit: '12:00', name: 'Gesundheitsberatung', text: 'Fachkundiger Rat zu Vorbeugung, Gesundheit und Wohlbefinden. Am Telefon, im Büro oder bei Ihnen.', img: 'vertrauen', pos: '45% 25%', alt: 'Pflegefachkraft umarmt einen lächelnden älteren Mann', betreff: 'Etwas anderes',
+  { zeit: '12:00', name: 'Gesundheitsberatung', text: 'Fachkundiger Rat zu Vorbeugung, Gesundheit und Wohlbefinden. Am Telefon, im Büro oder bei Ihnen.', img: 'v2-beratung', pos: '50% 24%', alt: 'Pflegefachkraft berät eine Seniorin am Küchentisch', betreff: 'Etwas anderes',
     haus: szene(haus({ b: 210, h: 220, farbe: '#ffffff', dach: '#0f3d5e', form: 'flach', spalten: 4, reihen: 3, glas: '#9ccbe6', extra: '<rect x="45" y="270" width="120" height="0" fill="none"/>' }) + '<rect x="58" y="92" width="94" height="22" rx="4" fill="#1b6090"/><text x="105" y="108" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" fill="#fff">AURA</text>' + versetzt(216, haus({ b: 120, h: 170, farbe: '#d9744f', dach: '#8a3f2a', spalten: 2, reihen: 2, glas: '#f3d9c0' })), 340) },
-  { zeit: '15:00', name: 'Seniorenbetreuung', text: 'Persönliche Begleitung für ein aktives und selbstbestimmtes Leben im Alter. Im Gespräch, beim Spaziergang, im Alltag.', img: 'spaziergang', pos: '52% 30%', alt: 'Pflegerin hält lächelnd die Hand eines älteren Herrn', betreff: 'Ambulante Tourenpflege',
+  { zeit: '15:00', name: 'Seniorenbetreuung', text: 'Persönliche Begleitung für ein aktives und selbstbestimmtes Leben im Alter. Im Gespräch, beim Spaziergang, im Alltag.', img: 'v2-spaziergang', pos: '50% 34%', alt: 'Pflegerin und Senior im Rollstuhl lachen zusammen im Park', betreff: 'Ambulante Tourenpflege',
     haus: szene(baum(40, 1.5, '#86ab1c') + baum(130, 1.1, '#98be25') + '<path d="M170 300h90M170 316h90M182 300v40M248 300v40M170 282h90" stroke="#7a4a2e" stroke-width="7" stroke-linecap="round"/>' + baum(310, 1.7, '#7a9e16') + baum(390, 1.2, '#98be25'), 420) },
-  { zeit: '18:00', name: 'Ambulante psychiatrische Pflege', text: leistungen[3].kurz, img: 'gespraech', pos: '4% 50%', alt: 'Zwei Frauen im ruhigen Gespräch in einem hellen Raum', betreff: 'Ambulante psychiatrische Pflege', neu: true,
+  { zeit: '18:00', name: 'Ambulante psychiatrische Pflege', text: leistungen[3].kurz, img: 'v2-gespraech', pos: '50% 22%', alt: 'Zwei Frauen im vertrauten Gespräch, abends im Wohnzimmer', betreff: 'Ambulante psychiatrische Pflege', neu: true,
     haus: szene(haus({ b: 150, h: 215, farbe: '#a9553f', dach: '#5c2a26', spalten: 2, reihen: 3, glas: '#5d6b8a', licht: [0, 3] }) + versetzt(156, haus({ b: 190, h: 265, farbe: '#d69a6e', dach: '#6d3430', form: 'walm', spalten: 3, reihen: 4, glas: '#6d7896', licht: [1, 5, 6, 9] })), 350) },
-  { zeit: '22:00', name: 'Intensivpflege zu Hause', text: leistungen[2].kurz, img: 'intensiv', pos: '50% 45%', alt: 'Pflegefachkraft legt einem Mann im Rollstuhl die Hand auf die Schulter', betreff: 'Intensivpflege zu Hause',
+  { zeit: '22:00', name: 'Intensivpflege zu Hause', text: leistungen[2].kurz, img: 'v2-intensiv', pos: '50% 26%', alt: 'Pfleger sitzt nachts am Bett und hält die Hand eines älteren Mannes', betreff: 'Intensivpflege zu Hause',
     haus: szene(baum(20, 1, '#1c4a3c') + versetzt(60, haus({ b: 210, h: 190, farbe: '#24486a', dach: '#0a2136', spalten: 3, reihen: 2, glas: '#163450', licht: [1] })) + baum(320, 1.2, '#1c4a3c'), 350) }
 ]
 
@@ -80,7 +80,7 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
 <section class="ueber" id="ueber" aria-labelledby="ueber-t"><div class="r">
   <h2 id="ueber-t">Ihre Lebensqualität steht im Mittelpunkt</h2>
   <div class="kacheln">
-    <div class="k-bild">${bild(root, 'spaziergang', 'Pflegerin hält lächelnd die Hand eines älteren Herrn', '50% 35%', 'loading="lazy"')}</div>
+    <div class="k-bild">${bild(root, 'v2-spaziergang', 'Pflegerin und Senior im Rollstuhl lachen zusammen im Park', '50% 40%', 'loading="lazy"')}</div>
     ${[[110, 'Klientinnen und Klienten', 'k-blau'], [17, 'Jahre Erfahrung', 'k-orange']].map(([n, t, k]) => `<div class="k-zahl ${k}"><b><span data-zahl>${n}</span>+</b>${t}</div>`).join('')}
     <div class="k-text"><p>Ein würdevolles Leben ist keine Selbstverständlichkeit, sondern ein Recht. Wir begleiten Sie und Ihre Angehörigen mit Herz und Fachwissen, damit Sie sich sicher und geborgen fühlen.</p></div>
     ${[[55, 'Mitarbeitende', 'k-blatt'], [5, 'Auszeichnungen', 'k-tinte']].map(([n, t, k]) => `<div class="k-zahl ${k}"><b><span data-zahl>${n}</span>+</b>${t}</div>`).join('')}
@@ -123,7 +123,7 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
     <p>Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
     <ul>${['Hilfe in akuten Krisen, mit Krisenrufbereitschaft', 'Schritt für Schritt zu einer Tagesstruktur, die trägt', 'Unterstützung beim Umgang mit Medikamenten', 'Begleitung zu Behandlung und Behörden'].map(t => `<li>${t}</li>`).join('')}</ul>
     <a class="knopf" href="tel:+4915115343724">${icon.telefon}<span>0151 15343724</span></a><p class="klein">Maxim Janiszewski, Fachbereichsleitung Psychiatrie</p></div>
-  <div class="psyche-bild">${bild(root, 'gespraech', 'Zwei Frauen im ruhigen Gespräch in einem hellen Raum', '30% 50%', 'loading="lazy"')}</div>
+  <div class="psyche-bild">${bild(root, 'v2-gespraech', 'Zwei Frauen im vertrauten Gespräch, abends im Wohnzimmer', '50% 50%', 'loading="lazy"')}</div>
 </div></section>
 
 <section class="einstieg" id="karriere" aria-labelledby="einstieg-t"><div class="r einstieg-raster">
