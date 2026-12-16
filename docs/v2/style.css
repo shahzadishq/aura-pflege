@@ -1,5 +1,5 @@
 @font-face{font-family:Montserrat;src:url(../assets/fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--tinte:#0b2c45;--tief:#0f3d5e;--blau:#1b6090;--himmel:#e3eef6;--orange:#ec7327;--blatt:#98be25;--grau:#45607a;--nacht:#061c2e;--hell:#bcd3e4;--weiss:#fff;
+:root{--tinte:#0b2c45;--tief:#0f3d5e;--blau:#1b6090;--himmel:#e3eef6;--orange:#ec7327;--orange-tief:#c9510c;--blatt:#98be25;--grau:#45607a;--nacht:#061c2e;--hell:#bcd3e4;--weiss:#fff;
   --titel:Montserrat,"Trebuchet MS",sans-serif;--text:var(--titel);--ab:clamp(3.5rem,6.5vw,6rem);--rand:clamp(1.25rem,4vw,3.5rem)}
 [data-zeit=morgen]{--s1:#7db9e4;--s2:#cfe5f2;--s3:#ffd7a3;--sonne:#ff9d4a;--schrift:var(--tinte)}
 [data-zeit=mittag]{--s1:#5fb0e6;--s2:#a8d6f1;--s3:#eaf6fc;--sonne:#ffd25e;--schrift:var(--tinte)}
@@ -19,8 +19,8 @@ a{color:var(--blau);text-underline-offset:.2em}
 .nv,.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sprung{position:absolute;left:1rem;top:-6rem;z-index:50;background:var(--tinte);color:#fff;padding:.8rem 1.2rem}.sprung:focus{top:1rem}
 .icon{width:1.25em;height:1.25em;flex:none}
-.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:.65rem 1.35rem;border:0;border-radius:.8rem;background:var(--orange);color:var(--tinte);font:600 .97rem/1.2 var(--titel);text-decoration:none;cursor:pointer;transition:background .2s,translate .2s}
-.knopf:hover{background:#f58a45;translate:0 -2px}.knopf-hell{background:#fff}.knopf-hell:hover{background:var(--himmel)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:.65rem 1.35rem;border:0;border-radius:.8rem;background:var(--orange-tief);color:#fff;font:600 .97rem/1.2 var(--titel);text-decoration:none;cursor:pointer;transition:background .2s,translate .2s}
+.knopf:hover{background:#b1450a;translate:0 -2px}.knopf-hell{background:#fff;color:var(--tinte)}.knopf-hell:hover{background:var(--himmel)}
 .neu{display:inline-block;padding:.25rem .8rem;border-radius:.5rem;background:var(--blatt);color:var(--tinte);font-weight:600;font-size:.85rem}
 
 .leiste{position:fixed;inset:0 0 auto;z-index:40;background:#fff;transition:translate .45s cubic-bezier(.2,.8,.2,1)}
@@ -37,12 +37,12 @@ a{color:var(--blau);text-underline-offset:.2em}
 .sterne-feld{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 82% 52%,#fff,transparent),radial-gradient(1px 1px at 38% 66%,#fff,transparent),radial-gradient(1px 1px at 8% 78%,#fff,transparent);background-size:19rem 15rem,13rem 17rem,23rem 19rem,11rem 13rem,17rem 11rem}
 .kontakt .sterne-feld{opacity:.8}
 /* Bühne: Foto, Gestirn und davor noch einmal das Foto ohne Himmel. So geht die Sonne hinter Dächern und Bäumen auf */
-.auf{--bw:max(104vw,192svh)}.buehne{position:absolute;left:50%;bottom:0;width:var(--bw);aspect-ratio:16/9;translate:-50% 11%}
+:root{--ah:max(100svh,34rem)}.auf{--bw:max(104vw,192svh,66rem)}.buehne{position:absolute;left:50%;bottom:0;width:var(--bw);aspect-ratio:16/9;translate:-50% 11%}
 .foto{position:absolute;inset:0;background:var(--foto) center/100% 100%}.foto-vorn{-webkit-mask:var(--vorn) center/100% 100%;mask:var(--vorn) center/100% 100%}
-[data-zeit=morgen]{--foto:url(../assets/img/strasse-morgen.webp);--vorn:url(../assets/img/strasse-morgen-vorn.webp);--sx:39.6%;--sy:calc(89% - 100svh + 8.4rem);--sd:6.4%}
-[data-zeit=mittag]{--foto:url(../assets/img/strasse-mittag.webp);--vorn:url(../assets/img/strasse-mittag-vorn.webp);--sx:34%;--sy:calc(89% - 100svh + 7.6rem);--sd:4.6%}
+[data-zeit=morgen]{--foto:url(../assets/img/strasse-morgen.webp);--vorn:url(../assets/img/strasse-morgen-vorn.webp);--sx:39.6%;--sy:calc(89% - var(--ah) + 8.4rem);--sd:6.4%}
+[data-zeit=mittag]{--foto:url(../assets/img/strasse-mittag.webp);--vorn:url(../assets/img/strasse-mittag-vorn.webp);--sx:34%;--sy:calc(89% - var(--ah) + 7.6rem);--sd:4.6%}
 [data-zeit=abend]{--foto:url(../assets/img/strasse-abend.webp);--vorn:url(../assets/img/strasse-abend-vorn.webp);--sx:8.4%;--sy:58.4%;--sd:4.2%}
-[data-zeit=nacht]{--foto:url(../assets/img/strasse-nacht.webp);--vorn:url(../assets/img/strasse-nacht-vorn.webp);--sx:34%;--sy:calc(89% - 100svh + 7.4rem);--sd:3.7%}
+[data-zeit=nacht]{--foto:url(../assets/img/strasse-nacht.webp);--vorn:url(../assets/img/strasse-nacht-vorn.webp);--sx:34%;--sy:calc(89% - var(--ah) + 7.4rem);--sd:3.7%}
 .buehne .gestirn{left:var(--sx);top:var(--sy);width:var(--sd);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(#fff 35%,var(--sonne));box-shadow:0 0 2.5rem .8rem color-mix(in srgb,var(--sonne) 85%,#fff),0 0 9rem 4rem color-mix(in srgb,var(--sonne) 55%,transparent),0 0 22rem 11rem color-mix(in srgb,var(--sonne) 28%,transparent)}
 [data-zeit=nacht] .buehne .gestirn{background:radial-gradient(circle at 34% 36%,#fffdf2 20%,#e6e2cf 60%,#cfcbb8);box-shadow:0 0 1.6rem .3rem rgb(243 238 217/.45),0 0 9rem 4rem rgb(170 200 235/.2)}
 .schleier{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at var(--mx) var(--my),rgb(0 0 0/.08) 2.6rem,#000 9rem);mask:radial-gradient(circle at var(--mx) var(--my),rgb(0 0 0/.08) 2.6rem,#000 9rem);background:radial-gradient(58% 66% at 18% 47%,rgb(var(--sl)/var(--sa)),rgb(var(--sl)/calc(var(--sa)*.78)) 45%,transparent)}
@@ -71,7 +71,7 @@ a{color:var(--blau);text-underline-offset:.2em}
 .k-bild{grid-area:1/1/3/3}.k-bild img{width:100%;height:100%;object-fit:cover}
 .k-text{grid-column:3/5;display:grid;align-items:center;padding:1.6rem 1.8rem;background:var(--himmel)}.k-text p{font-weight:500;font-size:1.06rem}
 .k-zahl{display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem 1.6rem;font-weight:600}.k-zahl b{font-weight:700;font-size:clamp(2.2rem,3.8vw,3.4rem);line-height:1.05;letter-spacing:-.04em}
-.k-blau{background:var(--blau);color:#fff}.k-orange{background:var(--orange)}.k-blatt{background:var(--blatt)}.k-tinte{background:var(--tinte);color:#fff}
+.k-blau{background:var(--blau);color:#fff}.k-orange{background:var(--orange-tief);color:#fff}.k-blatt{background:var(--blatt)}.k-tinte{background:var(--tinte);color:#fff}
 .k-gruende{grid-column:3/5;display:grid;align-content:center;gap:.8rem;padding:1.4rem 1.8rem;background:var(--himmel);font-size:.95rem}
 .k-gruende li{display:flex;gap:.9rem;align-items:center}.k-gruende b{display:block}.k-gruende .icon{width:2.4rem;height:2.4rem;padding:.55rem;border-radius:.7rem;background:#fff;color:var(--blau)}
 
@@ -90,7 +90,7 @@ a{color:var(--blau);text-underline-offset:.2em}
 .tafel::before,.tafel::after{content:"";position:absolute;top:100%;width:.5rem;height:1.6rem;background:#8fa3b2;left:20%}.tafel::after{left:auto;right:20%}
 .tafel-bild{position:relative;height:min(13rem,27vh);overflow:hidden;border-radius:1.2rem 1.2rem 0 0}.tafel-bild img{width:112%;max-width:none;height:100%;object-fit:cover}
 .tafel time{position:absolute;left:1rem;bottom:1rem;padding:.3rem .8rem;border-radius:.5rem;background:var(--tinte);color:#fff;font-weight:700}
-.tafel-text{padding:1.2rem 1.4rem 1.4rem}.tafel-text h3{font-size:1.2rem}.tafel-text p{margin:.45rem 0 .7rem;font-size:.95rem;line-height:1.5;color:var(--grau)}.tafel-text a{font-weight:600}.tafel-text .neu{margin-left:.8rem}
+.tafel-text{padding:1.2rem 1.4rem 1.4rem}.tafel-text h3{font-size:1.2rem}.tafel-text p{margin:.45rem 0 .7rem;font-size:.95rem;line-height:1.5;color:var(--grau)}.tafel-text a{display:inline-block;padding:.55rem 0;margin-block:-.2rem -.55rem;font-weight:600}.tafel-text .neu{margin-left:.8rem}
 .strasse{position:absolute;inset:auto 0 0;height:4rem;background:#4a4e53 url(../assets/img/asphalt.webp) 0 0/40rem 10rem;box-shadow:inset 0 .5rem .6rem -.4rem rgb(0 0 0/.55)}
 .gehweg{position:absolute;inset:auto 0 4rem;height:1.5rem;background:url(../assets/img/gehweg.webp) 0 0/15rem 1.5rem}
 .strasse::after,.gehweg::after{content:"";position:absolute;inset:0;background:rgb(4 14 28/calc(var(--licht,0)*.62))}
@@ -103,7 +103,7 @@ a{color:var(--blau);text-underline-offset:.2em}
 .treppe{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:end;margin-top:1rem;counter-reset:s}
 .treppe li{counter-increment:s;padding:1.4rem 1.5rem 1.6rem;border-radius:1.2rem 1.2rem 0 0;transform-origin:50% 100%}
 .treppe li::before{content:counter(s);display:block;margin-bottom:1rem;font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.04em}
-.treppe li:nth-child(1){min-height:13rem;background:var(--himmel)}.treppe li:nth-child(2){min-height:15rem;background:var(--blatt)}.treppe li:nth-child(3){min-height:17rem;background:var(--orange)}.treppe li:nth-child(4){min-height:19rem;background:var(--blau);color:#fff}
+.treppe li:nth-child(1){min-height:13rem;background:var(--himmel)}.treppe li:nth-child(2){min-height:15rem;background:var(--blatt)}.treppe li:nth-child(3){min-height:17rem;background:var(--orange-tief);color:#fff}.treppe li:nth-child(4){min-height:19rem;background:var(--blau);color:#fff}
 .treppe p{margin-top:.5rem;font-size:.95rem}
 
 /* Team */
@@ -203,6 +203,7 @@ a{color:var(--blau);text-underline-offset:.2em}
 .recht{padding-block:.6rem 1.6rem;font-size:.88rem}
 
 @media (max-width:64rem){
+  .tour-weiter{top:1.1rem;padding:.8rem 0}.fuss-zeile nav a,.fuss nav a{display:inline-block;padding:.65rem 0}.kontakt a:not(.knopf){display:inline-block;padding:.65rem 0;margin-block:-.45rem}
   .menue-knopf{display:block;order:3;min-height:2.9rem;padding:.4rem 1.1rem;border:2px solid var(--tinte);border-radius:.8rem;background:none;color:var(--tinte);font:600 1rem/1 var(--titel)}
   #menue{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;gap:0;padding:.5rem var(--rand) 1.4rem;background:#fff;box-shadow:0 1.5rem 2rem -1rem rgb(6 28 46/.4)}.menue-knopf[aria-expanded=true]+#menue{display:flex}#menue a{font-size:1.15rem;padding:.7rem 0}
   .kacheln{grid-template-columns:repeat(2,1fr)}.k-bild,.k-text,.k-gruende{grid-column:1/-1;grid-row:auto}.k-bild{aspect-ratio:16/10}
@@ -210,9 +211,10 @@ a{color:var(--blau);text-underline-offset:.2em}
 }
 @media (max-width:48rem){
   .leiste-zeile{min-height:3.9rem}.marke img{width:6.4rem}.leiste .knopf span{display:none}.leiste .knopf{min-height:2.9rem;padding:.6rem .9rem;order:2}.leiste .knopf .icon{width:1.4rem;height:1.4rem}
+  .fuss-auto{left:44%;width:10rem}
   .auf-raster{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:5.2rem;height:100%}
-  .auf-text{padding:0}.auf h1{font-size:clamp(1.45rem,6.7vw,2.1rem)}.auf-text>p{font-size:.98rem;margin-top:.8rem}.paar-knoepfe .knopf{flex:1 1 auto;padding-inline:.9rem}
-  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(13rem,100svh - 24.5rem))}.buehne{translate:-36% 4%}.buehne .gestirn{width:5.6rem;top:calc(96% - 100svh + 10rem);left:35%}[data-zeit=nacht] .buehne .gestirn{width:3rem;top:calc(96% - 100svh + 5.7rem);left:43%}[data-zeit=abend] .buehne .gestirn{width:3.4rem;top:57%;left:29%}.auf.auf.auf{--mx:calc(50% - .01*var(--bw));--my:10rem}html:is([data-zeit=abend],[data-zeit=nacht]) .auf.auf{--mx:-20rem}.schleier{background:linear-gradient(rgb(var(--sl)/var(--sa)) 42%,transparent 72%)}.auf-auto{width:9.5rem;bottom:2.5%;left:.8rem}
+  .auf-text{padding:0}.auf h1{font-size:clamp(1.2rem,6.45vw,2.6rem)}.auf-text>p{font-size:.98rem;margin-top:.8rem}.paar-knoepfe .knopf{flex:1 1 auto;padding-inline:.9rem}
+  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(10.4rem,100svh - 24.5rem))}.buehne{translate:-36% 4%}.buehne .gestirn{width:5.6rem;top:calc(96% - var(--ah) + 10rem);left:35%}[data-zeit=nacht] .buehne .gestirn{width:3rem;top:calc(96% - var(--ah) + 5.7rem);left:43%}[data-zeit=abend] .buehne .gestirn{width:3.4rem;top:57%;left:29%}.auf.auf.auf{--mx:calc(50% - .01*var(--bw));--my:10rem}html:is([data-zeit=abend],[data-zeit=nacht]) .auf.auf{--mx:-20rem}.schleier{background:linear-gradient(rgb(var(--sl)/var(--sa)) 42%,transparent 72%)}.auf-auto{width:9.5rem;bottom:2.5%;left:.8rem}
   .ruhe{right:.8rem;bottom:.8rem}.k-zahl{padding:1.2rem 1rem;font-size:.93rem}.k-text,.k-gruende{padding:1.4rem}
   .post-raster,.psyche-raster,.einstieg-raster,.kontakt-raster{grid-template-columns:minmax(0,1fr)}
   .einstieg-bild{height:20rem;min-height:0;margin-inline:calc(var(--rand)*-1)}.einstieg-raster>div:last-child{padding-top:0}
@@ -221,6 +223,15 @@ a{color:var(--blau);text-underline-offset:.2em}
   .mond{left:auto;right:1.5rem;top:1.5rem;width:3rem;height:3rem;box-shadow:inset -.9rem -.25rem 0 0 #f3eed9}
   .trichter{min-height:31rem}.feld-paar{grid-template-columns:minmax(0,1fr)}
 }
+/* Handy quer */
+@media (max-height:30rem) and (orientation:landscape){
+  :root{--ah:max(100svh,23rem)}.auf{--bw:max(104vw,192svh,46rem);min-height:23rem}.auf-raster{padding-top:4rem}.auf-text{padding-bottom:0}.auf-auto{display:none}.paar{height:calc(100svh - 4.4rem);min-height:18.6rem}.auf .auf-text>p{margin-top:.7rem;font-size:.95rem;line-height:1.5}
+  .tour{min-height:20rem;--hh:56svh}.tour .strasse{height:2.6rem}.tour .gehweg{bottom:2.6rem;height:.9rem;background-size:9rem .9rem}.tour-spur{bottom:3.2rem}.tour-fern{bottom:3.3rem}.tour-auto{width:8.5rem;bottom:.45rem}
+  .tour-uhr{top:.7rem;font-size:1.3rem}.tour-weiter{top:.1rem}.tour-start{margin-bottom:44svh}.tour-start h2{font-size:1.5rem}.tour-start p{margin-top:.4rem;font-size:.92rem}
+  .tafel{width:19rem;margin-bottom:.9rem}.tafel-bild{height:26svh}.tafel-text{padding:.7rem 1.1rem .8rem}.tafel-text h3{font-size:1.05rem}.tafel-text p{margin:.2rem 0 .2rem;font-size:.87rem;line-height:1.4}.tour .gestirn{width:4.5rem;height:4.5rem;margin:-2.25rem}
+}
+@media (min-width:36rem) and (max-width:48rem) and (min-height:40rem){.paar{height:min(60svh,100svh - 22rem);right:0}.auf-auto{width:13rem}}
+@media (max-width:24rem){.k-zahl{padding-inline:.8rem;font-size:.85rem}}
 @media (max-width:30rem){.treppe{grid-template-columns:minmax(0,1fr)}}
 .ruhig *,.ruhig *::before,.ruhig *::after{animation:none!important;transition:none!important}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}

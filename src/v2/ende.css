@@ -10,6 +10,7 @@
 .recht{padding-block:.6rem 1.6rem;font-size:.88rem}
 
 @media (max-width:64rem){
+  .tour-weiter{top:1.1rem;padding:.8rem 0}.fuss-zeile nav a,.fuss nav a{display:inline-block;padding:.65rem 0}.kontakt a:not(.knopf){display:inline-block;padding:.65rem 0;margin-block:-.45rem}
   .menue-knopf{display:block;order:3;min-height:2.9rem;padding:.4rem 1.1rem;border:2px solid var(--tinte);border-radius:.8rem;background:none;color:var(--tinte);font:600 1rem/1 var(--titel)}
   #menue{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;gap:0;padding:.5rem var(--rand) 1.4rem;background:#fff;box-shadow:0 1.5rem 2rem -1rem rgb(6 28 46/.4)}.menue-knopf[aria-expanded=true]+#menue{display:flex}#menue a{font-size:1.15rem;padding:.7rem 0}
   .kacheln{grid-template-columns:repeat(2,1fr)}.k-bild,.k-text,.k-gruende{grid-column:1/-1;grid-row:auto}.k-bild{aspect-ratio:16/10}
@@ -17,9 +18,10 @@
 }
 @media (max-width:48rem){
   .leiste-zeile{min-height:3.9rem}.marke img{width:6.4rem}.leiste .knopf span{display:none}.leiste .knopf{min-height:2.9rem;padding:.6rem .9rem;order:2}.leiste .knopf .icon{width:1.4rem;height:1.4rem}
+  .fuss-auto{left:44%;width:10rem}
   .auf-raster{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:5.2rem;height:100%}
-  .auf-text{padding:0}.auf h1{font-size:clamp(1.45rem,6.7vw,2.1rem)}.auf-text>p{font-size:.98rem;margin-top:.8rem}.paar-knoepfe .knopf{flex:1 1 auto;padding-inline:.9rem}
-  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(13rem,100svh - 24.5rem))}.buehne{translate:-36% 4%}.buehne .gestirn{width:5.6rem;top:calc(96% - 100svh + 10rem);left:35%}[data-zeit=nacht] .buehne .gestirn{width:3rem;top:calc(96% - 100svh + 5.7rem);left:43%}[data-zeit=abend] .buehne .gestirn{width:3.4rem;top:57%;left:29%}.auf.auf.auf{--mx:calc(50% - .01*var(--bw));--my:10rem}html:is([data-zeit=abend],[data-zeit=nacht]) .auf.auf{--mx:-20rem}.schleier{background:linear-gradient(rgb(var(--sl)/var(--sa)) 42%,transparent 72%)}.auf-auto{width:9.5rem;bottom:2.5%;left:.8rem}
+  .auf-text{padding:0}.auf h1{font-size:clamp(1.2rem,6.45vw,2.6rem)}.auf-text>p{font-size:.98rem;margin-top:.8rem}.paar-knoepfe .knopf{flex:1 1 auto;padding-inline:.9rem}
+  .paar{position:absolute;bottom:0;right:-8%;height:min(27rem,max(10.4rem,100svh - 24.5rem))}.buehne{translate:-36% 4%}.buehne .gestirn{width:5.6rem;top:calc(96% - var(--ah) + 10rem);left:35%}[data-zeit=nacht] .buehne .gestirn{width:3rem;top:calc(96% - var(--ah) + 5.7rem);left:43%}[data-zeit=abend] .buehne .gestirn{width:3.4rem;top:57%;left:29%}.auf.auf.auf{--mx:calc(50% - .01*var(--bw));--my:10rem}html:is([data-zeit=abend],[data-zeit=nacht]) .auf.auf{--mx:-20rem}.schleier{background:linear-gradient(rgb(var(--sl)/var(--sa)) 42%,transparent 72%)}.auf-auto{width:9.5rem;bottom:2.5%;left:.8rem}
   .ruhe{right:.8rem;bottom:.8rem}.k-zahl{padding:1.2rem 1rem;font-size:.93rem}.k-text,.k-gruende{padding:1.4rem}
   .post-raster,.psyche-raster,.einstieg-raster,.kontakt-raster{grid-template-columns:minmax(0,1fr)}
   .einstieg-bild{height:20rem;min-height:0;margin-inline:calc(var(--rand)*-1)}.einstieg-raster>div:last-child{padding-top:0}
@@ -28,6 +30,15 @@
   .mond{left:auto;right:1.5rem;top:1.5rem;width:3rem;height:3rem;box-shadow:inset -.9rem -.25rem 0 0 #f3eed9}
   .trichter{min-height:31rem}.feld-paar{grid-template-columns:minmax(0,1fr)}
 }
+/* Handy quer */
+@media (max-height:30rem) and (orientation:landscape){
+  :root{--ah:max(100svh,23rem)}.auf{--bw:max(104vw,192svh,46rem);min-height:23rem}.auf-raster{padding-top:4rem}.auf-text{padding-bottom:0}.auf-auto{display:none}.paar{height:calc(100svh - 4.4rem);min-height:18.6rem}.auf .auf-text>p{margin-top:.7rem;font-size:.95rem;line-height:1.5}
+  .tour{min-height:20rem;--hh:56svh}.tour .strasse{height:2.6rem}.tour .gehweg{bottom:2.6rem;height:.9rem;background-size:9rem .9rem}.tour-spur{bottom:3.2rem}.tour-fern{bottom:3.3rem}.tour-auto{width:8.5rem;bottom:.45rem}
+  .tour-uhr{top:.7rem;font-size:1.3rem}.tour-weiter{top:.1rem}.tour-start{margin-bottom:44svh}.tour-start h2{font-size:1.5rem}.tour-start p{margin-top:.4rem;font-size:.92rem}
+  .tafel{width:19rem;margin-bottom:.9rem}.tafel-bild{height:26svh}.tafel-text{padding:.7rem 1.1rem .8rem}.tafel-text h3{font-size:1.05rem}.tafel-text p{margin:.2rem 0 .2rem;font-size:.87rem;line-height:1.4}.tour .gestirn{width:4.5rem;height:4.5rem;margin:-2.25rem}
+}
+@media (min-width:36rem) and (max-width:48rem) and (min-height:40rem){.paar{height:min(60svh,100svh - 22rem);right:0}.auf-auto{width:13rem}}
+@media (max-width:24rem){.k-zahl{padding-inline:.8rem;font-size:.85rem}}
 @media (max-width:30rem){.treppe{grid-template-columns:minmax(0,1fr)}}
 .ruhig *,.ruhig *::before,.ruhig *::after{animation:none!important;transition:none!important}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}

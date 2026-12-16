@@ -93,7 +93,7 @@ function szenen() {
     $('.tour .sterne-feld').style.opacity = gsap.utils.clamp(0, .9, (p - .86) * 7)
     // Sonne bis zum Abend, danach steigt der Mond
     const mond = p > .93, s = mond ? (p - .93) / .07 : p / .93, B = tour.clientWidth, H = tour.clientHeight
-    gsap.set('.tour .gestirn', mond ? { x: B * .78, y: H * (.8 - .58 * s), scale: .62 } : { x: B * (.46 + .42 * s), y: H * (.6 - .44 * Math.sin(Math.PI * Math.min(1, .1 + s * .9))), scale: 1 })
+    gsap.set('.tour .gestirn', mond ? { x: B * .78, y: H * (.8 - .58 * s), scale: .62 } : { x: B * (.46 + .42 * s), y: H * ((B < 700 ? .7 - .1 * s : .6) - .44 * Math.sin(Math.PI * Math.min(1, .1 + s * .9))), scale: 1 })
     let k = 0; while (k < punkte.length - 2 && p > punkte[k + 1]) k++
     const st = ZEITEN[k] + (ZEITEN[k + 1] - ZEITEN[k]) * gsap.utils.clamp(0, 1, (p - punkte[k]) / Math.max(.001, punkte[k + 1] - punkte[k])), min = Math.round(st * 12) * 5
     uhr.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
