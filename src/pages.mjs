@@ -36,7 +36,7 @@ const start = {
   slug: '', title: 'Ambulanter Pflegedienst Hannover | AURA Pflegedienst',
   desc: 'Ambulante Pflege, Intensivpflege, psychiatrische Pflege und Kita- und Schulbegleitung in Hannover. Persönliche Beratung unter 0511 899 491 00.',
   body: (root, href) => `
-<section class="held held-start" aria-label="Für wen suchen Sie Unterstützung?">
+<section class="held held-start" id="start" aria-label="Für wen suchen Sie Unterstützung?">
   <canvas class="aura" data-aura="halt" aria-hidden="true"></canvas>
   <div class="rahmen held-raster">
     <div class="held-text">
@@ -62,13 +62,13 @@ const start = {
   </div></div>
 </section>
 
-<section class="zahlen" aria-label="AURA in Zahlen">
+<section class="zahlen" id="zahlen" aria-label="AURA in Zahlen">
   <dl class="rahmen">
     ${[[110, 'Klientinnen und Klienten'], [55, 'Mitarbeitende'], [17, 'Jahre Erfahrung'], [5, 'Auszeichnungen']].map(([n, t]) => `<div><dt>${t}</dt><dd><span data-zahl>${n}</span>+</dd></div>`).join('')}
   </dl>
 </section>
 
-<section class="willkommen" aria-labelledby="willkommen-t">
+<section class="willkommen" id="ueber" aria-labelledby="willkommen-t">
   <div class="rahmen willkommen-raster">
     <span class="schale schale-breit">${bild(root, 'spaziergang', 'Pflegerin hält lächelnd die Hand eines älteren Herrn', '50% 40%', 'loading="lazy"')}</span>
     <div>
@@ -81,7 +81,7 @@ const start = {
   </div>
 </section>
 
-<section class="leistungen" aria-labelledby="leistungen-t">
+<section class="leistungen" id="leistungen" aria-labelledby="leistungen-t">
   <div class="rahmen">
     <h2 id="leistungen-t">Was wir für Sie tun</h2>
     ${leistungsbereich(root, href)}
@@ -90,7 +90,7 @@ const start = {
 
 ${ablauf()}
 
-<section class="menschen" aria-labelledby="menschen-t">
+<section class="menschen" id="team" aria-labelledby="menschen-t">
   <div class="rahmen">
     <div class="menschen-kopf"><h2 id="menschen-t">Das sind die Menschen hinter AURA</h2>
     <p>Pflege ist Vertrauenssache. Deshalb sollen Sie wissen, mit wem Sie es zu tun haben. <a href="${href('ueber-uns')}">Mehr über uns</a></p></div>
@@ -98,7 +98,7 @@ ${ablauf()}
   </div>
 </section>
 
-<section class="stimmen" aria-labelledby="stimmen-t">
+<section class="stimmen" id="stimmen" aria-labelledby="stimmen-t">
   <div class="rahmen stimmen-raster">
     <div class="stimmen-foto">
       <div>${bild(root, 'vorlesen', 'Pflegerin liest einer lächelnden Seniorin auf dem Sofa vor', '38% 40%', 'loading="lazy"')}</div>
@@ -115,7 +115,7 @@ ${ablauf()}
   </div>
 </section>
 
-<section class="neues" aria-labelledby="neues-t">
+<section class="neues" id="psychiatrie" aria-labelledby="neues-t">
   <div class="rahmen neues-raster">
     <div>
       <span class="neu">Neu in unserem Angebot</span>
@@ -131,7 +131,7 @@ ${ablauf()}
 </section>
 
 
-<section class="arbeit" aria-labelledby="arbeit-t">
+<section class="arbeit" id="karriere" aria-labelledby="arbeit-t">
   <div class="rahmen arbeit-raster">
     <div><h2 id="arbeit-t">Sie pflegen gern? Dann pflegen Sie mit uns.</h2>
       <p class="gross">Wir suchen Pflegefachkräfte, pädagogische Fachkräfte und Menschen, die neu einsteigen möchten.</p>

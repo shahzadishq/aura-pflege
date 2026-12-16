@@ -488,6 +488,14 @@ const seite = window.auraSeite = {
     if (neueSeite) this.bedient = false
   }
 }
+// Direktlinks auf Abschnitte: nach dem Aufbau der Szenen noch einmal genau anspringen
+function zumAnker(abstand) {
+  const ziel = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  if (!ziel) return
+  const hin = () => { const y = ziel.getBoundingClientRect().top + scrollY - abstand; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }) }
+  let selbst = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { selbst = true }, { once: true, passive: true }))
+  hin(); [350, 1200, 2500].forEach(t => setTimeout(() => selbst || Math.abs(ziel.getBoundingClientRect().top - abstand) < 4 || hin(), t))
+}
 function weich() {
   if (!window.Lenis || !matchMedia('(pointer:fine)').matches) return
   lenis = new Lenis({ anchors: { offset: -90 }, lerp: .11 }); lenis.on('scroll', ScrollTrigger.update)
@@ -497,4 +505,4 @@ if (window.gsap) {
   gsap.ticker.add(t => lenis?.raf(t * 1000)); gsap.ticker.lagSmoothing(0)
   if (bewegt) weich()
 }
-document.fonts.ready.then(() => seite.starten())
+document.fonts.ready.then(() => { seite.starten(); zumAnker(90) })

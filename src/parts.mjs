@@ -48,7 +48,7 @@ export const pause = `<button type="button" class="ruhe" aria-label="Animationen
 export const anrufen = (cls = 'knopf') => `<a class="${cls}" href="${firma.telHref}">${icon.telefon}<span>${firma.tel}</span></a>`
 
 export const ablauf = (titel = 'Vom ersten Anruf bis zum festen Team') => `
-<section class="ablauf" aria-labelledby="ablauf-t">
+<section class="ablauf" id="ablauf" aria-labelledby="ablauf-t">
   <div class="rahmen">
     <div class="ablauf-kopf">
       <h2 id="ablauf-t">${titel}</h2>

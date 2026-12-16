@@ -121,11 +121,20 @@ function szenen() {
   gsap.fromTo('.fuss-auto', { x: () => -innerWidth * .8 }, { x: 0, ease: 'none', scrollTrigger: { trigger: '.fuss-stadt', start: 'top bottom', end: 'bottom 70%', scrub: 1 } })
 }
 
+// Direktlinks auf Abschnitte: nach dem Aufbau der Szenen noch einmal genau anspringen
+function zumAnker(abstand) {
+  const ziel = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  if (!ziel) return
+  const hin = () => { const y = ziel.getBoundingClientRect().top + scrollY - abstand; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }) }
+  let selbst = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { selbst = true }, { once: true, passive: true }))
+  hin(); [350, 1200, 2500].forEach(t => setTimeout(() => selbst || Math.abs(ziel.getBoundingClientRect().top - abstand) < 4 || hin(), t))
+}
+
 if (bewegt) {
   gsap.registerPlugin(ScrollTrigger, SplitText)
   gsap.ticker.add(t => lenis?.raf(t * 1000)); gsap.ticker.lagSmoothing(0)
   if (window.Lenis && matchMedia('(pointer:fine)').matches) { lenis = new Lenis({ anchors: { offset: -20 }, lerp: .11 }); lenis.on('scroll', ScrollTrigger.update) }
-  document.fonts.ready.then(() => { szenen(); ScrollTrigger.refresh() })
+  document.fonts.ready.then(() => { szenen(); ScrollTrigger.refresh(); zumAnker(0) })
 }
 
 // Formular füllt eine E-Mail vor. Beim Anschluss an ein Backend hier ersetzen.

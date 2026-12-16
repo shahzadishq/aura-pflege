@@ -99,14 +99,14 @@ d.dataset.zeit=/^(morgen|mittag|abend|nacht)$/.test(q)?q:h<5||h>20?'nacht':h<10?
   <ul>${team.map(([i, n, f, p]) => `<li><div>${bild(root, i, `Porträt von ${n}`, p, 'loading="lazy"')}</div><h3>${n}</h3><p>${f}</p></li>`).join('')}</ul>
 </div></section>
 
-<section class="post" aria-labelledby="post-t"><div class="r post-raster">
+<section class="post" id="stimmen" aria-labelledby="post-t"><div class="r post-raster">
   <div><h2 id="post-t">Post von Klienten und Kollegen</h2>
     <p>Eine Auswahl aus 33 Google-Bewertungen und Stimmen aus unserem Team. <a href="${firma.karte}" rel="noopener">Alle Bewertungen bei Google</a></p>
     <div class="post-knoepfe"><button type="button" class="knopf" data-post>Nächste Karte</button><span data-post-nr aria-hidden="true">1 / ${stimmen.length}</span></div></div>
   <ul class="stapel">${stimmen.map(([t, n, r]) => `<li><div class="post-text">${r ? '<p class="aus-team">Aus unserem Team</p>' : `<p class="sterne" role="img" aria-label="5 von 5 Sternen">${stern.repeat(5)}</p>`}<blockquote>${t}</blockquote></div><div class="post-seite" ><span class="marke-post" aria-hidden="true"><img src="${root}assets/img/favicon.svg" alt=""></span><p><b>${n}</b>${r ? r + ' bei AURA' : 'Google-Bewertung'}</p><i></i><i></i></div></li>`).join('')}</ul>
 </div></section>
 
-<section class="psyche" aria-labelledby="psyche-t"><div class="r psyche-raster">
+<section class="psyche" id="psychiatrie" aria-labelledby="psyche-t"><div class="r psyche-raster">
   <div><span class="neu">Neu in unserem Angebot</span><h2 id="psyche-t">Ambulante psychiatrische Pflege</h2>
     <p>Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
     <ul>${['Hilfe in akuten Krisen, mit Krisenrufbereitschaft', 'Schritt für Schritt zu einer Tagesstruktur, die trägt', 'Unterstützung beim Umgang mit Medikamenten', 'Begleitung zu Behandlung und Behörden'].map(t => `<li>${t}</li>`).join('')}</ul>
