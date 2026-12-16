@@ -33,6 +33,10 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 - **Rechtliches:** Impressum, Datenschutz und Barrierefreiheit verlinken auf die bestehende Website. Diese Seiten müssen vor einem Umzug der Domain übernommen werden.
 - **Texte:** Auf Basis der bisherigen Website neu formuliert. Bitte fachlich prüfen.
 
+## Version 2 der Startseite
+
+`src/v2/` enthält einen zweiten Entwurf, gebaut nach `docs/v2/`: „Ein Tag mit AURA“. Der Himmel im Einstieg folgt der Uhrzeit in Hannover. Zum Vorführen `?zeit=morgen`, `mittag`, `abend` oder `nacht` an die Adresse hängen. Die Uhrzeiten in der Tour sind Beispiele. Beide Versionen nutzen dieselben Kontaktdaten, Stimmen und dasselbe Formular.
+
 ## Animationen
 
 GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher können Animationen über den Knopf unten rechts im Einstieg anhalten und fortsetzen. Wer im Betriebssystem reduzierte Bewegung eingestellt hat, sieht die ruhige Fassung automatisch.

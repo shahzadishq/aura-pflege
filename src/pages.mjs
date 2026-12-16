@@ -2,7 +2,7 @@ import { firma, leistungen, halt, bild, anrufen, ablauf, kontakt, pause } from '
 import { leistungsbereich } from './leistungen.mjs'
 import { trichter } from './formular.mjs'
 
-const team = [
+export const team = [
   ['ahrens', 'Jan-Henrik Ahrens', 'Geschäftsführer', '48% 30%'],
   ['mehrabi', 'Yasamin Mehrabi', 'Leitung Pflegemanagement', '50% 12%'],
   ['janiszewski', 'Maxim Janiszewski', 'Fachbereichsleitung Psychiatrie', '50% 20%'],
@@ -11,7 +11,7 @@ const team = [
 const teamListe = (root, nur) => `<ul class="team">${team.filter(t => !nur || nur.includes(t[0])).map(([i, n, r, p]) => `<li>${halt(bild(root, i, `Porträt von ${n}`, p, 'loading="lazy"'), 'halt-klein')}<h3>${n}</h3><p>${r}</p></li>`).join('')}</ul>`
 
 // Wörtliche Zitate von der bisherigen Website, Kürzungen mit […]. Ohne Rolle = Google-Bewertung mit 5 Sternen.
-const stimmen = [
+export const stimmen = [
   ['Absolute Empfehlung! Die Mitarbeiter arbeiten professionell, nehmen sich Zeit und kümmern sich nicht nur um die Pflege, sondern auch um das Wohlbefinden. […]', 'Markus Wobben'],
   ['Die Weiterbildungsmöglichkeiten bei AURA sind großartig! Ich konnte mein Wissen erweitern und fühle mich bestens unterstützt. […]', 'Lena S.', 'Pflegeassistentin'],
   ['Von Herzen zu empfehlen! Man fühlt sich sehr gut aufgehoben. Effizient, lösungsorientiert, schnell und ehrliche Hilfe. DANKE', 'SeGi KiDi'],
@@ -22,7 +22,7 @@ const stimmen = [
   ['[…] AURA bietet mir nicht nur faire Bezahlung, sondern auch ein Umfeld, in dem ich mich wohlfühle.', 'Sofia M.', 'Pflegekraft']
 ]
 
-const stern = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L1.500 7.700l5.900-.8Z"/></svg>'
+export const stern = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L1.500 7.700l5.900-.8Z"/></svg>'
 
 // Erste Auswahl im Kopfbereich: für wen wird Hilfe gesucht?
 const lagen = [

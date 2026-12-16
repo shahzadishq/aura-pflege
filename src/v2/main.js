@@ -1,0 +1,122 @@
+/* Version 2: ein Tag mit AURA. Ohne Animationen bleibt alles sichtbar, die Tour wird seitlich gescrollt. */
+const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)]
+const wurzel = document.documentElement
+const bewegt = wurzel.classList.contains('bewegt') && !!window.gsap
+let lenis
+
+// Begrüßung nach Hannoveraner Uhrzeit. Zum Vorführen: ?zeit=morgen, mittag, abend oder nacht
+const zeit = wurzel.dataset.zeit
+$('[data-gruss]').textContent = { morgen: 'Guten Morgen', mittag: 'Guten Tag', abend: 'Guten Abend', nacht: 'Guten Abend' }[zeit]
+if (zeit === 'abend' || zeit === 'nacht') $('[data-zusatz]').textContent = 'Wir bleiben an Ihrer Seite.'
+
+const menue = $('.menue-knopf')
+menue.addEventListener('click', () => menue.setAttribute('aria-expanded', menue.getAttribute('aria-expanded') !== 'true'))
+$('#menue').addEventListener('click', () => menue.setAttribute('aria-expanded', 'false'))
+$('.ruhe').addEventListener('click', () => { try { localStorage.setItem('aura-ruhe', bewegt ? '1' : '0') } catch {} location.reload() })
+$('.ruhe').setAttribute('aria-label', bewegt ? 'Animationen anhalten' : 'Animationen fortsetzen')
+
+let alt = 0
+addEventListener('scroll', () => {
+  if (Math.abs(scrollY - alt) < 6) return
+  $('.leiste').classList.toggle('hoch', scrollY > alt && scrollY > 200 && !$('.leiste').contains(document.activeElement)); alt = scrollY
+}, { passive: true })
+
+// Postkarten: oberste Karte weglegen, per Knopf, Tippen oder Ziehen
+{
+  const stapel = $('.stapel'), nr = $('[data-post-nr]'); let karten = $$('li', stapel), zaehler = 0, los = false
+  document.body.classList.add('postbereit')
+  const lage = i => ({ x: Math.min(i, 3) * 9, y: Math.min(i, 3) * 11, rotation: i ? [0, 2.6, -2.2, 3.4][Math.min(i, 3)] : 0, scale: 1 - Math.min(i, 3) * .02, opacity: i > 3 ? 0 : 1 })
+  const ordne = sofort => karten.forEach((k, i) => {
+    k.style.zIndex = karten.length - i; k.inert = i > 0
+    const l = lage(i)
+    if (bewegt && !sofort) gsap.to(k, { ...l, duration: .7, ease: 'power3.out' })
+    else if (window.gsap) gsap.set(k, l)
+  })
+  const naechste = (richtung = 1) => {
+    if (los) return
+    const k = karten[0], ende = () => { karten.push(karten.shift()); zaehler = (zaehler + 1) % karten.length; nr.textContent = `${zaehler + 1} / ${karten.length}`; los = false; ordne() }
+    if (!bewegt) return ende()
+    los = true
+    gsap.to(k, { x: richtung * (stapel.clientWidth * .75 + 160), y: -50, rotation: richtung * 16, opacity: 0, duration: .5, ease: 'power2.in', onComplete: ende })
+  }
+  ordne(true); $('[data-post]').addEventListener('click', () => naechste())
+  let start = null
+  stapel.addEventListener('pointerdown', e => { if (!los && !e.target.closest('a')) { start = e.clientX; karten[0].setPointerCapture?.(e.pointerId) } })
+  stapel.addEventListener('pointermove', e => { if (start !== null && window.gsap) gsap.set(karten[0], { x: e.clientX - start, rotation: (e.clientX - start) * .03 }) })
+  const ende = e => { if (start === null) return; const d = e.clientX - start; start = null; Math.abs(d) > 70 || Math.abs(d) < 5 && e.type === 'pointerup' ? naechste(d < 0 ? -1 : 1) : ordne() }
+  stapel.addEventListener('pointerup', ende); stapel.addEventListener('pointercancel', ende)
+}
+
+// Tagesverlauf des Himmels: Uhrzeit, oben, Mitte, Horizont, Schrift, Gestirn
+const TAG = [
+  [0, '#7db9e4', '#cfe5f2', '#ffd7a3', '#0b2c45', '#ff9d4a'], [.3, '#62b1e6', '#b4dcf3', '#eaf6fc', '#0b2c45', '#ffd25e'],
+  [.66, '#5aa5d8', '#bcdcea', '#ffedc9', '#0b2c45', '#ffcf5a'], [.76, '#3f7fb2', '#e6b595', '#ffd08f', '#ffffff', '#ffa645'], [.85, '#23527d', '#cf7a5d', '#ffb163', '#ffffff', '#ff8433'], [1, '#04131f', '#0b2d48', '#1d5580', '#ffffff', '#f3eed9']
+]
+const ZEITEN = [7, 7, 8, 10, 12, 15, 18, 22]
+
+function szenen() {
+  // Sonnenaufgang beim Laden, das Auto fährt vor
+  const t = gsap.timeline({ defaults: { ease: 'power3.out' } })
+  t.from('.himmel .gestirn', { y: innerHeight * .65, scale: .7, duration: 2.4 }, 0)
+    .from('.auf .skyline', { yPercent: 70, duration: 1.8 }, .1).from('.auf .h1', { yPercent: 60, duration: 1.8 }, .2).from('.auf .h2', { yPercent: 80, duration: 1.8 }, .3)
+    .from('.paar', { y: 130, opacity: 0, duration: 1.6 }, .5)
+    .from('.auf h1 > span', { y: 46, opacity: 0, duration: 1.1, stagger: .16 }, .5).from('.auf-text > p', { y: 30, opacity: 0, duration: 1, stagger: .12 }, .9)
+    .from('.auf-auto', { x: -innerWidth * .5, duration: 2.8, ease: 'power2.out' }, .7).fromTo('.auf-auto .rad', { rotation: -1100, transformOrigin: '50% 50%' }, { rotation: 0, duration: 2.8, ease: 'power2.out' }, .7)
+  gsap.to('.w1', { x: 90, duration: 24, yoyo: true, repeat: -1, ease: 'sine.inOut' }); gsap.to('.w2', { x: -110, duration: 30, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+  const weg = { ease: 'none', scrollTrigger: { trigger: '.auf', start: 'top top', end: 'bottom top', scrub: true } }
+  gsap.to('.himmel', { yPercent: 22, ...weg }); gsap.to('.auf-raster', { yPercent: 9, ...weg })
+
+  // Überschriften
+  $$('main h2').forEach(h => { if (!h.closest('.tour')) gsap.from(h, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }) })
+
+  gsap.from('.kacheln > *', { y: 70, opacity: 0, scale: .95, duration: 1, stagger: .08, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.kacheln', start: 'top 80%', once: true } })
+  $$('[data-zahl]').forEach(z => { const n = +z.textContent, w = { n: 0 }; gsap.to(w, { n, duration: 1.8, delay: .3, ease: 'power3.out', onUpdate: () => { z.textContent = Math.round(w.n) }, scrollTrigger: { trigger: z, start: 'top 92%', once: true } }) })
+
+  // Die Tour
+  const tour = $('.tour'), spur = $('.tour-spur'), uhr = $('[data-uhr]'), raeder = $$('.tour-auto .rad'), halte = [$('.tour-start'), ...$$('.halt-stelle')]
+  const strecke = () => spur.scrollWidth - wurzel.clientWidth
+  let punkte = []
+  const messe = () => { const d = strecke(); punkte = halte.map((h, i) => i ? gsap.utils.clamp(0, 1, (h.offsetLeft + h.offsetWidth / 2 - wurzel.clientWidth / 2) / d) : 0); punkte[punkte.length - 1] = 1 }
+  const himmel = p => {
+    let i = 0; while (i < TAG.length - 2 && p > TAG[i + 1][0]) i++
+    const a = TAG[i], b = TAG[i + 1], q = gsap.utils.clamp(0, 1, (p - a[0]) / (b[0] - a[0]))
+    ;['--t1', '--t2', '--t3', '--tt', '--ball'].forEach((v, k) => tour.style.setProperty(v, v === '--tt' ? (p > .71 ? '#ffffff' : '#0b2c45') : gsap.utils.interpolate(a[k + 1], b[k + 1], q)))
+    tour.style.setProperty('--licht', gsap.utils.clamp(0, 1, (p - .74) * 6))
+    $('.tour .sterne-feld').style.opacity = gsap.utils.clamp(0, .9, (p - .86) * 7)
+    // Sonne bis zum Abend, danach steigt der Mond
+    const mond = p > .93, s = mond ? (p - .93) / .07 : p / .93, B = tour.clientWidth, H = tour.clientHeight
+    gsap.set('.tour .gestirn', mond ? { x: B * .78, y: H * (.8 - .58 * s), scale: .62 } : { x: B * (.46 + .42 * s), y: H * (.6 - .44 * Math.sin(Math.PI * Math.min(1, .1 + s * .9))), scale: 1 })
+    let k = 0; while (k < punkte.length - 2 && p > punkte[k + 1]) k++
+    const st = ZEITEN[k] + (ZEITEN[k + 1] - ZEITEN[k]) * gsap.utils.clamp(0, 1, (p - punkte[k]) / Math.max(.001, punkte[k + 1] - punkte[k])), min = Math.round(st * 12) * 5
+    uhr.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
+  }
+  messe()
+  const fahrt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tour, start: 'top top', end: () => '+=' + strecke() * .9, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: messe },
+    onUpdate() { himmel(this.progress()) } })
+  fahrt.to(spur, { x: () => -strecke(), duration: 1 }, 0).to('.tour-fern', { x: () => -wurzel.clientWidth * .45, duration: 1 }, 0)
+    .to('.tour .strasse i', { backgroundPositionX: () => -strecke() + 'px', duration: 1 }, 0).to(raeder, { transformOrigin: '50% 50%', rotation: () => strecke() / 18 * 57.3 * .7, duration: 1 }, 0).to('.tour-uhr b', { scaleX: 1, duration: 1 }, 0)
+  himmel(0)
+  $$('.tafel').forEach(t => {
+    gsap.from(t, { y: 90, rotation: 5, transformOrigin: '50% 100%', duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: t, containerAnimation: fahrt, start: 'left 96%', toggleActions: 'play none none none' } })
+    gsap.fromTo($('img', t), { xPercent: 0 }, { xPercent: -10.7, ease: 'none', scrollTrigger: { trigger: t, containerAnimation: fahrt, start: 'left right', end: 'right left', scrub: true } })
+  })
+  gsap.to('.tour-auto .auto', { y: -2, duration: .22, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+
+  gsap.from('.treppe li', { scaleY: 0, duration: .9, stagger: .14, ease: 'back.out(1.3)', scrollTrigger: { trigger: '.treppe', start: 'top 72%', once: true } })
+  gsap.from('.team li', { y: 90, opacity: 0, duration: 1, stagger: .11, ease: 'power3.out', scrollTrigger: { trigger: '.team ul', start: 'top 82%', once: true } })
+  gsap.from('.stapel', { y: 160, rotation: -8, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.stapel', start: 'top 85%', once: true } })
+  gsap.fromTo('.psyche-bild img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.psyche', start: 'top bottom', end: 'bottom top', scrub: true } })
+  gsap.from('.psyche li', { x: -40, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.psyche ul', start: 'top 85%', once: true } })
+  gsap.from('.einstieg-bild', { clipPath: 'inset(0% 100% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.einstieg', start: 'top 85%', end: 'top 25%', scrub: true } })
+  gsap.from('.einstieg li', { x: 70, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.einstieg ul', start: 'top 88%', once: true } })
+  gsap.from('.formular', { y: 100, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.formular', start: 'top 95%', once: true } })
+  gsap.fromTo('.fuss-auto', { x: () => -innerWidth * .8 }, { x: 0, ease: 'none', scrollTrigger: { trigger: '.fuss-stadt', start: 'top bottom', end: 'bottom 70%', scrub: 1 } })
+}
+
+if (bewegt) {
+  gsap.registerPlugin(ScrollTrigger, SplitText)
+  gsap.ticker.add(t => lenis?.raf(t * 1000)); gsap.ticker.lagSmoothing(0)
+  if (window.Lenis && matchMedia('(pointer:fine)').matches) { lenis = new Lenis({ anchors: { offset: -20 }, lerp: .11 }); lenis.on('scroll', ScrollTrigger.update) }
+  document.fonts.ready.then(() => { szenen(); ScrollTrigger.refresh() })
+}
+

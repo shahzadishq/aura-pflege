@@ -1,9 +1,10 @@
 // Baut alle Seiten aus src/ nach docs/. Aufruf: node build.mjs
-import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { layout } from './src/layout.mjs'
 import { pages } from './src/pages.mjs'
+import { seiteV2 } from './src/v2/seite.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, 'docs')
@@ -16,4 +17,16 @@ for (const page of pages) {
 copyFileSync(join(here, 'src/style.css'), join(out, 'assets/style.css'))
 copyFileSync(join(here, 'src/main.js'), join(out, 'assets/main.js'))
 writeFileSync(join(out, '.nojekyll'), '')
+
+// Version 2 der Startseite unter /v2/. Das geführte Formular kommt aus der gemeinsamen Quelle.
+const lies = f => readFileSync(join(here, f), 'utf8')
+const teil = (text, von, bis) => {
+  const a = text.indexOf(von), b = text.indexOf(bis, a)
+  if (a < 0 || b < 0) throw new Error(`Abschnitt fehlt: ${von}`)
+  return text.slice(a, b)
+}
+mkdirSync(join(out, 'v2'), { recursive: true })
+writeFileSync(join(out, 'v2/index.html'), seiteV2('../'))
+writeFileSync(join(out, 'v2/style.css'), lies('src/v2/style.css') + teil(lies('src/style.css'), '/* Geführte Anfrage */', '/* Unterseiten */') + lies('src/v2/ende.css'))
+writeFileSync(join(out, 'v2/main.js'), lies('src/v2/main.js') + teil(lies('src/main.js'), '// Formular füllt', '// Leistungen als Panorama') + 'formulare(); trichter()\n')
 console.log(`${pages.length} Seiten gebaut`)
