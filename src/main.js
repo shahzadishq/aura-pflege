@@ -71,6 +71,7 @@ function formulare() {
     const status = $('[data-status]', form)
     form.addEventListener('submit', async e => {
       e.preventDefault()
+      if (form.weiter?.()) return
       let erstes
       $$('[required]', form).forEach(f => {
         const leer = !f.value.trim()
@@ -92,7 +93,7 @@ function formulare() {
           const a = await fetch(form.dataset.ziel, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(d), _subject: 'Website-Anfrage: ' + d.get('Anliegen'), _template: 'table' }) })
           const r = await a.json()
           if (!a.ok || String(r.success) !== 'true') throw new Error(r.message)
-          form.reset(); status.textContent = 'Danke, Ihre Nachricht ist bei uns angekommen. Wir rufen Sie während der Bürozeiten zurück.'
+          form.reset(); form.fertig?.(); status.textContent = 'Danke, Ihre Nachricht ist bei uns angekommen. Wir rufen Sie während der Bürozeiten zurück.'
         } catch {
           status.classList.add('fehler'); status.textContent = 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: 0511 899 491 00.'
         }
@@ -101,6 +102,65 @@ function formulare() {
       const text = [...d].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')
       status.textContent = 'Ihre E-Mail ist vorbereitet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Hat sich nichts geöffnet? Dann rufen Sie uns an: 0511 899 491 00.'
       location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Anfrage: ' + d.get('Anliegen'))}&body=${encodeURIComponent(text)}`
+    })
+  })
+}
+
+// Geführte Anfrage: ein Schritt nach dem anderen
+function trichter() {
+  const form = $('[data-trichter]')
+  if (!form) return
+  const alle = $$('.schritt', form), zurueck = $('[data-zurueck]', form), weiter = $('[data-weiter]', form), senden = $('[type=submit]', form)
+  const status = $('[data-status]', form), hinweis = status.textContent, balken = $$('.fortschritt i', form)
+  let nr = 0, gruppe = 'pflege'
+  const weg = () => alle.filter(f => !f.dataset.fuer || f.dataset.fuer === gruppe)
+  const zeig = (neu, fokus = true) => {
+    const vor = neu >= nr; nr = neu
+    const w = weg(), jetzt = w[nr], letzter = nr === w.length - 1
+    alle.forEach(f => { f.hidden = f !== jetzt; f.disabled = !!f.dataset.fuer && f.dataset.fuer !== gruppe })
+    zurueck.hidden = !nr; weiter.hidden = letzter; senden.hidden = !letzter
+    $('[data-schritt-text]', form).textContent = `Schritt ${nr + 1} von ${w.length}`
+    balken.forEach((b, i) => b.classList.toggle('voll', i <= nr))
+    status.textContent = hinweis; status.classList.remove('fehler')
+    if (!fokus) return
+    if (bewegt) gsap.fromTo(jetzt, { x: vor ? 60 : -60, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: 'power3.out', clearProps: 'all' })
+    $('legend', jetzt).focus({ preventScroll: true })
+  }
+  // true = es gibt noch einen Schritt, das Formular wird also noch nicht abgeschickt
+  form.weiter = () => {
+    const w = weg()
+    if (nr === w.length - 1) return false
+    if (!$('input:checked', w[nr])) { status.textContent = 'Bitte wählen Sie eine Antwort aus.'; status.classList.add('fehler'); return true }
+    zeig(nr + 1); return true
+  }
+  form.fertig = () => {
+    $$('.schritt, .trichter-fuss, .fortschritt', form).forEach(e => { e.hidden = true })
+    const f = $('.fertig', form); f.hidden = false; $('h3', f).focus({ preventScroll: true })
+  }
+  form.addEventListener('change', e => {
+    if (e.target.type !== 'radio') return
+    if (e.target.dataset.gruppe) gruppe = e.target.dataset.gruppe
+    status.textContent = hinweis; status.classList.remove('fehler')
+  })
+  // Antippen führt direkt weiter; mit den Pfeiltasten kann man in Ruhe auswählen
+  form.addEventListener('click', e => {
+    if (e.target.type === 'radio' && e.detail > 0) setTimeout(form.weiter, 260)
+    else if (e.target === weiter) form.weiter()
+    else if (e.target === zurueck) zeig(nr - 1)
+  })
+  zeig(0, false)
+}
+
+// Leistungen als Panorama: eine Tafel ist offen
+function panorama() {
+  $$('[data-panorama]').forEach(p => {
+    const tafeln = $$('.tafel', p); let warte
+    const oeffne = t => tafeln.forEach(x => { x.classList.toggle('an', x === t); $('button', x).setAttribute('aria-expanded', x === t); $('.tafel-text', x).inert = x !== t })
+    oeffne(tafeln[0])
+    tafeln.forEach(t => {
+      t.addEventListener('click', e => { if (!e.target.closest('a')) oeffne(t) })
+      t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(warte); warte = setTimeout(() => oeffne(t), 110) } })
+      t.addEventListener('pointerleave', () => clearTimeout(warte))
     })
   })
 }
@@ -309,6 +369,18 @@ function szenen() {
     gsap.from($$('.punkte li', li), { x: -30, opacity: 0, duration: .7, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 45%', once: true } })
   })
 
+  $$('.panorama').forEach(p => gsap.from($$('.tafel', p), { yPercent: 22, opacity: 0, clipPath: 'inset(40% 0% 0% 0% round 2rem)', duration: 1.2, stagger: .1, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: p, start: 'top 82%', once: true } }))
+  $$('.mosaik').forEach(m => gsap.from(m.children, { y: 70, opacity: 0, scale: .94, duration: 1, stagger: .07, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: m, start: 'top 82%', once: true } }))
+  $$('[data-haende]').forEach(h => {
+    const bilder = $$('.halt-bild img', h)
+    $$('ul:not(.punkte) > li', h).filter(li => li.parentElement.parentElement === h).forEach((li, i, alle) => ScrollTrigger.create({ trigger: li, start: i ? 'top 55%' : 'top bottom', end: alle[i + 1] ? 'bottom 55%' : 'bottom top', onToggle: s => {
+      if (!s.isActive) return
+      alle.forEach(x => x.classList.toggle('an', x === li)); bilder.forEach((b, k) => b.classList.toggle('an', k === i))
+      gsap.fromTo($('.hand-l', h), { rotation: 30, svgOrigin: '300 300' }, { rotation: 0, svgOrigin: '300 300', duration: 1, ease: 'power3.out', overwrite: true })
+      gsap.fromTo($('.hand-r', h), { rotation: -30, svgOrigin: '300 300' }, { rotation: 0, svgOrigin: '300 300', duration: 1, ease: 'power3.out', overwrite: true })
+    } }))
+  })
+
   // Team: jede Person wird von zwei Händen gehalten
   $$('.team li').forEach((li, i) => {
     const t = gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 92%', end: 'top 45%', scrub: .6 }, delay: kleinRand() ? 0 : i * .1 })
@@ -373,7 +445,7 @@ if (window.gsap && matchMedia('(pointer:fine)').matches) {
 
 const seite = window.auraSeite = {
   starten(neu) {
-    if (neu !== false) { if (!this.bedient) { auswahl(); formulare(); this.bedient = true } }
+    if (neu !== false) { if (!this.bedient) { auswahl(); formulare(); trichter(); panorama(); this.bedient = true } }
     lichter = $$('[data-aura]').map(l => new Licht(l))
     this.ranken = []; zeigRuhe()
     const los = () => { this.ranken = $$('[data-ranke]').map(ranke) }

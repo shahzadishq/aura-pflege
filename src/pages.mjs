@@ -1,4 +1,6 @@
 import { firma, leistungen, halt, bild, anrufen, ablauf, kontakt, pause } from './parts.mjs'
+import { leistungsbereich } from './leistungen.mjs'
+import { trichter } from './formular.mjs'
 
 const team = [
   ['ahrens', 'Jan-Henrik Ahrens', 'Geschäftsführer', '48% 30%'],
@@ -80,19 +82,7 @@ const start = {
 <section class="leistungen" aria-labelledby="leistungen-t">
   <div class="rahmen">
     <h2 id="leistungen-t">Was wir für Sie tun</h2>
-    <ul class="stapel">
-      ${leistungen.map(l => `<li><article class="karte">
-        <div class="karte-text"><h3>${l.name}</h3><p class="gross">${l.kurz}</p>
-          <ul class="punkte">${l.punkte.map(p => `<li>${p}</li>`).join('')}</ul>
-          <p class="karte-fuss"><a class="knopf" href="${href(l.slug)}">Mehr erfahren<span class="nur-vorlesen"> über ${l.name.replace('&shy;', '')}</span></a>${l.neu ? '<span class="neu">Neu bei AURA</span>' : ''}</p></div>
-        <div class="karte-bild">${bild(root, l.img, l.alt, l.pos, 'loading="lazy"')}</div>
-      </article></li>`).join('')}
-    </ul>
-    <ul class="weitere" aria-label="Weitere Leistungen">
-      <li><h3>Seniorenbetreuung</h3><p>Persönliche Begleitung für ein aktives und selbstbestimmtes Leben im Alter.</p></li>
-      <li><h3>Medizinische Schulbegleitung</h3><p>Kinder und Jugendliche mit chronischer Erkrankung oder Behinderung kommen sicher durch den Schultag.</p></li>
-      <li><h3>Gesundheitsberatung</h3><p>Fachkundiger Rat zu Vorbeugung, Gesundheit und Wohlbefinden.</p></li>
-    </ul>
+    ${leistungsbereich(root, href)}
   </div>
 </section>
 
@@ -141,7 +131,7 @@ ${ablauf()}
     <ul class="haken"><li>Fortbildungen zu 100 Prozent bezahlt</li><li>Eine feste Ansprechperson, vor und nach dem Dienst</li><li>Regelmäßige Teambesprechungen und Supervision</li><li>Faire Bezahlung</li></ul>
   </div>
 </section>
-${kontakt(root)}`
+${kontakt(root, '', false, trichter())}`
 }
 
 const seitenkopf = (root, { titel, text, img, alt, pos, extra = '' }) => `

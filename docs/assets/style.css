@@ -23,6 +23,7 @@ a:hover{text-decoration-thickness:.14em}
 .sprung:focus{top:1rem}
 
 .knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.2rem;padding:.7rem 1.5rem;border:0;border-radius:99rem;background:var(--orange);color:var(--tinte);font:600 .97rem/1.2 var(--titel);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
+.knopf[hidden],.zurueck[hidden]{display:none}
 .knopf:hover{background:#f58a45}
 .knopf-dunkel{background:var(--tinte);color:#fff}
 .knopf-dunkel:hover{background:var(--blau)}
@@ -37,6 +38,38 @@ a:hover{text-decoration-thickness:.14em}
 .team:has(li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,19rem))}
 .team h3{margin-top:1rem}
 .team p{color:var(--grau)}
+
+/* Geführte Anfrage */
+.daten.daten-icons{gap:.9rem}
+.daten.daten-icons div{grid-template-columns:2.9rem 1fr;column-gap:1rem;align-items:center}
+.daten-icons .icon{grid-row:1/3;width:2.9rem;height:2.9rem;padding:.75rem;border-radius:50%;background:rgb(255 255 255/.12);color:#ff9a5c}
+.daten-icons dt{font-size:.88rem;line-height:1.3;align-self:end}.daten-icons dd{align-self:start;font-weight:600;line-height:1.4}
+.daten-icons~.notfall{display:flex;gap:.8rem;align-items:center}.notfall .icon{width:1.5rem;height:1.5rem;color:#ff9a5c}
+.trichter{grid-template-columns:minmax(0,1fr);align-content:start;min-height:31rem;grid-template-rows:auto 1fr auto auto}
+.trichter fieldset{min-width:0;margin:0;padding:0;border:0}
+.trichter fieldset:not([hidden]){display:grid;gap:1rem;align-content:start}
+.trichter legend{padding:0;margin-bottom:1rem;font:700 clamp(1.15rem,1.4vw,1.3rem)/1.25 var(--titel);letter-spacing:-.015em;outline:none}
+.fortschritt p{font-size:.9rem;font-weight:600;color:var(--grau)}
+.fortschritt>div{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.5rem}
+.fortschritt i{height:.4rem;border-radius:1rem;background:linear-gradient(90deg,var(--blau),var(--orange)) no-repeat var(--himmel);background-size:0 100%;transition:background-size .6s cubic-bezier(.2,.8,.2,1)}
+.fortschritt i.voll{background-size:100% 100%}
+.wahlkarten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.schritt:not(:first-of-type) .wahlkarten{grid-template-columns:minmax(0,1fr)}
+.wahlkarten label{position:relative;display:flex;align-items:center;gap:.9rem;min-height:3.7rem;padding:.75rem 1.1rem;border:2px solid #c9dae6;border-radius:1.2rem;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.wahlkarten label:has(.icon){flex-direction:column;align-items:flex-start;gap:.7rem;padding:1.1rem}
+.wahlkarten input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wahlkarten label:hover{border-color:var(--blau);transform:translateY(-2px)}
+.wahlkarten label:has(:checked){border-color:var(--blau);background:var(--himmel)}
+.wahlkarten label:has(:focus-visible){outline:3px solid var(--tinte);outline-offset:3px}
+.wahlkarten .icon{width:2.6rem;height:2.6rem;padding:.6rem;border-radius:50%;background:var(--himmel);color:var(--blau)}
+.wahlkarten label:has(:checked) .icon{background:var(--blau);color:#fff}
+.wahlkarten b{display:block;font-weight:600;line-height:1.3}.wahlkarten small{display:block;font-size:.88rem;color:var(--grau);line-height:1.4}
+.feld-paar{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}
+.trichter .feld :is(input,select){min-height:3rem}
+.trichter-fuss{display:flex;justify-content:flex-end;gap:1rem}.trichter-fuss[hidden],.fortschritt[hidden]{display:none}
+.zurueck{margin-right:auto;min-height:3.2rem;padding:0 .4rem;border:0;background:none;color:var(--tinte);font:600 .97rem/1 var(--text);text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.fertig:not([hidden]){display:grid;justify-items:center;align-content:center;text-align:center;gap:1rem;grid-row:1/4}
+.fertig svg{width:6rem;fill:none;stroke:#6f9410;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.fertig h3{font-size:1.4rem;outline:none}
 
 /* Unterseiten */
 .aufgaben{padding-block:var(--abstand)}
@@ -157,8 +190,58 @@ html,body,main{overflow-x:clip}
 .stapel>li:nth-child(3) .karte{background:var(--nacht);color:#fff}
 .stapel>li:nth-child(4) .karte{background:var(--himmel)}
 .stapel>li:nth-child(2) .knopf{background:var(--tinte);color:#fff}
-.neu{padding:.35rem 1rem;border-radius:99rem;background:var(--blatt);font-weight:600}
+.neu{color:var(--tinte);padding:.35rem 1rem;border-radius:99rem;background:var(--blatt);font-weight:600}
 .ausserdem{margin-top:clamp(2rem,4vw,3rem);max-width:40em}
+
+.leistungen h2+*{margin-top:clamp(1.5rem,3vw,2.4rem)}
+/* Stil Panorama */
+.panorama{display:flex;gap:.8rem;height:min(33rem,100svh - 6rem);min-height:27rem}
+.tafel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:2rem;color:#fff;background:var(--farbe);cursor:pointer;transition:flex-grow .8s cubic-bezier(.3,.9,.2,1)}
+.tafel.an{flex-grow:4.2;cursor:default}
+.tafel:nth-child(1){--farbe:#0f4a75}.tafel:nth-child(2){--farbe:#3d5309}.tafel:nth-child(3){--farbe:var(--nacht)}.tafel:nth-child(4){--farbe:#123f5c}
+.tafel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tafel.an img{transform:scale(1.04)}
+.tafel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--farbe) 4%,color-mix(in srgb,var(--farbe) 78%,transparent) 34%,transparent 78%)}
+.tafel.an::after{background:linear-gradient(to top,var(--farbe) 10%,color-mix(in srgb,var(--farbe) 82%,transparent) 36%,transparent 72%)}
+.tafel h3{position:absolute;z-index:2;left:1.5rem;right:1.2rem;bottom:1.5rem;font-size:1.05rem;line-height:1.25;transition:transform .7s cubic-bezier(.3,.9,.2,1),font-size .4s}
+.tafel h3 button{all:unset;display:block;cursor:pointer;hyphens:auto}
+.tafel h3 button:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:4px}
+.tafel.an h3{transform:translateY(-11.6rem);font-size:clamp(1.35rem,2vw,1.8rem)}
+.tafel-text{position:absolute;z-index:2;left:1.5rem;bottom:1.6rem;width:38.5rem;max-width:80vw;height:10.4rem;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:opacity .2s,transform .2s,visibility .2s}
+.tafel.an .tafel-text{opacity:1;visibility:visible;transform:none;transition:opacity .5s .3s,transform .6s .3s}
+.tafel-text .punkte{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin:.9rem 0 0;font-size:.93rem}
+.tafel-text .karte-fuss{margin-top:auto}
+
+.tafel-text>p:first-child{max-width:34rem}
+.tafel:nth-child(4) img{top:-22%;height:122%}
+@media (max-width:80rem){.tafel-text{width:30rem;max-width:calc(100% - 3rem)}.tafel-text .punkte{display:none}}
+
+/* Stil Hände */
+.haende{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,6rem)}
+.haende-bild{position:sticky;top:calc(50vh - 14rem);align-self:start;max-width:29rem;width:100%;margin-inline:auto}
+.haende-bild img{opacity:0;transition:opacity .7s}.haende-bild img.an{opacity:1}
+.haende>ul>li{min-height:64vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:.25;transition:opacity .5s}
+.haende>ul>li.an,.ruhig .haende>ul>li{opacity:1}
+.haende h3{font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:1.16;margin-bottom:.9rem}
+.haende li .schale{display:none}
+.haende .punkte{margin:1.2rem 0 1.5rem}.haende .karte-fuss{margin:0}
+
+/* Stil Mosaik */
+.mosaik{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:15.5rem;gap:.9rem}
+.mosaik li{border-radius:1.7rem;overflow:hidden}
+.feld-1{grid-area:1/1/3/3}.feld-2{grid-area:1/3}.feld-6{grid-area:1/4}.feld-3{grid-area:2/3/4/4}.feld-4{grid-area:2/4/4/5}.feld-5{grid-area:3/1}.feld-7{grid-area:3/2}
+.feld-bild a{position:relative;display:block;height:100%;color:#fff;text-decoration:none;background:var(--nacht)}
+.feld-bild img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.feld-bild a:hover img{transform:scale(1.06)}
+.feld-bild a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(6 28 46/.95) 8%,rgb(6 28 46/.55) 45%,transparent 80%)}
+.feld-text{position:absolute;z-index:2;left:1.3rem;right:1.3rem;bottom:1.2rem}
+.feld-text p{margin-top:.35rem;font-size:.92rem;line-height:1.45}
+.feld-2 .feld-text p{display:none}
+.feld-1 h3{font-size:clamp(1.35rem,2vw,1.8rem)}.feld-1 p{font-size:1rem;max-width:28em}
+.feld-bild .neu{position:absolute;z-index:2;top:1rem;left:1rem;font-size:.85rem;color:var(--tinte)}
+.feld-farbe{display:flex;flex-direction:column;justify-content:flex-end;padding:1.3rem;background:var(--himmel)}
+.feld-farbe p{margin-top:.35rem;font-size:.92rem;line-height:1.45}
+.feld-5{background:var(--blatt)}.feld-6{background:var(--blau);color:#fff}
 
 /* Ablauf mit Ranke */
 .ablauf{background:var(--himmel);padding-block:var(--abstand);overflow:clip}
@@ -346,6 +429,12 @@ html,body,main{overflow-x:clip}
   .wahl button{min-height:2.9rem;font-size:.85rem;padding:.35rem .4rem;border-radius:1.5rem;min-width:0}
   h1,h2,h3{hyphens:auto;overflow-wrap:anywhere}.team h3{hyphens:none}
   .knopf{white-space:normal;text-align:center}
+  .panorama{flex-direction:column;height:min(38rem,100svh - 7.5rem);gap:.6rem}.tafel{border-radius:1.4rem}.tafel.an{flex-grow:6.2}
+  .tafel h3{left:1.2rem;bottom:1.1rem}.tafel.an h3{transform:translateY(-10.6rem);font-size:1.2rem}
+  .tafel-text{left:1.2rem;right:1.2rem;width:auto;max-width:none;bottom:1.2rem;height:9.6rem;font-size:.95rem}.tafel-text .punkte{display:none}.tafel-text .karte-fuss{flex-wrap:nowrap;gap:.6rem}.tafel-text .neu{font-size:.8rem;padding:.3rem .7rem}.tafel:not(.an)::after{background:color-mix(in srgb,var(--farbe) 62%,transparent)}
+  .haende{grid-template-columns:minmax(0,1fr)}.haende-bild{display:none}.haende>ul>li{min-height:0;opacity:1;padding-bottom:3rem}.haende li .schale{display:block;width:100%;aspect-ratio:5/4;margin-bottom:1.3rem;border-radius:0 0 50% 50%/0 0 62% 62%}.haende .schale img{width:100%;height:100%;object-fit:cover}
+  .mosaik{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.mosaik li{grid-area:auto;min-height:13rem}.mosaik .feld-bild{grid-column:1/-1;height:17rem}.feld-2 .feld-text p{display:block}.feld-7{grid-column:1/-1!important;min-height:9rem!important}
+  .trichter{min-height:33rem}.feld-paar{grid-template-columns:minmax(0,1fr)}
   .stapel>li{top:.8rem}
   .karte{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(9.5rem,1fr) auto;min-height:calc(100svh - 6.2rem)}
   .karte-bild{order:-1;min-height:9.5rem}.karte-text{padding:1.5rem 1.4rem}

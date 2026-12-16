@@ -13,6 +13,8 @@ Neues Design für aura-pflegedienst.com. Statisches HTML, CSS und JavaScript. Al
 | Datei | Inhalt |
 | --- | --- |
 | `src/pages.mjs` | Texte und Aufbau aller Seiten |
+| `src/leistungen.mjs` | Leistungsbereich der Startseite, vier Stile zur Wahl (`STIL`) |
+| `src/formular.mjs` | Geführte Anfrage der Startseite: Fragen und Antworten |
 | `src/parts.mjs` | Kontaktdaten, Leistungen, Formular, Ablauf |
 | `src/layout.mjs` | Kopf, Menü, Fuß, Meta-Angaben |
 | `src/style.css` | Design; Farben stehen oben in `:root` |
