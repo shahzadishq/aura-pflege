@@ -1,0 +1,75 @@
+export const firma = {
+  tel: '0511 899 491 00', telHref: 'tel:+4951189949100',
+  mail: 'info@aura-pflegedienst.com',
+  strasse: 'Sokelantstraße 5', ort: '30165 Hannover',
+  zeiten: 'Montag bis Freitag, 8 bis 16 Uhr',
+  karte: 'https://www.google.com/maps/search/?api=1&query=AURA+Pflegedienst+Sokelantstra%C3%9Fe+5+30165+Hannover'
+}
+
+export const leistungen = [
+  { slug: 'ambulante-tourenpflege', name: 'Ambulante Tourenpflege', kurz: 'Grundpflege, Behandlungspflege und Hilfe im Haushalt. Wir kommen zu Ihnen, pünktlich und verlässlich.', img: 'tour-karte', alt: 'Mitarbeiterin von AURA an der offenen Tür des Dienstwagens', pos: '50% 0%' },
+  { slug: 'kita-schulbegleitung', name: 'Kita- und Schul&shy;begleitung', kurz: 'Eine feste Person an der Seite Ihres Kindes, im Unterricht, in der Pause und in der Gruppe.', img: 'schule', alt: 'Begleiterin und Schulkind packen gemeinsam eine Brotdose', pos: '52% 50%' },
+  { slug: 'intensivpflege', name: 'Intensivpflege zu Hause', kurz: 'Eine Fachkraft für einen Menschen, bis zu 24 Stunden am Tag in den eigenen vier Wänden.', img: 'intensiv', alt: 'Pflegefachkraft legt einem Mann im Rollstuhl die Hand auf die Schulter', pos: '50% 45%' },
+  { slug: 'ambulante-psychiatrische-pflege', name: 'Ambulante psychiatrische Pflege', kurz: 'Unterstützung bei psychischer Erkrankung, zu Hause und in Ihrem Tempo. Auch in akuten Krisen.', img: 'gespraech', alt: 'Zwei Frauen im ruhigen Gespräch in einem hellen Raum', pos: '4% 50%', neu: true }
+]
+
+// Die zwei Hände aus dem Logo halten das Bild.
+export const halt = (inner, cls = '') => `
+<div class="halt ${cls}">
+  <div class="halt-bild">${inner}</div>
+  <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/>
+    <path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/>
+  </svg>
+</div>`
+
+export const bild = (root, name, alt, pos = '50% 50%', extra = '') =>
+  `<img src="${root}assets/img/${name}.webp" alt="${alt}" style="object-position:${pos}" ${extra}>`
+
+const telIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg>'
+export const anrufen = (cls = 'knopf') => `<a class="${cls}" href="${firma.telHref}">${telIcon}<span>${firma.tel}</span></a>`
+
+export const ablauf = (titel = 'Vom ersten Anruf bis zum festen Team') => `
+<section class="ablauf" aria-labelledby="ablauf-t">
+  <div class="rahmen ablauf-raster">
+    <div class="ablauf-kopf">
+      <h2 id="ablauf-t">${titel}</h2>
+      <p>Das Erstgespräch ist unverbindlich. Sie müssen dafür nichts vorbereiten.</p>
+      ${anrufen('knopf')}
+    </div>
+    <ol class="schritte">
+      <li><h3>Persönliches Erstgespräch</h3><p>Am Telefon, bei Ihnen zu Hause oder noch in der Klinik. Wir hören zu und klären, was gebraucht wird.</p></li>
+      <li><h3>Ihr Pflegeplan</h3><p>Gemeinsam legen wir fest, wer wann kommt und worauf es Ihnen ankommt.</p></li>
+      <li><h3>Anträge und Kosten</h3><p>Wir helfen beim Ausfüllen und sprechen mit Kostenträgern und Behörden.</p></li>
+      <li><h3>Verlässliche Betreuung</h3><p>Ein festes Team übernimmt. Ändert sich Ihr Bedarf, passen wir den Plan an.</p></li>
+    </ol>
+  </div>
+</section>`
+
+export const kontakt = (root, anliegen = '') => `
+<section class="kontakt" id="nachricht" aria-labelledby="kontakt-t">
+  <div class="rahmen kontakt-raster">
+    <div>
+      <h2 id="kontakt-t">Erzählen Sie uns, was Sie brauchen</h2>
+      <p class="gross">Am schnellsten geht es am Telefon.</p>
+      <p>${anrufen('tel-gross')}</p>
+      <dl class="daten">
+        <div><dt>Bürozeiten</dt><dd>${firma.zeiten}</dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:${firma.mail}">${firma.mail}</a></dd></div>
+        <div><dt>Büro</dt><dd><a href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></dd></div>
+      </dl>
+      <p class="notfall">Bei Lebensgefahr wählen Sie bitte sofort den Notruf <a href="tel:112">112</a>.</p>
+    </div>
+    <form class="formular" data-mailto="${firma.mail}" action="mailto:${firma.mail}" method="post" enctype="text/plain" novalidate>
+      <div class="feld"><label for="f-name">Ihr Name</label><input id="f-name" name="Name" autocomplete="name" required></div>
+      <div class="feld"><label for="f-tel">Telefon für den Rückruf</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
+      <div class="feld"><label for="f-thema">Worum geht es?</label>
+        <select id="f-thema" name="Anliegen">
+          ${['Ambulante Tourenpflege', 'Kita- und Schulbegleitung', 'Intensivpflege zu Hause', 'Ambulante psychiatrische Pflege', 'Bewerbung', 'Etwas anderes'].map(t => `<option${t === anliegen ? ' selected' : ''}>${t}</option>`).join('')}
+        </select></div>
+      <div class="feld"><label for="f-text">Ihre Nachricht <span>(freiwillig)</span></label><textarea id="f-text" name="Nachricht" rows="4"></textarea></div>
+      <button class="knopf" type="submit">E-Mail vorbereiten</button>
+      <p class="hinweis" data-status role="status">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Vertrauliche Gesundheitsangaben besprechen Sie bitte lieber am Telefon.</p>
+    </form>
+  </div>
+</section>`
