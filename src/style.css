@@ -1,6 +1,6 @@
 @font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --tinte:#0b2c45;--tief:#0f3d5e;--blau:#1b6090;--himmel:#e3eef6;--orange:#ec7327;--blatt:#98be25;--weiss:#fff;--grau:#45607a;--nacht:#061c2e;--hell:#bcd3e4;
+  --tinte:#0b2c45;--tief:#0f3d5e;--blau:#1b6090;--himmel:#e3eef6;--orange:#ec7327;--orange-tief:#c9510c;--blatt:#98be25;--weiss:#fff;--grau:#45607a;--nacht:#061c2e;--hell:#bcd3e4;
   --abstand:clamp(3.5rem,6.5vw,6rem);--rand:clamp(1.25rem,4vw,3.5rem);
   --titel:Montserrat,"Trebuchet MS",sans-serif;--text:Montserrat,"Trebuchet MS",sans-serif
 }
@@ -22,12 +22,12 @@ a:hover{text-decoration-thickness:.14em}
 .sprung{position:absolute;left:1rem;top:-5rem;z-index:30;background:var(--tinte);color:#fff;padding:.8rem 1.2rem}
 .sprung:focus{top:1rem}
 
-.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.2rem;padding:.7rem 1.5rem;border:0;border-radius:99rem;background:var(--orange);color:var(--tinte);font:600 .97rem/1.2 var(--titel);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.2rem;padding:.7rem 1.5rem;border:0;border-radius:99rem;background:var(--orange-tief);color:#fff;font:600 .97rem/1.2 var(--titel);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
 .knopf[hidden],.zurueck[hidden]{display:none}
-.knopf:hover{background:#f58a45}
+.knopf:hover{background:#b1450a}
 .knopf-dunkel{background:var(--tinte);color:#fff}
 .knopf-dunkel:hover{background:var(--blau)}
-.knopf-still{background:#fff;color:var(--tinte)}
+.knopf-still{background:#fff;color:var(--tinte)}.knopf-still:hover{background:var(--himmel)}
 .icon{width:1.25em;height:1.25em;flex:none}
 .textlink{font-weight:600;color:var(--tinte)}
 
@@ -241,7 +241,7 @@ html,body,main{overflow-x:clip}
 .mond-0,.mond-2{grid-column:1}.mond-1,.mond-3{grid-column:3}.mond-0,.mond-1{grid-row:1}.mond-2,.mond-3{grid-row:2}
 .weitere.weitere-bunt{gap:1rem;margin-top:2.6rem}
 .weitere-bunt li{padding:1.6rem;border-radius:1.6rem;background:var(--blatt)}
-.weitere-bunt li:nth-child(2){background:var(--blau);color:#fff}.weitere-bunt li:nth-child(3){background:var(--orange)}
+.weitere-bunt li:nth-child(2){background:var(--blau);color:#fff}.weitere-bunt li:nth-child(3){background:var(--orange-tief);color:#fff}
 .weitere-bunt .icon{width:2.8rem;height:2.8rem;padding:.65rem;margin-bottom:1rem;border-radius:50%;background:#fff;color:var(--tinte)}
 .weitere.weitere-bunt p{color:inherit}
 
@@ -310,7 +310,7 @@ html,body,main{overflow-x:clip}
 .stimmen-foto{position:relative;padding-bottom:2.4rem}
 .stimmen-foto>div{overflow:hidden;aspect-ratio:1/.88;border-radius:2rem}
 .stimmen-foto img{width:100%;height:100%;object-fit:cover}
-.stimmen-foto>p{position:absolute;right:-1.4rem;bottom:0;width:min(21rem,78%);padding:1.4rem 1.6rem;border-radius:1.4rem;background:var(--orange);font:600 1.08rem/1.45 var(--titel);box-shadow:0 1.2rem 2.5rem -1rem rgb(11 44 69/.5)}
+.stimmen-foto>p{position:absolute;right:-1.4rem;bottom:0;width:min(21rem,78%);padding:1.4rem 1.6rem;border-radius:1.4rem;background:var(--orange-tief);color:#fff;font:600 1.08rem/1.45 var(--titel);box-shadow:0 1.2rem 2.5rem -1rem rgb(11 44 69/.5)}
 .stimmen-seite{min-width:0}
 .stimmen-unter{margin-top:.8rem;color:var(--grau)}
 .stimmen-band{position:relative;display:flex;gap:1rem;margin-top:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1.6rem}
@@ -339,7 +339,8 @@ html,body,main{overflow-x:clip}
 .direkt .halt{width:6rem}.direkt b{display:block;color:var(--tinte);font-size:1rem}
 
 /* Karriere-Band */
-.arbeit{background:var(--orange);padding-block:var(--abstand)}
+.arbeit .haken li::before{border-color:#fff}
+.arbeit{background:var(--orange-tief);color:#fff;padding-block:var(--abstand)}
 .arbeit-raster{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2.5rem,7vw,7rem);align-items:center}
 .arbeit .gross{margin:1.5rem 0 2.2rem;max-width:30em}
 .haken li{display:grid;grid-template-columns:1.6rem 1fr;gap:.9rem;padding-block:.75rem;font:600 1rem/1.5 var(--titel)}
@@ -416,7 +417,7 @@ html,body,main{overflow-x:clip}
 .weg-wahl{display:grid;gap:.5rem;width:100%;margin-top:.3rem}
 .weg-wahl button:not(.weg-neu){min-height:3rem;padding:.7rem 1.1rem;border:2px solid var(--blau);border-radius:1.5rem;background:#fff;color:var(--blau);font:600 1rem/1.25 var(--titel);text-align:left;cursor:pointer;transition:background .2s,color .2s}
 .weg-wahl button:not(.weg-neu):hover{background:var(--blau);color:#fff}
-.weg-wahl .knopf{white-space:normal;text-align:center}.weg-wahl .knopf-still{background:var(--tinte);color:#fff}
+.weg-wahl .knopf{white-space:normal;text-align:center}.weg-wahl .knopf-still{background:var(--tinte);color:#fff}.weg-wahl .knopf-still:hover{background:var(--blau)}
 .weg-neu{min-height:2.7rem;border:0;background:none;color:var(--tinte);font:600 1rem/1 var(--text);text-decoration:underline;cursor:pointer}
 .weg-hinweis{padding:.8rem 1.2rem 1rem;font-size:.86rem;line-height:1.4;color:var(--grau)}
 .daumen{display:none}
