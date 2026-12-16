@@ -3,7 +3,7 @@
 const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)]
 const wurzel = document.documentElement
 const merke = (k, v) => { try { localStorage.setItem(k, v) } catch {} }
-const bewegt = wurzel.classList.contains('bewegt') && !!window.gsap
+let bewegt = wurzel.classList.contains('bewegt') && !!window.gsap
 let lenis
 
 /* 1. Bedienung */
@@ -21,16 +21,18 @@ document.addEventListener('keydown', e => {
   if (offen(unter)) { auf(unter, false); unter.focus() } else if (offen(menueKnopf)) { auf(menueKnopf, false); menueKnopf.focus() }
 })
 
-const schrift = $('.schrift'), ruhe = $('.ruhe')
-const zeigSchrift = () => schrift.setAttribute('aria-pressed', wurzel.dataset.schrift === 'gross')
-zeigSchrift()
-schrift.addEventListener('click', () => {
-  wurzel.dataset.schrift = wurzel.dataset.schrift === 'gross' ? '' : 'gross'
-  merke('aura-schrift', wurzel.dataset.schrift); zeigSchrift()
-  if (bewegt) { seite.beenden(); seite.starten() }
+// Animationen anhalten und fortsetzen, ohne Neuladen
+const zeigRuhe = () => $$('.ruhe').forEach(k => {
+  k.classList.toggle('steht', !bewegt); k.setAttribute('aria-label', bewegt ? 'Animationen anhalten' : 'Animationen fortsetzen')
 })
-ruhe.setAttribute('aria-pressed', wurzel.classList.contains('ruhig'))
-ruhe.addEventListener('click', () => { merke('aura-ruhe', wurzel.classList.contains('ruhig') ? '0' : '1'); location.reload() })
+document.addEventListener('click', e => {
+  if (!e.target.closest('.ruhe') || !window.gsap) return
+  const y = scrollY
+  seite.beenden(); bewegt = !bewegt; merke('aura-ruhe', bewegt ? '0' : '1')
+  wurzel.classList.toggle('bewegt', bewegt); wurzel.classList.toggle('ruhig', !bewegt)
+  if (bewegt) weich(); else { lenis?.destroy(); lenis = null }
+  seite.starten(); scrollTo({ top: y, behavior: 'instant' })
+})
 
 function auswahl() {
   const tabs = $$('[role=tab]')
@@ -130,7 +132,7 @@ weg.addEventListener('click', e => { if (e.target === weg) weg.close() })
 weg.addEventListener('close', () => lenis?.start())
 
 /* 3. Aura: ein Lichtkranz in den Logofarben */
-let lichter = []
+let lichter = [], raeumen = []
 const SHADER = `precision mediump float;
 uniform vec2 c,g,m;uniform float r,t,p,u;
 float h(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5453);}
@@ -272,6 +274,14 @@ function szenen() {
     onSplit: s => gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .1, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } })
   }))
 
+  // Zahlen zählen hoch; im HTML stehen immer die echten Werte
+  $$('[data-zahl]').forEach(z => {
+    const ziel = +z.textContent, w = { n: 0 }
+    z.style.minWidth = z.offsetWidth + 'px'
+    gsap.to(w, { n: ziel, duration: 1.8, ease: 'power3.out', onUpdate: () => { z.textContent = Math.round(w.n) }, scrollTrigger: { trigger: z, start: 'top 94%', once: true } })
+    raeumen.push(() => { z.textContent = ziel; z.style.minWidth = '' })
+  })
+
   // Leistungen: Karten legen sich übereinander
   const karten = $$('.stapel > li'), leiste = $('.daumen').offsetHeight
   // Karten, die höher als der Bildschirm sind, erst bis zum Ende zeigen, dann überdecken
@@ -327,10 +337,11 @@ addEventListener('scroll', () => {
   zuletzt = y
 }, { passive: true })
 
-if (bewegt && matchMedia('(pointer:fine)').matches) {
+if (window.gsap && matchMedia('(pointer:fine)').matches) {
   // Knöpfe folgen dem Zeiger ein kleines Stück
   let k
   addEventListener('pointermove', e => {
+    if (!bewegt) return
     const n = e.target.closest?.('.knopf')
     if (k && k !== n) gsap.to(k, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.45)' })
     if (k = n) { const r = n.getBoundingClientRect(); gsap.to(n, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .28, duration: .35 }) }
@@ -341,22 +352,24 @@ const seite = window.auraSeite = {
   starten(neu) {
     if (neu !== false) { if (!this.bedient) { auswahl(); formulare(); this.bedient = true } }
     lichter = $$('[data-aura]').map(l => new Licht(l))
-    this.ranken = []
+    this.ranken = []; zeigRuhe()
     const los = () => { this.ranken = $$('[data-ranke]').map(ranke) }
     if (bewegt) this.ctx = gsap.context(() => { szenen(); los() }); else los()
     if (bewegt) ScrollTrigger.refresh()
   },
   beenden(neueSeite) {
-    this.ctx?.revert(); this.ranken?.forEach(f => f()); $('.held-start')?.classList.remove('buehne')
+    this.ctx?.revert(); this.ctx = null; $$('.held-text, .held-text .gross, .held-text .aktionen, .held-titel, .wahl, .halt, .halt-bild, .halt svg *, .aussage, .aussage p').forEach(e => { e.removeAttribute('style'); if (e.closest('svg')) e.removeAttribute('transform') }); raeumen.forEach(f => f()); raeumen = []; $$('.stapel > li').forEach(l => { l.style.top = '' }); this.ranken?.forEach(f => f()); $('.held-start')?.classList.remove('buehne')
     lichter.forEach(l => l.weg()); $$('[data-aura]').forEach(l => l.replaceWith(Object.assign(l.cloneNode(), { className: 'aura' })))
     if (neueSeite) this.bedient = false
   }
 }
-if (bewegt) {
+function weich() {
+  if (!window.Lenis || !matchMedia('(pointer:fine)').matches) return
+  lenis = new Lenis({ anchors: { offset: -90 }, lerp: .11 }); lenis.on('scroll', ScrollTrigger.update)
+}
+if (window.gsap) {
   gsap.registerPlugin(ScrollTrigger, SplitText)
-  if (window.Lenis && matchMedia('(pointer:fine)').matches) {
-    lenis = new Lenis({ anchors: { offset: -90 }, lerp: .11 })
-    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0)
-  }
+  gsap.ticker.add(t => lenis?.raf(t * 1000)); gsap.ticker.lagSmoothing(0)
+  if (bewegt) weich()
 }
 document.fonts.ready.then(() => seite.starten())

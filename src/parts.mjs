@@ -26,8 +26,16 @@ export const halt = (inner, cls = '') => `
 export const bild = (root, name, alt, pos = '50% 50%', extra = '') =>
   `<img src="${root}assets/img/${name}.webp" alt="${alt}" style="object-position:${pos}" ${extra}>`
 
-const telIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg>'
-export const anrufen = (cls = 'knopf') => `<a class="${cls}" href="${firma.telHref}">${telIcon}<span>${firma.tel}</span></a>`
+const svg = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
+const linie = d => svg(`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</g>`)
+export const icon = {
+  telefon: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg>',
+  mail: linie('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>'),
+  ort: linie('<path d="M12 21.500s7-6.300 7-11.700a7 7 0 0 0-14 0c0 5.400 7 11.700 7 11.700Z"/><circle cx="12" cy="9.800" r="2.500"/>'),
+  uhr: linie('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.300 2"/>')
+}
+export const pause = `<button type="button" class="ruhe" aria-label="Animationen anhalten"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p-halt" d="M7 4.500v11M13 4.500v11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="p-los" d="M6.500 4v12l9.500-6Z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg></button>`
+export const anrufen = (cls = 'knopf') => `<a class="${cls}" href="${firma.telHref}">${icon.telefon}<span>${firma.tel}</span></a>`
 
 export const ablauf = (titel = 'Vom ersten Anruf bis zum festen Team') => `
 <section class="ablauf" aria-labelledby="ablauf-t">
@@ -46,9 +54,9 @@ export const ablauf = (titel = 'Vom ersten Anruf bis zum festen Team') => `
   </div>
 </section>`
 
-export const kontakt = (root, anliegen = '') => `
+export const kontakt = (root, anliegen = '', solo = false) => `
 <section class="kontakt" id="nachricht" aria-labelledby="kontakt-t">
-  <canvas class="aura" data-aura="unten" aria-hidden="true"></canvas>
+  <canvas class="aura" data-aura="unten" aria-hidden="true"></canvas>${solo ? pause : ''}
   <div class="rahmen kontakt-raster">
     <div>
       <h2 id="kontakt-t">Erzählen Sie uns, was Sie brauchen</h2>

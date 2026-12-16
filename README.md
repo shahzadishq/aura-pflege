@@ -33,8 +33,8 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 
 ## Animationen
 
-GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher können Animationen über den Pausenknopf im Menü anhalten. Wer im Betriebssystem reduzierte Bewegung eingestellt hat, sieht die ruhige Fassung automatisch.
+GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher können Animationen über den Knopf unten rechts im Einstieg anhalten und fortsetzen. Wer im Betriebssystem reduzierte Bewegung eingestellt hat, sieht die ruhige Fassung automatisch.
 
 Der Wegweiser ist eine feste Entscheidungsfolge in `src/main.js` (`fragen`), keine KI. Er speichert nichts.
 
-Lizenzen: GSAP Standard License (gsap.com/standard-license), Lenis MIT. Schriften: Parkinsans und Atkinson Hyperlegible Next, beide SIL Open Font License, lokal eingebunden.
+Lizenzen: GSAP Standard License (gsap.com/standard-license), Lenis MIT. Schrift: Montserrat wie auf der bisherigen Website, SIL Open Font License, lokal eingebunden.

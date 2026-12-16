@@ -1,4 +1,4 @@
-import { firma, leistungen, halt, bild, anrufen, ablauf, kontakt } from './parts.mjs'
+import { firma, leistungen, halt, bild, anrufen, ablauf, kontakt, pause } from './parts.mjs'
 
 const team = [
   ['ahrens', 'Jan-Henrik Ahrens', 'Geschäftsführer', '48% 30%'],
@@ -12,7 +12,7 @@ const teamListe = (root, nur) => `<ul class="team">${team.filter(t => !nur || nu
 const lagen = [
   { id: 'zuhause', wahl: 'Für mich oder meine Eltern', titel: '<span>Zu Hause bleiben.</span> <span>Wir kommen vorbei.</span>', text: 'Wir pflegen, versorgen und helfen im Haushalt, dort wo das Leben vertraut ist. Ihr ambulanter Pflegedienst in Hannover.', slug: 'ambulante-tourenpflege', link: 'Mehr zur Tourenpflege', img: 'zuhause', alt: 'Pflegerin und Seniorin schauen gemeinsam ein Fotoalbum an', pos: '22% 50%' },
   { id: 'kind', wahl: 'Für mein Kind', titel: '<span>Ihr Kind geht zur Schule.</span> <span>Wir gehen mit.</span>', text: 'Eine feste Begleitung in Kita und Schule für Kinder und Jugendliche mit besonderem Förderbedarf, chronischer Erkrankung oder Behinderung.', slug: 'kita-schulbegleitung', link: 'Mehr zur Schulbegleitung', img: 'schule', alt: 'Begleiterin und Schulkind packen gemeinsam eine Brotdose', pos: '46% 50%' },
-  { id: 'intensiv', wahl: 'Bei intensivem Pflegebedarf', titel: '<span>Rund um die Uhr versorgt.</span> <span>In den eigenen Wänden.</span>', text: 'Eine Fachkraft ist nur für einen Menschen da, bis zu 24 Stunden am Tag. Auch den Übergang aus der Klinik organisieren wir.', slug: 'intensivpflege', link: 'Mehr zur Intensivpflege', img: 'intensiv', alt: 'Pflegefachkraft legt einem Mann im Rollstuhl die Hand auf die Schulter', pos: '50% 48%' },
+  { id: 'intensiv', wahl: 'Bei intensivem Pflegebedarf', titel: '<span>Rund um die Uhr.</span> <span>Im eigenen Zuhause.</span>', text: 'Eine Fachkraft ist nur für einen Menschen da, bis zu 24 Stunden am Tag. Auch den Übergang aus der Klinik organisieren wir.', slug: 'intensivpflege', link: 'Mehr zur Intensivpflege', img: 'intensiv', alt: 'Pflegefachkraft legt einem Mann im Rollstuhl die Hand auf die Schulter', pos: '50% 48%' },
   { id: 'psyche', wahl: 'Bei psychischer Erkrankung', titel: 'Wenn der Alltag schwerfällt, sind wir da.', text: 'Wir besuchen Sie zu Hause, hören zu und finden mit Ihnen zurück in einen Tag, der trägt. Sie bestimmen Richtung und Tempo.', slug: 'ambulante-psychiatrische-pflege', link: 'Mehr zur psychiatrischen Pflege', img: 'gespraech', alt: 'Zwei Frauen im ruhigen Gespräch in einem hellen Raum', pos: '2% 50%' }
 ]
 
@@ -38,11 +38,18 @@ const start = {
       <div role="tablist" aria-labelledby="wahl-frage">
         ${lagen.map((l, i) => `<button type="button" role="tab" id="wahl-${l.id}" aria-controls="lage-${l.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${l.wahl}</button>`).join('')}
       </div>
+      ${pause}
     </div>
   </div>
   <div class="aussage"><div class="rahmen">
-    <p data-worte>Mehr als 110 Menschen in Hannover verlassen sich auf uns. Dahinter stehen über 55 Kolleginnen und Kollegen und mehr als 17 Jahre Erfahrung in Pflege und Begleitung.</p>
+    <p data-worte>Ein würdevolles Leben ist keine Selbstverständlichkeit, sondern ein Recht. Dafür sind wir jeden Tag in Hannover unterwegs.</p>
   </div></div>
+</section>
+
+<section class="zahlen" aria-label="AURA in Zahlen">
+  <dl class="rahmen">
+    ${[[110, 'Klientinnen und Klienten'], [55, 'Mitarbeitende'], [17, 'Jahre Erfahrung'], [5, 'Auszeichnungen']].map(([n, t]) => `<div><dt>${t}</dt><dd><span data-zahl>${n}</span>+</dd></div>`).join('')}
+  </dl>
 </section>
 
 <section class="leistungen" aria-labelledby="leistungen-t">
@@ -100,6 +107,7 @@ const seitenkopf = (root, { titel, text, img, alt, pos, extra = '' }) => `
     <div class="held-text"><h1 class="held-titel">${titel}</h1><p class="gross">${text}</p><p class="aktionen">${anrufen('knopf')}${extra || '<a class="textlink" href="#nachricht">Nachricht schreiben</a>'}</p></div>
     ${halt(bild(root, img, alt, pos, 'fetchpriority="high"'), 'halt-gross')}
   </div>
+  ${pause}
 </section>`
 
 const aufgaben = (titel, text, liste) => `
@@ -201,7 +209,7 @@ const karriere = {
 const kontaktSeite = {
   slug: 'kontakt', title: 'Kontakt | AURA Pflegedienst Hannover',
   desc: 'AURA Pflegedienst, Sokelantstraße 5, 30165 Hannover. Telefon 0511 899 491 00, Montag bis Freitag 8 bis 16 Uhr.',
-  body: root => `<div class="kontakt-solo">${kontakt(root).replace('<h2 id="kontakt-t">', '<h1 id="kontakt-t">').replace('brauchen</h2>', 'brauchen</h1>')}</div>` + ablauf('Was nach Ihrem Anruf passiert')
+  body: root => `<div class="kontakt-solo">${kontakt(root, '', true).replace('<h2 id="kontakt-t">', '<h1 id="kontakt-t">').replace('brauchen</h2>', 'brauchen</h1>')}</div>` + ablauf('Was nach Ihrem Anruf passiert')
 }
 
 export const pages = [start, tour, schule, intensiv, psyche, ueber, karriere, kontaktSeite]
