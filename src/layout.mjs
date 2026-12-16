@@ -23,11 +23,11 @@ export function layout(page, root) {
 <meta property="og:title" content="${page.title}">
 <meta property="og:description" content="${page.desc}">
 <meta property="og:locale" content="de_DE">
-<meta name="theme-color" content="#e3eef6">
+<meta name="theme-color" content="#061c2e">
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/fonts/parkinsans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/style.css">
-<script>try{var s=localStorage.getItem('aura-schrift');if(s)document.documentElement.dataset.schrift=s}catch(e){}</script>
+<script>(function(d,r){try{var s=localStorage.getItem('aura-schrift');if(s)d.dataset.schrift=s;var v=localStorage.getItem('aura-ruhe');if(v)r=v==='1'}catch(e){}d.classList.add(r?'ruhig':'bewegt')})(document.documentElement,matchMedia('(prefers-reduced-motion:reduce)').matches)</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -45,6 +45,7 @@ export function layout(page, root) {
       <a href="${href('karriere')}"${aktiv('karriere')}>Karriere</a>
       <a href="${href('kontakt')}"${aktiv('kontakt')}>Kontakt</a>
       <button type="button" class="schrift" aria-pressed="false" title="Schrift vergrößern"><span aria-hidden="true">A<b>A</b></span><span class="nur-vorlesen">Schrift vergrößern</span></button>
+      <button type="button" class="ruhe" aria-pressed="false" title="Animationen anhalten"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="nur-vorlesen">Animationen anhalten</span></button>
     </nav>
     ${anrufen('knopf knopf-kopf')}
   </div>
@@ -63,8 +64,17 @@ ${page.body(root, href)}
     <div><h2>Kontakt</h2><ul><li><a href="${firma.telHref}">${firma.tel}</a></li><li><a href="mailto:${firma.mail}">${firma.mail}</a></li><li>${firma.strasse}, ${firma.ort}</li><li>${firma.zeiten}</li></ul></div>
   </div>
   <div class="rahmen fuss-ende"><p>© 2026 AURA Pflegedienst GmbH</p><ul>${recht.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
+  <p class="riese" aria-hidden="true"><span>A</span><span>U</span><span>R</span><span>A</span></p>
 </footer>
 <div class="daumen"><a class="knopf" href="${firma.telHref}">Anrufen</a><a class="knopf knopf-still" href="${page.kontaktUnten === false ? href('kontakt') : '#nachricht'}">Nachricht</a></div>
+<button type="button" class="weg-knopf" aria-haspopup="dialog"><span class="kugel" aria-hidden="true"></span><span>Wegweiser</span></button>
+<dialog class="weg" aria-labelledby="weg-t" data-lenis-prevent>
+  <div class="weg-kopf"><span class="kugel" aria-hidden="true"></span><div><h2 id="weg-t">Wegweiser</h2><p>In zwei Fragen zur passenden Hilfe</p></div><button type="button" class="weg-zu" aria-label="Wegweiser schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button></div>
+  <div class="weg-verlauf" aria-live="polite"></div>
+  <p class="weg-hinweis">Geführte Auswahl, es wird nichts gespeichert. Bei Lebensgefahr: <a href="tel:112">112</a></p>
+</dialog>
+<script type="application/json" id="weg-ziele">${JSON.stringify(Object.fromEntries([...leistungen.map(l => [l.slug, [l.name.replace('&shy;', ''), href(l.slug)]]), ['karriere', ['Karriere bei AURA', href('karriere')]]]))}</script>
+${['gsap', 'ScrollTrigger', 'SplitText', 'lenis'].map(n => `<script src="${root}assets/lib/${n}.min.js" defer></script>`).join('\n')}
 <script src="${root}assets/main.js" defer></script>
 </body>
 </html>

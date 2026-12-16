@@ -1,6 +1,6 @@
 # AURA Pflegedienst, Website
 
-Neues Design für aura-pflegedienst.com. Statisches HTML, CSS und JavaScript ohne Abhängigkeiten.
+Neues Design für aura-pflegedienst.com. Statisches HTML, CSS und JavaScript. Alle Bibliotheken und Schriften liegen lokal, es werden keine fremden Server angesprochen.
 
 ## Ansehen
 
@@ -16,7 +16,7 @@ Neues Design für aura-pflegedienst.com. Statisches HTML, CSS und JavaScript ohn
 | `src/parts.mjs` | Kontaktdaten, Leistungen, Formular, Ablauf |
 | `src/layout.mjs` | Kopf, Menü, Fuß, Meta-Angaben |
 | `src/style.css` | Design; Farben stehen oben in `:root` |
-| `src/main.js` | Menü, Auswahl auf der Startseite, Schriftgröße, Formular |
+| `src/main.js` | Bedienung, Wegweiser, Aura-Licht (WebGL), Scroll-Animationen |
 
 Danach `node build.mjs` ausführen. Die fertigen Seiten liegen in `docs/`.
 
@@ -31,4 +31,10 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 - **Rechtliches:** Impressum, Datenschutz und Barrierefreiheit verlinken auf die bestehende Website. Diese Seiten müssen vor einem Umzug der Domain übernommen werden.
 - **Texte:** Auf Basis der bisherigen Website neu formuliert. Bitte fachlich prüfen.
 
-Schriften: Parkinsans und Atkinson Hyperlegible Next, beide SIL Open Font License, lokal eingebunden.
+## Animationen
+
+GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher können Animationen über den Pausenknopf im Menü anhalten. Wer im Betriebssystem reduzierte Bewegung eingestellt hat, sieht die ruhige Fassung automatisch.
+
+Der Wegweiser ist eine feste Entscheidungsfolge in `src/main.js` (`fragen`), keine KI. Er speichert nichts.
+
+Lizenzen: GSAP Standard License (gsap.com/standard-license), Lenis MIT. Schriften: Parkinsans und Atkinson Hyperlegible Next, beide SIL Open Font License, lokal eingebunden.

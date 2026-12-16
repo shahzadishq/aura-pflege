@@ -1,40 +1,58 @@
-// Menü
-const menueKnopf = document.querySelector('.menue-knopf'), menue = document.getElementById('menue')
+/* Aufbau: 1. Bedienung, 2. Wegweiser, 3. Aura-Licht (WebGL), 4. Bewegung beim Scrollen.
+   Ohne JavaScript oder mit angehaltenen Animationen bleiben alle Inhalte sichtbar. */
+const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)]
+const wurzel = document.documentElement
+const merke = (k, v) => { try { localStorage.setItem(k, v) } catch {} }
+const bewegt = wurzel.classList.contains('bewegt') && !!window.gsap
+let lenis
+
+/* 1. Bedienung */
+const menueKnopf = $('.menue-knopf'), unter = $('.unter-knopf')
 const auf = (knopf, ja) => knopf.setAttribute('aria-expanded', ja)
 const offen = knopf => knopf.getAttribute('aria-expanded') === 'true'
 menueKnopf.addEventListener('click', () => auf(menueKnopf, !offen(menueKnopf)))
-const unter = document.querySelector('.unter-knopf')
 unter.addEventListener('click', () => auf(unter, !offen(unter)))
-document.addEventListener('click', e => { if (!e.target.closest('.unter')) auf(unter, false) })
+document.addEventListener('click', e => {
+  if (!e.target.closest('.unter')) auf(unter, false)
+  if (!e.target.closest('.kopf')) auf(menueKnopf, false)
+})
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return
   if (offen(unter)) { auf(unter, false); unter.focus() } else if (offen(menueKnopf)) { auf(menueKnopf, false); menueKnopf.focus() }
 })
 
-// Größere Schrift, pro Gerät gemerkt
-const schrift = document.querySelector('.schrift'), wurzel = document.documentElement
+const schrift = $('.schrift'), ruhe = $('.ruhe')
 const zeigSchrift = () => schrift.setAttribute('aria-pressed', wurzel.dataset.schrift === 'gross')
 zeigSchrift()
 schrift.addEventListener('click', () => {
   wurzel.dataset.schrift = wurzel.dataset.schrift === 'gross' ? '' : 'gross'
-  try { localStorage.setItem('aura-schrift', wurzel.dataset.schrift) } catch {}
-  zeigSchrift()
+  merke('aura-schrift', wurzel.dataset.schrift); zeigSchrift()
+  if (bewegt) { seite.beenden(); seite.starten() }
 })
+ruhe.setAttribute('aria-pressed', wurzel.classList.contains('ruhig'))
+ruhe.addEventListener('click', () => { merke('aura-ruhe', wurzel.classList.contains('ruhig') ? '0' : '1'); location.reload() })
 
-// Auswahl auf der Startseite
-const tabs = [...document.querySelectorAll('[role=tab]')]
-if (tabs.length) {
-  const halt = document.querySelector('.held .halt')
+function auswahl() {
+  const tabs = $$('[role=tab]')
+  if (!tabs.length) return
+  const halt = $('.held .halt')
   const waehle = (tab, fokus) => {
     const id = tab.id.slice(5)
     tabs.forEach(t => { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1 })
-    document.querySelectorAll('.lage').forEach(l => { l.hidden = l.dataset.lage !== id })
-    halt.querySelectorAll('img').forEach(b => {
+    $$('.lage').forEach(l => { l.hidden = l.dataset.lage !== id })
+    $$('img', halt).forEach(b => {
       const an = b.dataset.lage === id
       b.classList.toggle('an', an); an ? b.removeAttribute('aria-hidden') : b.setAttribute('aria-hidden', 'true')
     })
-    halt.classList.remove('greift'); void halt.offsetWidth; halt.classList.add('greift')
-    if (fokus) tab.focus()
+    if (bewegt) {
+      const lage = $('#lage-' + id)
+      gsap.fromTo(lage.children, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .08, ease: 'power3.out', overwrite: true })
+      const k = { keyframes: { scale: [1, 1.07, 1] }, duration: 1.1, ease: 'sine.inOut', svgOrigin: '300 300' }
+      gsap.to($('.hand-l', halt), { ...k, keyframes: { rotation: [0, 26, 0], scale: [1, 1.07, 1] } })
+      gsap.to($('.hand-r', halt), { ...k, keyframes: { rotation: [0, -26, 0], scale: [1, 1.07, 1] } })
+      lichter.forEach(l => l.puls())
+    }
+    if (fokus) tab.focus({ preventScroll: true })
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => { if (t.getAttribute('aria-selected') !== 'true') waehle(t) })
@@ -45,24 +63,300 @@ if (tabs.length) {
   })
 }
 
-// Formular: füllt eine E-Mail vor. Beim Anschluss an ein Backend hier ersetzen.
-document.querySelectorAll('form[data-mailto]').forEach(form => {
-  const status = form.querySelector('[data-status]')
-  form.addEventListener('submit', e => {
-    e.preventDefault()
-    let erstes
-    form.querySelectorAll('[required]').forEach(f => {
-      const leer = !f.value.trim()
-      f.setAttribute('aria-invalid', leer)
-      if (leer && !erstes) erstes = f
+// Formular füllt eine E-Mail vor. Beim Anschluss an ein Backend hier ersetzen.
+function formulare() {
+  $$('form[data-mailto]').forEach(form => {
+    const status = $('[data-status]', form)
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      let erstes
+      $$('[required]', form).forEach(f => {
+        const leer = !f.value.trim()
+        f.setAttribute('aria-invalid', leer)
+        if (leer && !erstes) erstes = f
+      })
+      if (erstes) {
+        status.textContent = `Bitte füllen Sie noch das Feld „${$(`label[for=${erstes.id}]`, form).textContent}“ aus.`
+        status.classList.add('fehler'); erstes.focus(); return
+      }
+      status.classList.remove('fehler')
+      const d = new FormData(form), text = [...d].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')
+      status.textContent = 'Ihre E-Mail ist vorbereitet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Hat sich nichts geöffnet? Dann rufen Sie uns an: 0511 899 491 00.'
+      location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Anfrage: ' + d.get('Anliegen'))}&body=${encodeURIComponent(text)}`
     })
-    if (erstes) {
-      status.textContent = `Bitte füllen Sie noch das Feld „${form.querySelector(`label[for=${erstes.id}]`).textContent}“ aus.`
-      status.classList.add('fehler'); erstes.focus(); return
-    }
-    status.classList.remove('fehler')
-    const d = new FormData(form), text = [...d].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')
-    status.textContent = 'Ihre E-Mail ist vorbereitet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Hat sich nichts geöffnet? Dann rufen Sie uns an: 0511 899 491 00.'
-    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Anfrage: ' + d.get('Anliegen'))}&body=${encodeURIComponent(text)}`
   })
-})
+}
+
+/* 2. Wegweiser: feste Fragen, feste Antworten */
+const ziele = JSON.parse($('#weg-ziele').textContent)
+const lage = { frage: 'Was beschreibt die Situation am besten?', wahl: [
+  ['Hilfe bei Körperpflege oder Haushalt', { ziel: 'ambulante-tourenpflege', text: 'Dafür ist unsere Tourenpflege da. Wir kommen zu Ihnen nach Hause und sprechen vorab durch, welche Unterstützung sinnvoll ist.' }],
+  ['Beatmung oder Versorgung rund um die Uhr', { ziel: 'intensivpflege', text: 'Das übernimmt unsere Intensivpflege: eine Fachkraft für einen Menschen, bis zu 24 Stunden am Tag.' }],
+  ['Eine psychische Erkrankung', { ziel: 'ambulante-psychiatrische-pflege', text: 'Unsere psychiatrische Pflege besucht Sie zu Hause und richtet sich nach Ihrem Tempo. Am Anfang steht ein persönliches Gespräch.' }],
+  ['Ich weiß es noch nicht genau', { text: 'Das ist völlig in Ordnung. Rufen Sie uns an, dann klären wir gemeinsam, was hilft. Das Erstgespräch ist unverbindlich.' }]] }
+const fragen = { frage: 'Guten Tag! Für wen suchen Sie Unterstützung?', wahl: [
+  ['Für mich', lage], ['Für jemanden in der Familie', lage],
+  ['Für mein Kind', { frage: 'Wo braucht Ihr Kind Unterstützung?', wahl: [
+    ['In der Kita oder Schule', { ziel: 'kita-schulbegleitung', text: 'Eine feste Begleitung geht mit Ihrem Kind durch den Tag, im Unterricht und in der Gruppe.' }],
+    ['Zu Hause, rund um die Uhr', { ziel: 'intensivpflege', text: 'Sprechen Sie mit uns über Intensivpflege zu Hause. Wir klären am Telefon, ob und wie wir Ihr Kind versorgen können.' }]] }],
+  ['Ich suche Arbeit', { ziel: 'karriere', text: 'Schön! Wir suchen Pflegefachkräfte, pädagogische Fachkräfte und Menschen, die neu einsteigen möchten.' }]] }
+const weg = $('.weg'), verlauf = $('.weg-verlauf')
+const el = (tag, klasse, text) => Object.assign(document.createElement(tag), { className: klasse || '', textContent: text || '' })
+function blase(text, klasse) { const b = el('p', 'blase ' + (klasse || ''), text); verlauf.append(b); return b }
+function schritt(s) {
+  blase(s.frage || s.text)
+  const reihe = el('div', 'weg-wahl')
+  if (s.wahl) s.wahl.forEach(([t, dann]) => {
+    const b = el('button', '', t); b.type = 'button'
+    b.onclick = () => {
+      reihe.remove(); blase(t, 'ich')
+      const p = el('p', 'blase tippt'); p.innerHTML = '<i></i><i></i><i></i>'; verlauf.append(p); verlauf.scrollTop = 1e5
+      setTimeout(() => { p.remove(); schritt(dann) }, bewegt ? 650 : 0)
+    }
+    reihe.append(b)
+  })
+  else {
+    if (s.ziel) { const a = el('a', 'knopf', ziele[s.ziel][0]); a.href = ziele[s.ziel][1]; a.onclick = () => weg.close(); reihe.append(a) }
+    if (s.ziel !== 'karriere') { const a = el('a', 'knopf knopf-still', '0511 899 491 00 anrufen'); a.href = 'tel:+4951189949100'; reihe.append(a) }
+    const n = el('button', 'weg-neu', 'Von vorn beginnen'); n.type = 'button'; n.onclick = neu; reihe.append(n)
+  }
+  verlauf.append(reihe); verlauf.scrollTop = 1e5
+  if (verlauf.children.length > 2) reihe.firstChild.focus({ preventScroll: true })
+}
+const neu = () => { verlauf.replaceChildren(); schritt(fragen) }
+$('.weg-knopf').addEventListener('click', () => { neu(); weg.showModal(); lenis?.stop() })
+$('.weg-zu').addEventListener('click', () => weg.close())
+weg.addEventListener('click', e => { if (e.target === weg) weg.close() })
+weg.addEventListener('close', () => lenis?.start())
+
+/* 3. Aura: ein Lichtkranz in den Logofarben */
+let lichter = []
+const SHADER = `precision mediump float;
+uniform vec2 c,g,m;uniform float r,t,p,u;
+float h(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float f(vec2 x){float a=0.,b=.5;for(int i=0;i<4;i++){a+=b*n(x);x=x*2.03+vec2(1.7,9.2);b*=.5;}return a;}
+void main(){
+  vec2 q=(gl_FragCoord.xy-c)/r;q+=m*.06;
+  vec2 w=vec2(f(q*1.1+t*.11),f(q*1.1-t*.09+4.))-.5;
+  vec2 z=q+w*1.25;float d=length(z);
+  float ring=exp(-pow(abs(d-1.12-p*.25)*1.75,2.));
+  float weit=exp(-d*.85)*.5;
+  float strom=f(z*1.7+vec2(t*.16,-t*.12));
+  float s=smoothstep(-.75,.75,z.x+w.y*1.4);
+  vec3 blau=vec3(.07,.46,.80),orange=vec3(.97,.43,.12),gruen=vec3(.60,.76,.14);
+  vec3 k=mix(blau,orange,s);
+  k=mix(k,gruen,smoothstep(.15,1.15,z.y)*.62*(1.-abs(s-.5)));
+  float l=ring*(.32+1.05*strom*strom*2.)*(1.+p*.7)+weit*.34;
+  vec3 nacht=vec3(.024,.110,.180);
+  vec3 o=nacht+k*l*u;
+  o+=(h(gl_FragCoord.xy+t)-.5)/160.;
+  gl_FragColor=vec4(o,1.);
+}`
+class Licht {
+  constructor(leinwand) {
+    this.l = leinwand; this.art = leinwand.dataset.aura
+    const gl = this.gl = leinwand.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' })
+    if (!gl) return
+    const bau = (typ, q) => { const s = gl.createShader(typ); gl.shaderSource(s, q); gl.compileShader(s); return s }
+    const pr = gl.createProgram()
+    gl.attachShader(pr, bau(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'))
+    gl.attachShader(pr, bau(gl.FRAGMENT_SHADER, SHADER)); gl.linkProgram(pr)
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this.gl = null; return }
+    gl.useProgram(pr)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0)
+    this.u = Object.fromEntries(['c', 'g', 'm', 'r', 't', 'p', 'u'].map(k => [k, gl.getUniformLocation(pr, k)]))
+    this.p = 0; this.mx = this.my = this.zx = this.zy = 0; this.start = performance.now() - 2e4
+    this.maus = e => { this.zx = e.clientX / innerWidth * 2 - 1; this.zy = 1 - e.clientY / innerHeight * 2 }
+    addEventListener('pointermove', this.maus, { passive: true })
+    this.io = new IntersectionObserver(([e]) => { this.sicht = e.isIntersecting; if (this.sicht && !this.lauf) this.bild() })
+    this.io.observe(leinwand)
+    this.ro = new ResizeObserver(() => { this.mass(); if (!bewegt) this.bild() }); this.ro.observe(leinwand); this.mass()
+  }
+  mass() {
+    const b = this.l.clientWidth, h = this.l.clientHeight, s = Math.min(.5, 620 / b)
+    if (!b) return
+    this.s = s; this.l.width = b * s; this.l.height = h * s
+  }
+  puls() { this.p = 1 }
+  bild = () => {
+    this.lauf = 0
+    const { gl, u, l, s } = this
+    if (!gl || !s) return
+    const k = l.getBoundingClientRect(), halt = this.art === 'halt' && $('.halt', l.parentElement)
+    let x = k.width / 2, y = k.height * 1.02, r = Math.max(k.width * .42, 320), kraft = .8
+    if (halt) { const h = halt.getBoundingClientRect(); x = h.left - k.left + h.width / 2; y = h.top - k.top + h.height * .49; r = h.width * .46; kraft = 1 }
+    this.p *= .965; this.mx += (this.zx - this.mx) * .04; this.my += (this.zy - this.my) * .04
+    gl.viewport(0, 0, l.width, l.height)
+    gl.uniform2f(u.c, x * s, (k.height - y) * s); gl.uniform1f(u.r, r * s); gl.uniform2f(u.m, this.mx, this.my)
+    gl.uniform1f(u.t, (performance.now() - this.start) / 1000); gl.uniform1f(u.p, this.p); gl.uniform1f(u.u, kraft)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    l.classList.add('an')
+    if (bewegt && this.sicht) this.lauf = requestAnimationFrame(this.bild)
+  }
+  weg() { cancelAnimationFrame(this.lauf); this.io?.disconnect(); this.ro?.disconnect(); removeEventListener('pointermove', this.maus); this.sicht = false; this.gl?.getExtension('WEBGL_lose_context')?.loseContext() }
+}
+
+/* 4. Bewegung */
+const BLATT = 'M0 0C6-34 44-66 112-62C108-18 62 18 0 0Z', ADER = 'M4-1C34-12 62-28 92-52'
+function ranke(liste) {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg')
+  svg.setAttribute('class', 'ranke'); svg.setAttribute('aria-hidden', 'true'); liste.prepend(svg)
+  let blaetter = [], pfad, stand = bewegt ? 0 : 1
+  const zeig = () => {
+    if (pfad) pfad.style.strokeDashoffset = 1 - stand
+    blaetter.forEach(b => b.el.classList.toggle('auf', stand >= b.bei))
+    $$(':scope > li', liste).forEach((li, i) => li.classList.toggle('da', stand >= (blaetter[i]?.bei ?? 0) - .01))
+  }
+  const bau = () => {
+    const B = liste.clientWidth, H = liste.clientHeight, mitte = B > 760, x = mitte ? B / 2 : parseFloat(getComputedStyle(wurzel).fontSize) * 1.6
+    svg.setAttribute('viewBox', `0 0 ${B} ${H}`)
+    const p = $$(':scope > li', liste).map(li => li.offsetTop + parseFloat(getComputedStyle(li, '::before').height) / 2 + parseFloat(getComputedStyle(li).paddingTop || 0))
+    let d = `M${x} 0`, y0 = 0; const w = mitte ? 46 : 12
+    ;[...p, H].forEach((y, i) => { const h = y - y0, a = i % 2 ? -w : w; d += `C${x + a} ${y0 + h * .35} ${x + a} ${y0 + h * .65} ${x} ${y}`; y0 = y })
+    svg.innerHTML = `<path class="stiel" pathLength="1" d="${d}"/>` + p.map((y, i) => {
+      const seite = mitte ? (i % 2 ? -1 : 1) : 1, g = mitte ? Math.min(2, B / 620) : .4, dy = mitte ? 0 : 52
+      return `<g transform="translate(${x} ${y + dy}) scale(${seite * g} ${g})"><g class="blatt"><path d="${BLATT}"/><path class="ader" d="${ADER}"/><g transform="translate(6 34) rotate(48) scale(.62)"><path d="${BLATT}"/><path class="ader" d="${ADER}"/></g></g></g>`
+    }).join('')
+    pfad = $('.stiel', svg); blaetter = $$('.blatt', svg).map((el, i) => ({ el, bei: p[i] / H })); zeig()
+  }
+  const ro = new ResizeObserver(bau); ro.observe(liste); bau()
+  if (bewegt) ScrollTrigger.create({ trigger: liste, start: 'top 62%', end: 'bottom 62%', onUpdate: s => { stand = s.progress; zeig() }, onRefresh: s => { stand = s.progress; zeig() } })
+  return () => { ro.disconnect(); svg.remove() }
+}
+
+function szenen() {
+  const kleinRand = () => wurzel.clientWidth < 768
+  const held = $('.held')
+
+  // Einstieg: Zeilen steigen auf, die Hände schließen sich
+  if (held) {
+    const h1 = $('.lage:not([hidden]) .held-titel, .held-seite .held-titel', held)
+    const t = gsap.timeline({ defaults: { ease: 'power4.out' } })
+    const z = SplitText.create(h1, { type: 'lines', mask: 'lines', linesClass: 'zeile', aria: 'none' })
+    t.from($('.halt-bild', held), { scale: .55, opacity: 0, duration: 1.5 }, .1)
+      .from($('.hand-l', held), { rotation: 130, scale: 1.25, opacity: 0, svgOrigin: '300 300', duration: 1.9 }, .15)
+      .from($('.hand-r', held), { rotation: -130, scale: 1.25, opacity: 0, svgOrigin: '300 300', duration: 1.9 }, .15)
+      .from(z.lines, { yPercent: 110, duration: 1.2, stagger: .12, onComplete: () => z.revert() }, .25)
+      .from([h1.nextElementSibling, h1.nextElementSibling.nextElementSibling, $('.wahl', held)].filter(Boolean), { y: 30, opacity: 0, duration: 1, stagger: .1, clearProps: 'all' }, .65)
+      .call(() => lichter[0]?.puls(), null, .9)
+  }
+
+  // Startseite: das Bild öffnet sich, bis man mitten im Wohnzimmer steht
+  const start = $('.held-start')
+  if (start) {
+    const raster = $('.held-raster', start), halt = $('.halt', start), foto = $('.halt-bild', start), aussage = $('.aussage', start)
+    const worte = SplitText.create($('[data-worte]', aussage), { type: 'words', aria: 'none' }).words
+    if (raster.offsetHeight <= innerHeight + 6) {
+      start.classList.add('buehne')
+      const ort = () => { const h = halt.getBoundingClientRect(), s = start.getBoundingClientRect(); return { x: h.left - s.left, y: h.top - s.top } }
+      const t = gsap.timeline({ scrollTrigger: { trigger: start, start: 'top top', end: () => '+=' + innerHeight * 2.3, pin: true, scrub: .5, invalidateOnRefresh: true, anticipatePin: 1 } })
+      t.to([$('.held-text', start), $('.wahl', start)], { y: -80, autoAlpha: 0, duration: .22, ease: 'power1.in' }, 0)
+        .to($('.griff-l', start), { rotation: 75, scale: 2.6, opacity: 0, svgOrigin: '300 300', duration: .4, ease: 'power1.in' }, 0)
+        .to($('.griff-r', start), { rotation: -75, scale: 2.6, opacity: 0, svgOrigin: '300 300', duration: .4, ease: 'power1.in' }, 0)
+        .to(foto, { left: () => -ort().x, top: () => -ort().y, width: () => start.clientWidth, height: () => innerHeight, borderRadius: 0, duration: .5, ease: 'power2.inOut' }, .02)
+        .to(foto, { '--dunkel': .68, duration: .3 }, .34)
+        .fromTo(aussage, { autoAlpha: 0 }, { autoAlpha: 1, duration: .08 }, .44)
+        .fromTo(worte, { opacity: .16 }, { opacity: 1, duration: .05, stagger: .42 / worte.length }, .48)
+        .to({}, { duration: .12 })
+    } else gsap.fromTo(worte, { opacity: .18 }, { opacity: 1, stagger: .1, scrollTrigger: { trigger: aussage, start: 'top 75%', end: 'bottom 60%', scrub: true } })
+  } else if (held) {
+    gsap.to($('.halt', held), { yPercent: 14, scale: .92, ease: 'none', scrollTrigger: { trigger: held, start: 'top top', end: 'bottom top', scrub: true } })
+  }
+
+  // Überschriften: Zeile für Zeile
+  $$('main section:not(.held) h2:not(.nur-vorlesen), .kontakt h1').forEach(h => SplitText.create(h, {
+    type: 'lines', mask: 'lines', linesClass: 'zeile', aria: 'none', autoSplit: true,
+    onSplit: s => gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .1, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } })
+  }))
+
+  // Leistungen: Karten legen sich übereinander
+  const karten = $$('.stapel > li'), leiste = $('.daumen').offsetHeight
+  // Karten, die höher als der Bildschirm sind, erst bis zum Ende zeigen, dann überdecken
+  karten.forEach(li => { li.style.top = ''; const frei = innerHeight - leiste - 10 - $('.karte', li).offsetHeight; if (frei < parseFloat(getComputedStyle(li).top)) li.style.top = frei + 'px' })
+  karten.forEach((li, i) => {
+    const naechste = karten[i + 1], k = $('.karte', li)
+    if (naechste && getComputedStyle(li).position === 'sticky') gsap.to(k, { scale: .9 + i * .012, '--schatten': .5, ease: 'none', scrollTrigger: { trigger: naechste, start: 'top bottom', end: 'top 12%', scrub: true } })
+    gsap.fromTo($('img', li), { yPercent: -7, scale: 1.2 }, { yPercent: 7, scale: 1.08, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: true } })
+    gsap.from($$('.punkte li', li), { x: -30, opacity: 0, duration: .7, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 45%', once: true } })
+  })
+
+  // Team: jede Person wird von zwei Händen gehalten
+  $$('.team li').forEach((li, i) => {
+    const t = gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 92%', end: 'top 45%', scrub: .6 }, delay: kleinRand() ? 0 : i * .1 })
+    t.from($('.hand-l', li), { rotation: 110, svgOrigin: '300 300', opacity: 0 }, 0).from($('.hand-r', li), { rotation: -110, svgOrigin: '300 300', opacity: 0 }, 0).from($('.halt-bild', li), { scale: .6 }, 0)
+  })
+
+  // Aufgabenlisten leuchten nacheinander auf
+  $$('.aufgaben dl > div').forEach(d => gsap.fromTo(d, { opacity: .22, x: 24 }, { opacity: 1, x: 0, ease: 'none', scrollTrigger: { trigger: d, start: 'top 88%', end: 'top 58%', scrub: true } }))
+  $$('.stellen li').forEach(d => gsap.from(d, { y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: d, start: 'top 90%', once: true } }))
+
+  $$('.einschub .schale').forEach(s => {
+    gsap.from(s, { clipPath: 'inset(45% 22% 45% 22% round 20rem)', ease: 'none', scrollTrigger: { trigger: s, start: 'top 95%', end: 'top 35%', scrub: true } })
+    gsap.fromTo($('img', s), { scale: 1.3 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } })
+  })
+
+  const zitat = $('.stimmen [data-worte]')
+  if (zitat) {
+    gsap.fromTo(SplitText.create(zitat, { type: 'words', aria: 'none' }).words, { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: zitat, start: 'top 78%', end: 'bottom 48%', scrub: true } })
+    gsap.from('.stimmen-klein > *', { y: 60, opacity: 0, duration: 1, stagger: .15, ease: 'power3.out', scrollTrigger: { trigger: '.stimmen-klein', start: 'top 82%', once: true } })
+  }
+
+  if ($('.arbeit')) {
+    gsap.fromTo('.arbeit', { clipPath: 'inset(0% 7% 0% 7% round 4rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 0rem)', ease: 'none', scrollTrigger: { trigger: '.arbeit', start: 'top bottom', end: 'top 25%', scrub: true } })
+    gsap.from('.haken li', { x: 50, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.haken', start: 'top 80%', once: true } })
+  }
+  gsap.from('.formular', { y: 110, rotation: 2.5, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '.formular', start: 'top 95%', once: true } })
+  gsap.from('.riese span', { yPercent: 105, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.riese', start: 'top bottom', end: 'bottom bottom', scrub: .4 } })
+}
+
+// Kopfzeile weicht beim Lesen und kommt beim Zurückscrollen wieder
+let zuletzt = 0
+// Der Wegweiser erscheint nach dem Einstieg und macht am Formular Platz
+const wegSichtbar = () => {
+  const f = $('#nachricht')?.getBoundingClientRect().top ?? Infinity
+  $('.weg-knopf').classList.toggle('da', scrollY > innerHeight * .5 && f > innerHeight * .7)
+}
+addEventListener('scroll', () => {
+  const y = scrollY, kopf = $('.kopf')
+  wegSichtbar()
+  if (Math.abs(y - zuletzt) < 6) return
+  kopf.classList.toggle('weg-oben', y > zuletzt && y > 300 && !offen(menueKnopf) && !offen(unter) && !kopf.contains(document.activeElement))
+  zuletzt = y
+}, { passive: true })
+
+if (bewegt && matchMedia('(pointer:fine)').matches) {
+  // Knöpfe folgen dem Zeiger ein kleines Stück
+  let k
+  addEventListener('pointermove', e => {
+    const n = e.target.closest?.('.knopf')
+    if (k && k !== n) gsap.to(k, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.45)' })
+    if (k = n) { const r = n.getBoundingClientRect(); gsap.to(n, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .28, duration: .35 }) }
+  }, { passive: true })
+}
+
+const seite = window.auraSeite = {
+  starten(neu) {
+    if (neu !== false) { if (!this.bedient) { auswahl(); formulare(); this.bedient = true } }
+    lichter = $$('[data-aura]').map(l => new Licht(l))
+    this.ranken = []
+    const los = () => { this.ranken = $$('[data-ranke]').map(ranke) }
+    if (bewegt) this.ctx = gsap.context(() => { szenen(); los() }); else los()
+    if (bewegt) ScrollTrigger.refresh()
+  },
+  beenden(neueSeite) {
+    this.ctx?.revert(); this.ranken?.forEach(f => f()); $('.held-start')?.classList.remove('buehne')
+    lichter.forEach(l => l.weg()); $$('[data-aura]').forEach(l => l.replaceWith(Object.assign(l.cloneNode(), { className: 'aura' })))
+    if (neueSeite) this.bedient = false
+  }
+}
+if (bewegt) {
+  gsap.registerPlugin(ScrollTrigger, SplitText)
+  if (window.Lenis && matchMedia('(pointer:fine)').matches) {
+    lenis = new Lenis({ anchors: { offset: -90 }, lerp: .11 })
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0)
+  }
+}
+document.fonts.ready.then(() => seite.starten())

@@ -20,7 +20,8 @@ const start = {
   slug: '', title: 'Ambulanter Pflegedienst Hannover | AURA Pflegedienst',
   desc: 'Ambulante Pflege, Intensivpflege, psychiatrische Pflege und Kita- und Schulbegleitung in Hannover. Persönliche Beratung unter 0511 899 491 00.',
   body: (root, href) => `
-<section class="held" aria-label="Für wen suchen Sie Unterstützung?">
+<section class="held held-start" aria-label="Für wen suchen Sie Unterstützung?">
+  <canvas class="aura" data-aura="halt" aria-hidden="true"></canvas>
   <div class="rahmen held-raster">
     <div class="held-text">
       <div class="lagen">
@@ -39,21 +40,23 @@ const start = {
       </div>
     </div>
   </div>
-</section>
-
-<section class="aussage">
-  <div class="rahmen">
-    <p>Mehr als 110 Menschen in Hannover verlassen sich auf uns. Dahinter stehen über 55 Kolleginnen und Kollegen und mehr als 17 Jahre Erfahrung in Pflege und Begleitung.</p>
-  </div>
+  <div class="aussage"><div class="rahmen">
+    <p data-worte>Mehr als 110 Menschen in Hannover verlassen sich auf uns. Dahinter stehen über 55 Kolleginnen und Kollegen und mehr als 17 Jahre Erfahrung in Pflege und Begleitung.</p>
+  </div></div>
 </section>
 
 <section class="leistungen" aria-labelledby="leistungen-t">
   <div class="rahmen">
     <h2 id="leistungen-t">Was wir für Sie tun</h2>
-    <ul class="schalen">
-      ${leistungen.map(l => `<li><a href="${href(l.slug)}"><span class="schale">${bild(root, l.img, l.alt, l.pos, 'loading="lazy"')}</span><h3>${l.name}</h3><p>${l.kurz}</p>${l.neu ? '<p class="neu">Neu bei AURA</p>' : ''}</a></li>`).join('')}
+    <ul class="stapel">
+      ${leistungen.map(l => `<li><article class="karte">
+        <div class="karte-text"><h3>${l.name}</h3><p class="gross">${l.kurz}</p>
+          <ul class="punkte">${l.punkte.map(p => `<li>${p}</li>`).join('')}</ul>
+          <p class="karte-fuss"><a class="knopf" href="${href(l.slug)}">Mehr erfahren<span class="nur-vorlesen"> über ${l.name.replace('&shy;', '')}</span></a>${l.neu ? '<span class="neu">Neu bei AURA</span>' : ''}</p></div>
+        <div class="karte-bild">${bild(root, l.img, l.alt, l.pos, 'loading="lazy"')}</div>
+      </article></li>`).join('')}
     </ul>
-    <p class="ausserdem">Außerdem beraten wir Sie zu Gesundheit und Vorbeugung, betreuen ältere Menschen im Alltag und helfen bei Anträgen. <a href="${href('kontakt')}">Fragen Sie uns einfach.</a></p>
+    <p class="ausserdem gross">Außerdem beraten wir Sie zu Gesundheit und Vorbeugung, betreuen ältere Menschen im Alltag und helfen bei Anträgen. <a href="${href('kontakt')}">Fragen Sie uns einfach.</a></p>
   </div>
 </section>
 
@@ -70,7 +73,7 @@ ${ablauf()}
 <section class="stimmen" aria-labelledby="stimmen-t">
   <div class="rahmen stimmen-raster">
     <h2 id="stimmen-t" class="nur-vorlesen">Was Klienten und Angehörige sagen</h2>
-    <figure class="stimme-gross"><blockquote>„Termine werden eingehalten, auf Wünsche wird eingegangen. Hier stimmt einfach alles!“</blockquote><figcaption>Markus Wobben auf Google</figcaption></figure>
+    <figure class="stimme-gross"><blockquote data-worte>„Termine werden eingehalten, auf Wünsche wird eingegangen. Hier stimmt einfach alles!“</blockquote><figcaption>Markus Wobben auf Google</figcaption></figure>
     <div class="stimmen-klein">
       <figure><blockquote>„Super fair und verständnisvoll mit guter Pflegeleistung. […] Mama war sehr zufrieden!“</blockquote><figcaption>P. S. auf Google</figcaption></figure>
       <figure><blockquote>„Kompetente Beratung. Zuverlässig und sehr freundlich.“</blockquote><figcaption>Der Stieber auf Google</figcaption></figure>
@@ -92,6 +95,7 @@ ${kontakt(root)}`
 
 const seitenkopf = (root, { titel, text, img, alt, pos, extra = '' }) => `
 <section class="held held-seite">
+  <canvas class="aura" data-aura="halt" aria-hidden="true"></canvas>
   <div class="rahmen held-raster">
     <div class="held-text"><h1 class="held-titel">${titel}</h1><p class="gross">${text}</p><p class="aktionen">${anrufen('knopf')}${extra || '<a class="textlink" href="#nachricht">Nachricht schreiben</a>'}</p></div>
     ${halt(bild(root, img, alt, pos, 'fetchpriority="high"'), 'halt-gross')}
@@ -192,7 +196,7 @@ const karriere = {
     + aufgaben('Das haben Sie davon', 'Gute Pflege gelingt nur, wenn es auch den Pflegenden gut geht.', [
       ['Fortbildung', 'Zu 100 Prozent bezahlt, mit Zertifikat. Bei den Themen reden Sie mit.'], ['Feste Ansprechperson', 'Auch vor und nach dem Dienst erreichbar.'],
       ['Austausch', 'Regelmäßige Teambesprechungen und Supervision.'], ['Faire Bezahlung', 'Sie richtet sich nach Ihrer Qualifikation und Ihrer täglichen Arbeit.']])
-    + `<section class="ablauf"><div class="rahmen ablauf-raster"><div class="ablauf-kopf"><h2>So läuft Ihre Bewerbung</h2><p>Eine kurze Nachricht genügt für den Anfang.</p>${anrufen('knopf')}</div><ol class="schritte"><li><h3>Sie schreiben uns</h3><p>Per E-Mail, mit dem Bereich, der Sie interessiert.</p></li><li><h3>Wir rufen zurück</h3><p>In Ruhe besprechen wir Ihre Fragen und Möglichkeiten.</p></li><li><h3>Wir planen Ihren Start</h3><p>Wenn es für beide Seiten passt, vereinbaren wir die nächsten Schritte.</p></li></ol></div></section>`
+    + `<section class="ablauf"><div class="rahmen"><div class="ablauf-kopf"><h2>So läuft Ihre Bewerbung</h2><p class="gross">Eine kurze Nachricht genügt für den Anfang.</p></div><ol class="schritte" data-ranke><li><h3>Sie schreiben uns</h3><p>Per E-Mail, mit dem Bereich, der Sie interessiert.</p></li><li><h3>Wir rufen zurück</h3><p>In Ruhe besprechen wir Ihre Fragen und Möglichkeiten.</p></li><li><h3>Wir planen Ihren Start</h3><p>Wenn es für beide Seiten passt, vereinbaren wir die nächsten Schritte.</p></li></ol></div></section>`
 }
 const kontaktSeite = {
   slug: 'kontakt', title: 'Kontakt | AURA Pflegedienst Hannover',

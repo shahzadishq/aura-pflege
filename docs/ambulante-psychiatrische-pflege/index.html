@@ -9,11 +9,11 @@
 <meta property="og:title" content="Ambulante psychiatrische Pflege in Hannover | AURA Pflegedienst">
 <meta property="og:description" content="Hilfe bei psychischer Erkrankung, zu Hause in der Region Hannover: Krisenrufbereitschaft, Tagesstruktur, Medikamente und Begleitung zu Terminen.">
 <meta property="og:locale" content="de_DE">
-<meta name="theme-color" content="#e3eef6">
+<meta name="theme-color" content="#061c2e">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/parkinsans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
-<script>try{var s=localStorage.getItem('aura-schrift');if(s)document.documentElement.dataset.schrift=s}catch(e){}</script>
+<script>(function(d,r){try{var s=localStorage.getItem('aura-schrift');if(s)d.dataset.schrift=s;var v=localStorage.getItem('aura-ruhe');if(v)r=v==='1'}catch(e){}d.classList.add(r?'ruhig':'bewegt')})(document.documentElement,matchMedia('(prefers-reduced-motion:reduce)').matches)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"AURA Pflegedienst GmbH","url":"https://aura-pflegedienst.com/","telephone":"+4951189949100","email":"info@aura-pflegedienst.com","address":{"@type":"PostalAddress","streetAddress":"Sokelantstraße 5","postalCode":"30165","addressLocality":"Hannover","addressCountry":"DE"},"openingHours":"Mo-Fr 08:00-16:00"}</script>
 </head>
 <body>
@@ -31,6 +31,7 @@
       <a href="../karriere/index.html">Karriere</a>
       <a href="../kontakt/index.html">Kontakt</a>
       <button type="button" class="schrift" aria-pressed="false" title="Schrift vergrößern"><span aria-hidden="true">A<b>A</b></span><span class="nur-vorlesen">Schrift vergrößern</span></button>
+      <button type="button" class="ruhe" aria-pressed="false" title="Animationen anhalten"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="nur-vorlesen">Animationen anhalten</span></button>
     </nav>
     <a class="knopf knopf-kopf" href="tel:+4951189949100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg><span>0511 899 491 00</span></a>
   </div>
@@ -38,14 +39,15 @@
 <main id="inhalt">
 
 <section class="held held-seite">
+  <canvas class="aura" data-aura="halt" aria-hidden="true"></canvas>
   <div class="rahmen held-raster">
     <div class="held-text"><h1 class="held-titel">Sie müssen da nicht allein durch</h1><p class="gross">Wir besuchen Menschen, deren Alltag durch eine psychische Erkrankung schwer geworden ist. Zu Hause, auf Augenhöhe und in Ihrem Tempo.</p><p class="aktionen"><a class="knopf" href="tel:+4951189949100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg><span>0511 899 491 00</span></a><a class="textlink" href="tel:+4915115343724">Direkt zur Fachbereichsleitung: 0151&nbsp;15343724</a></p></div>
     
 <div class="halt halt-gross">
   <div class="halt-bild"><img src="../assets/img/gespraech.webp" alt="Zwei Frauen im ruhigen Gespräch in einem hellen Raum" style="object-position:2% 50%" fetchpriority="high"></div>
   <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/>
-    <path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/>
+    <g class="griff griff-l"><path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/></g>
+    <g class="griff griff-r"><path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/></g>
   </svg>
 </div>
   </div>
@@ -59,40 +61,41 @@
 <div class="halt halt-klein">
   <div class="halt-bild"><img src="../assets/img/mehrabi.webp" alt="Porträt von Yasamin Mehrabi" style="object-position:50% 12%" loading="lazy"></div>
   <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/>
-    <path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/>
+    <g class="griff griff-l"><path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/></g>
+    <g class="griff griff-r"><path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/></g>
   </svg>
 </div><h3>Yasamin Mehrabi</h3><p>Leitung Pflegemanagement</p></li><li>
 <div class="halt halt-klein">
   <div class="halt-bild"><img src="../assets/img/janiszewski.webp" alt="Porträt von Maxim Janiszewski" style="object-position:50% 20%" loading="lazy"></div>
   <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/>
-    <path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/>
+    <g class="griff griff-l"><path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/></g>
+    <g class="griff griff-r"><path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/></g>
   </svg>
 </div><h3>Maxim Janiszewski</h3><p>Fachbereichsleitung Psychiatrie</p></li><li>
 <div class="halt halt-klein">
   <div class="halt-bild"><img src="../assets/img/sonkin.webp" alt="Porträt von Dana Leona Sonkin" style="object-position:50% 12%" loading="lazy"></div>
   <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/>
-    <path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/>
+    <g class="griff griff-l"><path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/></g>
+    <g class="griff griff-r"><path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/></g>
   </svg>
 </div><h3>Dana Leona Sonkin</h3><p>Diplom-Psychologin</p></li></ul></div></section>
 <section class="ablauf" aria-labelledby="ablauf-t">
-  <div class="rahmen ablauf-raster">
+  <div class="rahmen">
     <div class="ablauf-kopf">
       <h2 id="ablauf-t">Vom ersten Anruf bis zum festen Team</h2>
-      <p>Das Erstgespräch ist unverbindlich. Sie müssen dafür nichts vorbereiten.</p>
-      <a class="knopf" href="tel:+4951189949100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg><span>0511 899 491 00</span></a>
+      <p class="gross">Das Erstgespräch ist unverbindlich. Sie müssen dafür nichts vorbereiten.</p>
     </div>
-    <ol class="schritte">
+    <ol class="schritte" data-ranke>
       <li><h3>Persönliches Erstgespräch</h3><p>Am Telefon, bei Ihnen zu Hause oder noch in der Klinik. Wir hören zu und klären, was gebraucht wird.</p></li>
       <li><h3>Ihr Pflegeplan</h3><p>Gemeinsam legen wir fest, wer wann kommt und worauf es Ihnen ankommt.</p></li>
       <li><h3>Anträge und Kosten</h3><p>Wir helfen beim Ausfüllen und sprechen mit Kostenträgern und Behörden.</p></li>
       <li><h3>Verlässliche Betreuung</h3><p>Ein festes Team übernimmt. Ändert sich Ihr Bedarf, passen wir den Plan an.</p></li>
     </ol>
+    <p class="ablauf-ende"><a class="knopf" href="tel:+4951189949100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9.3 3a1.6 1.6 0 0 1 1.6 1.2l.8 3a1.6 1.6 0 0 1-.5 1.6L9.6 10a13 13 0 0 0 4.4 4.4l1.2-1.6a1.6 1.6 0 0 1 1.6-.5l3 .8a1.6 1.6 0 0 1 1.2 1.6l-.2 2.7A2.8 2.8 0 0 1 18 20C10.300 20 4 13.700 4 6a2.800 2.800 0 0 1 2.600-2.800Z" fill="currentColor"/></svg><span>0511 899 491 00</span></a></p>
   </div>
 </section>
 <section class="kontakt" id="nachricht" aria-labelledby="kontakt-t">
+  <canvas class="aura" data-aura="unten" aria-hidden="true"></canvas>
   <div class="rahmen kontakt-raster">
     <div>
       <h2 id="kontakt-t">Erzählen Sie uns, was Sie brauchen</h2>
@@ -130,8 +133,20 @@
     <div><h2>Kontakt</h2><ul><li><a href="tel:+4951189949100">0511 899 491 00</a></li><li><a href="mailto:info@aura-pflegedienst.com">info@aura-pflegedienst.com</a></li><li>Sokelantstraße 5, 30165 Hannover</li><li>Montag bis Freitag, 8 bis 16 Uhr</li></ul></div>
   </div>
   <div class="rahmen fuss-ende"><p>© 2026 AURA Pflegedienst GmbH</p><ul><li><a href="https://aura-pflegedienst.com/impressum/">Impressum</a></li><li><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a></li><li><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></li></ul></div>
+  <p class="riese" aria-hidden="true"><span>A</span><span>U</span><span>R</span><span>A</span></p>
 </footer>
 <div class="daumen"><a class="knopf" href="tel:+4951189949100">Anrufen</a><a class="knopf knopf-still" href="#nachricht">Nachricht</a></div>
+<button type="button" class="weg-knopf" aria-haspopup="dialog"><span class="kugel" aria-hidden="true"></span><span>Wegweiser</span></button>
+<dialog class="weg" aria-labelledby="weg-t" data-lenis-prevent>
+  <div class="weg-kopf"><span class="kugel" aria-hidden="true"></span><div><h2 id="weg-t">Wegweiser</h2><p>In zwei Fragen zur passenden Hilfe</p></div><button type="button" class="weg-zu" aria-label="Wegweiser schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button></div>
+  <div class="weg-verlauf" aria-live="polite"></div>
+  <p class="weg-hinweis">Geführte Auswahl, es wird nichts gespeichert. Bei Lebensgefahr: <a href="tel:112">112</a></p>
+</dialog>
+<script type="application/json" id="weg-ziele">{"ambulante-tourenpflege":["Ambulante Tourenpflege","../ambulante-tourenpflege/index.html"],"kita-schulbegleitung":["Kita- und Schulbegleitung","../kita-schulbegleitung/index.html"],"intensivpflege":["Intensivpflege zu Hause","../intensivpflege/index.html"],"ambulante-psychiatrische-pflege":["Ambulante psychiatrische Pflege","../ambulante-psychiatrische-pflege/index.html"],"karriere":["Karriere bei AURA","../karriere/index.html"]}</script>
+<script src="../assets/lib/gsap.min.js" defer></script>
+<script src="../assets/lib/ScrollTrigger.min.js" defer></script>
+<script src="../assets/lib/SplitText.min.js" defer></script>
+<script src="../assets/lib/lenis.min.js" defer></script>
 <script src="../assets/main.js" defer></script>
 </body>
 </html>

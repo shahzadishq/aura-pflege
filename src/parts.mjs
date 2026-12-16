@@ -7,10 +7,10 @@ export const firma = {
 }
 
 export const leistungen = [
-  { slug: 'ambulante-tourenpflege', name: 'Ambulante Tourenpflege', kurz: 'Grundpflege, Behandlungspflege und Hilfe im Haushalt. Wir kommen zu Ihnen, pünktlich und verlässlich.', img: 'tour-karte', alt: 'Mitarbeiterin von AURA an der offenen Tür des Dienstwagens', pos: '50% 0%' },
-  { slug: 'kita-schulbegleitung', name: 'Kita- und Schul&shy;begleitung', kurz: 'Eine feste Person an der Seite Ihres Kindes, im Unterricht, in der Pause und in der Gruppe.', img: 'schule', alt: 'Begleiterin und Schulkind packen gemeinsam eine Brotdose', pos: '52% 50%' },
-  { slug: 'intensivpflege', name: 'Intensivpflege zu Hause', kurz: 'Eine Fachkraft für einen Menschen, bis zu 24 Stunden am Tag in den eigenen vier Wänden.', img: 'intensiv', alt: 'Pflegefachkraft legt einem Mann im Rollstuhl die Hand auf die Schulter', pos: '50% 45%' },
-  { slug: 'ambulante-psychiatrische-pflege', name: 'Ambulante psychiatrische Pflege', kurz: 'Unterstützung bei psychischer Erkrankung, zu Hause und in Ihrem Tempo. Auch in akuten Krisen.', img: 'gespraech', alt: 'Zwei Frauen im ruhigen Gespräch in einem hellen Raum', pos: '4% 50%', neu: true }
+  { slug: 'ambulante-tourenpflege', name: 'Ambulante Tourenpflege', kurz: 'Grundpflege, Behandlungspflege und Hilfe im Haushalt. Wir kommen zu Ihnen, pünktlich und verlässlich.', img: 'tour-karte', alt: 'Mitarbeiterin von AURA an der offenen Tür des Dienstwagens', pos: '50% 0%', punkte: ['Grundpflege', 'Behandlungspflege', 'Hilfe im Haushalt'] },
+  { slug: 'kita-schulbegleitung', name: 'Kita- und Schul&shy;begleitung', kurz: 'Eine feste Person an der Seite Ihres Kindes, im Unterricht, in der Pause und in der Gruppe.', img: 'schule', alt: 'Begleiterin und Schulkind packen gemeinsam eine Brotdose', pos: '52% 50%', punkte: ['Im Unterricht', 'In der Gruppe', 'Bei chronischer Erkrankung'] },
+  { slug: 'intensivpflege', name: 'Intensivpflege zu Hause', kurz: 'Eine Fachkraft für einen Menschen, bis zu 24 Stunden am Tag in den eigenen vier Wänden.', img: 'intensiv', alt: 'Pflegefachkraft legt einem Mann im Rollstuhl die Hand auf die Schulter', pos: '50% 45%', punkte: ['Beatmung und Überwachung', 'Überleitung aus der Klinik', 'Hilfe bei Anträgen'] },
+  { slug: 'ambulante-psychiatrische-pflege', name: 'Ambulante psychiatrische Pflege', kurz: 'Unterstützung bei psychischer Erkrankung, zu Hause und in Ihrem Tempo. Auch in akuten Krisen.', img: 'gespraech', alt: 'Zwei Frauen im ruhigen Gespräch in einem hellen Raum', pos: '4% 50%', neu: true, punkte: ['Krisenrufbereitschaft', 'Struktur für den Tag', 'Begleitung zu Terminen'] }
 ]
 
 // Die zwei Hände aus dem Logo halten das Bild.
@@ -18,8 +18,8 @@ export const halt = (inner, cls = '') => `
 <div class="halt ${cls}">
   <div class="halt-bild">${inner}</div>
   <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/>
-    <path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/>
+    <g class="griff griff-l"><path class="hand hand-l" d="M92.5 120A281.3 281.3 0 0 0 288 591L288 541.7A262 262 0 0 1 92.5 120Z"/></g>
+    <g class="griff griff-r"><path class="hand hand-r" d="M507.5 120A281.3 281.3 0 0 1 312 591L312 541.7A262 262 0 0 0 507.5 120Z"/></g>
   </svg>
 </div>`
 
@@ -31,23 +31,24 @@ export const anrufen = (cls = 'knopf') => `<a class="${cls}" href="${firma.telHr
 
 export const ablauf = (titel = 'Vom ersten Anruf bis zum festen Team') => `
 <section class="ablauf" aria-labelledby="ablauf-t">
-  <div class="rahmen ablauf-raster">
+  <div class="rahmen">
     <div class="ablauf-kopf">
       <h2 id="ablauf-t">${titel}</h2>
-      <p>Das Erstgespräch ist unverbindlich. Sie müssen dafür nichts vorbereiten.</p>
-      ${anrufen('knopf')}
+      <p class="gross">Das Erstgespräch ist unverbindlich. Sie müssen dafür nichts vorbereiten.</p>
     </div>
-    <ol class="schritte">
+    <ol class="schritte" data-ranke>
       <li><h3>Persönliches Erstgespräch</h3><p>Am Telefon, bei Ihnen zu Hause oder noch in der Klinik. Wir hören zu und klären, was gebraucht wird.</p></li>
       <li><h3>Ihr Pflegeplan</h3><p>Gemeinsam legen wir fest, wer wann kommt und worauf es Ihnen ankommt.</p></li>
       <li><h3>Anträge und Kosten</h3><p>Wir helfen beim Ausfüllen und sprechen mit Kostenträgern und Behörden.</p></li>
       <li><h3>Verlässliche Betreuung</h3><p>Ein festes Team übernimmt. Ändert sich Ihr Bedarf, passen wir den Plan an.</p></li>
     </ol>
+    <p class="ablauf-ende">${anrufen('knopf')}</p>
   </div>
 </section>`
 
 export const kontakt = (root, anliegen = '') => `
 <section class="kontakt" id="nachricht" aria-labelledby="kontakt-t">
+  <canvas class="aura" data-aura="unten" aria-hidden="true"></canvas>
   <div class="rahmen kontakt-raster">
     <div>
       <h2 id="kontakt-t">Erzählen Sie uns, was Sie brauchen</h2>
