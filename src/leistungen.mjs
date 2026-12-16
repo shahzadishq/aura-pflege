@@ -1,7 +1,7 @@
-import { leistungen, bild, halt } from './parts.mjs'
+import { leistungen, bild, halt, icon } from './parts.mjs'
 
-// Aussehen des Leistungsbereichs auf der Startseite: 'panorama', 'haende', 'mosaik' oder 'stapel'
-const STIL = 'panorama'
+// Aussehen des Leistungsbereichs auf der Startseite: 'panorama', 'haende', 'mosaik', 'stapel' oder 'orbit'
+const STIL = 'orbit'
 
 const klar = n => n.replace('&shy;', '')
 const punkte = l => `<ul class="punkte">${l.punkte.map(p => `<li>${p}</li>`).join('')}</ul>`
@@ -14,7 +14,14 @@ const weitere = [
 ]
 const weitereListe = `<ul class="weitere" aria-label="Weitere Leistungen">${weitere.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ul>`
 
+const weitereBunt = `<ul class="weitere weitere-bunt" aria-label="Weitere Leistungen">${weitere.map(([a, b], i) => `<li>${[icon.herz, icon.kind, icon.rat][i]}<h3>${a}</h3><p>${b}</p></li>`).join('')}</ul>`
+
 export const stile = {
+  orbit: (root, href) => `<div class="orbit" data-wahl>
+    <div class="orbit-mitte">${halt(leistungen.map((l, i) => `<div data-feld class="orbit-feld${i ? '' : ' an'}"><h3>${l.name}</h3><p>${l.kurz}</p><a href="${href(l.slug)}">Mehr erfahren<span class="nur-vorlesen"> über ${klar(l.name)}</span></a></div>`).join(''))}</div>
+    ${leistungen.map((l, i) => `<button type="button" class="mond mond-${i}" aria-pressed="${!i}"><span>${bild(root, l.img, '', l.pos, 'loading="lazy"')}</span><b>${l.name}</b></button>`).join('')}
+  </div>${weitereBunt}`,
+
   panorama: (root, href) => `<div class="panorama" data-panorama>
     ${leistungen.map((l, i) => `<article class="tafel${i ? '' : ' an'}">
       ${bild(root, l.img, l.alt, l.pos, 'loading="lazy"')}

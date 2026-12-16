@@ -10,7 +10,7 @@ const team = [
 ]
 const teamListe = (root, nur) => `<ul class="team">${team.filter(t => !nur || nur.includes(t[0])).map(([i, n, r, p]) => `<li>${halt(bild(root, i, `Porträt von ${n}`, p, 'loading="lazy"'), 'halt-klein')}<h3>${n}</h3><p>${r}</p></li>`).join('')}</ul>`
 
-// Wörtliche Zitate von der bisherigen Website, Kürzungen mit […]. Ohne Rolle = Google-Bewertung.
+// Wörtliche Zitate von der bisherigen Website, Kürzungen mit […]. Ohne Rolle = Google-Bewertung mit 5 Sternen.
 const stimmen = [
   ['Absolute Empfehlung! Die Mitarbeiter arbeiten professionell, nehmen sich Zeit und kümmern sich nicht nur um die Pflege, sondern auch um das Wohlbefinden. […]', 'Markus Wobben'],
   ['Die Weiterbildungsmöglichkeiten bei AURA sind großartig! Ich konnte mein Wissen erweitern und fühle mich bestens unterstützt. […]', 'Lena S.', 'Pflegeassistentin'],
@@ -21,6 +21,8 @@ const stimmen = [
   ['Bin sehr zufrieden, nettes Personal, immer freundlich.', 'Georgios Andronis'],
   ['[…] AURA bietet mir nicht nur faire Bezahlung, sondern auch ein Umfeld, in dem ich mich wohlfühle.', 'Sofia M.', 'Pflegekraft']
 ]
+
+const stern = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L1.500 7.700l5.900-.8Z"/></svg>'
 
 // Erste Auswahl im Kopfbereich: für wen wird Hilfe gesucht?
 const lagen = [
@@ -97,14 +99,20 @@ ${ablauf()}
 </section>
 
 <section class="stimmen" aria-labelledby="stimmen-t">
-  <div class="rahmen stimmen-kopf">
-    <div><h2 id="stimmen-t">Das sagen Klienten und Mitarbeitende</h2>
-    <p>Eine Auswahl aus 33 Google-Bewertungen und Stimmen aus unserem Team. <a href="${firma.karte}" rel="noopener">Alle Bewertungen bei Google</a></p></div>
-    <div class="blaettern"><button type="button" data-blatt="-1" aria-label="Vorherige Stimmen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.500 4-6 6 6 6"/></svg></button><button type="button" data-blatt="1" aria-label="Weitere Stimmen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button></div>
+  <div class="rahmen stimmen-raster">
+    <div class="stimmen-foto">
+      <div>${bild(root, 'vorlesen', 'Pflegerin liest einer lächelnden Seniorin auf dem Sofa vor', '38% 40%', 'loading="lazy"')}</div>
+      <p>„Aura bietet mir die beste Betreuung, fürsorglich und professionell.“</p>
+    </div>
+    <div class="stimmen-seite">
+      <h2 id="stimmen-t">Das sagen Klienten und Mitarbeitende</h2>
+      <p class="stimmen-unter">Eine Auswahl aus 33 Google-Bewertungen und Stimmen aus unserem Team. <a href="${firma.karte}" rel="noopener">Alle Bewertungen bei Google</a></p>
+      <ul class="stimmen-band" tabindex="0" aria-label="Stimmen, seitlich scrollbar">
+        ${stimmen.map(([text, name, rolle]) => `<li><figure>${rolle ? '<p class="aus-team">Aus unserem Team</p>' : `<p class="sterne" role="img" aria-label="5 von 5 Sternen">${stern.repeat(5)}</p>`}<blockquote>${text}</blockquote><figcaption><span class="initial" aria-hidden="true">${name[0]}</span><span><b>${name}</b>${rolle ? rolle + ' bei AURA' : 'Google-Bewertung'}</span></figcaption></figure></li>`).join('')}
+      </ul>
+      <div class="blaettern"><button type="button" data-blatt="-1" aria-label="Vorherige Stimme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.500 4-6 6 6 6"/></svg></button><button type="button" data-blatt="1" aria-label="Nächste Stimme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button><span data-zaehler aria-hidden="true">1 / ${stimmen.length}</span></div>
+    </div>
   </div>
-  <ul class="stimmen-band" tabindex="0" aria-label="Stimmen, seitlich scrollbar">
-    ${stimmen.map(([text, name, rolle]) => `<li${rolle ? ' class="team-stimme"' : ''}><figure><blockquote>${text}</blockquote><figcaption><span class="initial" aria-hidden="true">${name[0]}</span><span><b>${name}</b>${rolle ? rolle + ' bei AURA' : 'Google-Bewertung'}</span></figcaption></figure></li>`).join('')}
-  </ul>
 </section>
 
 <section class="neues" aria-labelledby="neues-t">

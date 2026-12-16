@@ -226,6 +226,25 @@ html,body,main{overflow-x:clip}
 .haende li .schale{display:none}
 .haende .punkte{margin:1.2rem 0 1.5rem}.haende .karte-fuss{margin:0}
 
+/* Stil Orbit */
+.orbit{display:grid;grid-template-columns:1fr minmax(0,28rem) 1fr;grid-template-rows:1fr 1fr;gap:1rem 2.5rem;align-items:center;justify-items:center}
+.orbit-mitte{grid-area:1/2/3/3;width:100%}
+.orbit .halt-bild{background:var(--nacht);color:#fff}
+.orbit-feld{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:.7rem;padding:13%;text-align:center;opacity:0;visibility:hidden;scale:.9;transition:opacity .25s,scale .25s,visibility .25s}
+.orbit-feld.an{opacity:1;visibility:visible;scale:1;transition:opacity .5s .2s,scale .6s .2s}
+.orbit-feld h3{font-size:1.45rem}.orbit-feld p{font-size:.97rem;color:#dbe8f2}.orbit-feld a{color:#fff;font-weight:600}
+.orbit-feld :focus-visible{outline-color:#fff}
+.mond{display:grid;justify-items:center;gap:1.2rem;border:0;background:none;color:var(--tinte);cursor:pointer;font:600 1rem/1.25 var(--titel);max-width:13rem}
+.mond b{font-weight:600}
+.mond span{display:block;width:10.5rem;height:10.5rem;border-radius:50%;overflow:hidden;outline:.3rem solid transparent;outline-offset:.35rem;transition:outline-color .3s,scale .6s cubic-bezier(.2,1.4,.4,1)}
+.mond img{width:100%;height:100%;object-fit:cover}.mond:hover span{scale:1.05}.mond[aria-pressed=true] span{outline-color:var(--orange);scale:1.08}
+.mond-0,.mond-2{grid-column:1}.mond-1,.mond-3{grid-column:3}.mond-0,.mond-1{grid-row:1}.mond-2,.mond-3{grid-row:2}
+.weitere.weitere-bunt{gap:1rem;margin-top:2.6rem}
+.weitere-bunt li{padding:1.6rem;border-radius:1.6rem;background:var(--blatt)}
+.weitere-bunt li:nth-child(2){background:var(--blau);color:#fff}.weitere-bunt li:nth-child(3){background:var(--orange)}
+.weitere-bunt .icon{width:2.8rem;height:2.8rem;padding:.65rem;margin-bottom:1rem;border-radius:50%;background:#fff;color:var(--tinte)}
+.weitere.weitere-bunt p{color:inherit}
+
 /* Stil Mosaik */
 .mosaik{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:15.5rem;gap:.9rem}
 .mosaik li{border-radius:1.7rem;overflow:hidden}
@@ -285,25 +304,30 @@ html,body,main{overflow-x:clip}
 .weitere{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem clamp(1.5rem,4vw,4rem);margin-top:1.5rem}
 .weitere p{margin-top:.4rem;color:var(--grau);font-size:.95rem}
 
-/* Stimmen */
+/* Stimmen: links das Foto, rechts die Bewertungen zum Blättern */
 .stimmen{background:var(--himmel);padding-block:var(--abstand)}
-.stimmen-kopf{display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem}
-.stimmen-kopf p{margin-top:.7rem;color:var(--grau)}
-.blaettern{display:flex;gap:.6rem;flex:none}
+.stimmen-raster{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.stimmen-foto{position:relative;padding-bottom:2.4rem}
+.stimmen-foto>div{overflow:hidden;aspect-ratio:1/.88;border-radius:2rem}
+.stimmen-foto img{width:100%;height:100%;object-fit:cover}
+.stimmen-foto>p{position:absolute;right:-1.4rem;bottom:0;width:min(21rem,78%);padding:1.4rem 1.6rem;border-radius:1.4rem;background:var(--orange);font:600 1.08rem/1.45 var(--titel);box-shadow:0 1.2rem 2.5rem -1rem rgb(11 44 69/.5)}
+.stimmen-seite{min-width:0}
+.stimmen-unter{margin-top:.8rem;color:var(--grau)}
+.stimmen-band{position:relative;display:flex;gap:1rem;margin-top:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1.6rem}
+.stimmen-band::-webkit-scrollbar{display:none}
+.stimmen-band li{flex:0 0 100%;scroll-snap-align:start;display:flex}
+.stimmen figure{position:relative;display:flex;flex-direction:column;gap:1.1rem;width:100%;min-height:17rem;padding:clamp(1.4rem,2.4vw,2.1rem);border-radius:1.6rem;background:#fff}
+.stimmen blockquote{font-size:1.08rem;line-height:1.65}
+.stimmen figcaption{display:flex;align-items:center;gap:.8rem;margin-top:auto;font-size:.88rem;color:var(--grau);line-height:1.35}
+.stimmen figcaption b{display:block;font-size:.97rem;color:var(--tinte)}
+.initial{display:grid;place-items:center;flex:none;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--blau);color:#fff;font-weight:700;font-size:1.05rem}
+.sterne{display:flex;gap:.2rem}.sterne svg{width:1.25rem;fill:#f5a300}
+.aus-team{align-self:flex-start;padding:.2rem .8rem;border-radius:9rem;background:var(--blatt);font-weight:600;font-size:.85rem}
+.blaettern{display:flex;align-items:center;gap:.6rem;margin-top:1.2rem}
 .blaettern button{display:grid;place-items:center;width:3rem;height:3rem;border:0;border-radius:50%;background:#fff;color:var(--tinte);cursor:pointer;transition:background .2s,color .2s}
 .blaettern button:hover{background:var(--blau);color:#fff}
 .blaettern svg{width:1.15rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.stimmen-band{--seite:max(var(--rand),calc((100vw - 82rem)/2 + var(--rand)));position:relative;display:flex;gap:1.1rem;margin-top:2rem;padding:.3rem var(--seite) 1rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--seite);scrollbar-width:none}
-.stimmen-band::-webkit-scrollbar{display:none}
-.stimmen-band li{flex:0 0 min(21.5rem,82vw);scroll-snap-align:start;display:flex}
-.stimmen figure{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;width:100%;padding:1.6rem;border-radius:1.5rem;background:#fff}
-.stimmen blockquote{font-size:1rem;line-height:1.6}
-.stimmen figcaption{display:flex;align-items:center;gap:.8rem;font-size:.88rem;color:var(--grau);line-height:1.35}
-.stimmen figcaption b{display:block;font-size:.97rem;color:var(--tinte)}
-.initial{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--himmel);color:var(--blau);font-weight:700;font-size:1.05rem}
-.stimmen .team-stimme figure{background:var(--blau);color:#fff}
-.stimmen .team-stimme figcaption{color:#dbe8f2}.stimmen .team-stimme figcaption b{color:#fff}
-.team-stimme .initial{background:var(--blatt);color:var(--tinte)}
+.blaettern span{margin-left:.5rem;font-weight:600;color:var(--grau)}
 
 /* Neues Angebot */
 .neues{padding-block:var(--abstand)}
@@ -410,11 +434,12 @@ html,body,main{overflow-x:clip}
   .wahl [role=tablist]{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fuss-raster{grid-template-columns:1fr 1fr}
 }
+@media (max-width:60rem){.mond span{width:7.5rem;height:7.5rem}.orbit{gap:.8rem 1rem;grid-template-columns:8.5rem minmax(0,1fr) 8.5rem}.mond{font-size:.88rem}.orbit-feld h3{font-size:1.15rem}.orbit-feld p{font-size:.86rem;line-height:1.45}.stimmen-foto>p{right:1rem}}
 @media (max-width:48rem){
   html{font-size:100%}
   .knopf-kopf{display:none}
   .kopf{inset-block-start:.6rem}.kopf-zeile{width:calc(100% - 1.2rem);min-height:3.7rem;padding:.3rem .45rem .3rem 1.1rem}.logo img{width:6.3rem}
-  .held-raster,.willkommen-raster,.neues-raster,.weitere,.menschen-kopf,.arbeit-raster,.kontakt-raster,.aufgaben-raster,.einschub-raster{grid-template-columns:minmax(0,1fr)}
+  .held-raster,.stimmen-raster,.willkommen-raster,.neues-raster,.weitere,.menschen-kopf,.arbeit-raster,.kontakt-raster,.aufgaben-raster,.einschub-raster{grid-template-columns:minmax(0,1fr)}
   .aufgaben-kopf{position:static}
   .held-raster{padding:5.2rem var(--rand) 5.6rem;row-gap:.9rem;align-content:space-evenly}
   .held .halt{order:-1}
@@ -463,7 +488,12 @@ html,body,main{overflow-x:clip}
   .wahl{gap:.35rem}.wahl button{min-height:2.75rem}.wahl .ruhe{width:2.4rem;height:2.4rem}
   .held-seite .halt-gross{max-width:max(7.5rem,100svh - 29rem)!important}
 }
-@media (max-width:36rem){.gruende{grid-template-columns:minmax(0,1fr);gap:1.2rem}.blaettern{display:none}}
+@media (max-width:36rem){.gruende{grid-template-columns:minmax(0,1fr);gap:1.2rem}}
+@media (max-width:40rem){
+  .orbit{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;gap:1.2rem .5rem;align-items:start}.orbit-mitte{grid-area:1/1/2/5;max-width:23rem}
+  .mond{grid-row:2!important;grid-column:auto!important;font-size:.72rem;padding:0;max-width:100%}.mond b{hyphens:auto;overflow-wrap:anywhere}.mond span{width:4.2rem;height:4.2rem}
+  .orbit-feld h3{font-size:1.2rem}.orbit-feld p{font-size:.92rem}
+}
 @media (max-width:30rem){.fuss-raster{grid-template-columns:minmax(0,1fr)}.daten div{grid-template-columns:1fr}}
 @media (max-width:22rem){.team,.team:has(li:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}.team .halt{max-width:14rem}}
 .ruhig *,.ruhig *::before,.ruhig *::after{animation:none!important;transition:none!important}

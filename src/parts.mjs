@@ -40,6 +40,8 @@ export const icon = {
   familie: linie('<circle cx="8.500" cy="8" r="3.500"/><path d="M2.500 19.500c.5-3.600 2.800-5.500 6-5.500s5.500 1.900 6 5.500"/><path d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M17.500 14.300c2.200.6 3.600 2.400 4 5.200"/>'),
   kind: linie('<circle cx="12" cy="6.500" r="3"/><path d="M12 9.500v6M7 11l5 1.500 5-1.500M9 21l3-5.500 3 5.500"/>'),
   tasche: linie('<rect x="3" y="8" width="18" height="12" rx="2.500"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13.500h18"/>'),
+  herz: linie('<path d="M12 20.500S3.500 15.600 3.500 9.300A4.800 4.800 0 0 1 12 6.300a4.800 4.800 0 0 1 8.500 3c0 6.300-8.500 11.200-8.500 11.200Z"/>'),
+  rat: linie('<path d="M20.500 12a8 8 0 0 1-11.700 7.100L4 20.500l1.400-4.600A8 8 0 1 1 20.500 12Z"/><path d="M9 10.500h6M9 13.700h4"/>'),
   uhr: linie('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.300 2"/>')
 }
 export const pause = `<button type="button" class="ruhe" aria-label="Animationen anhalten"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p-halt" d="M7 4.500v11M13 4.500v11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="p-los" d="M6.500 4v12l9.500-6Z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg></button>`

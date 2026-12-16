@@ -165,6 +165,29 @@ function panorama() {
   })
 }
 
+// Orbit: ein Foto antippen, die Mitte zeigt die Leistung
+function orbit() {
+  $$('[data-wahl]').forEach(w => {
+    const knoepfe = $$('button', w), felder = $$('[data-feld]', w)
+    const zeig = (i, still) => {
+      knoepfe.forEach((k, n) => k.setAttribute('aria-pressed', n === i))
+      felder.forEach((f, n) => { f.classList.toggle('an', n === i); f.inert = n !== i })
+      if (still || !bewegt) return
+      const ende = { rotation: 0, svgOrigin: '300 300', duration: 1.1, ease: 'power3.out', overwrite: true }
+      gsap.fromTo($('.hand-l', w), { rotation: 55, svgOrigin: '300 300' }, ende)
+      gsap.fromTo($('.hand-r', w), { rotation: -55, svgOrigin: '300 300' }, { ...ende })
+    }
+    knoepfe.forEach((k, i) => k.addEventListener('click', () => zeig(i)))
+    zeig(0, true)
+  })
+}
+
+// Stimmen: Zähler folgt dem Wischen und den Pfeilen
+function stimmen() {
+  const band = $('.stimmen-band'), z = $('[data-zaehler]')
+  if (band && z) band.addEventListener('scroll', () => { z.textContent = `${Math.round(band.scrollLeft / (band.children[1].offsetLeft - band.children[0].offsetLeft)) + 1} / ${band.children.length}` }, { passive: true })
+}
+
 /* 2. Wegweiser: feste Fragen, feste Antworten */
 const ziele = JSON.parse($('#weg-ziele').textContent)
 const lage = { frage: 'Was beschreibt die Situation am besten?', wahl: [
@@ -396,7 +419,14 @@ function szenen() {
     gsap.fromTo($('img', s), { scale: 1.3 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } })
   })
 
-  if ($('.stimmen-band')) gsap.from('.stimmen-band li', { x: 140, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.stimmen-band', start: 'top 85%', once: true } })
+  if ($('.stimmen-foto')) {
+    const t = gsap.timeline({ scrollTrigger: { trigger: '.stimmen-foto', start: 'top 78%', once: true }, defaults: { ease: 'power3.out' } })
+    t.from('.stimmen-foto > div', { clipPath: 'inset(0% 100% 0% 0% round 2rem)', duration: 1.3, clearProps: 'clipPath' }, 0)
+      .from('.stimmen-foto > p', { x: 90, opacity: 0, duration: .9 }, .6)
+      .from('.stimmen-band, .blaettern', { x: 70, opacity: 0, duration: 1, stagger: .12, clearProps: 'all' }, .3)
+    gsap.fromTo('.stimmen-foto img', { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.stimmen-foto', start: 'top bottom', end: 'bottom top', scrub: true } })
+  }
+  if ($('.orbit')) gsap.from('.mond span', { scale: 0, duration: 1, stagger: .12, ease: 'back.out(1.6)', clearProps: 'all', scrollTrigger: { trigger: '.orbit', start: 'top 75%', once: true } })
   $$('.gruende, .weitere').forEach(g => gsap.from(g.children, { y: 34, opacity: 0, duration: .8, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 86%', once: true } }))
   if ($('.direkt')) {
     const t = gsap.timeline({ scrollTrigger: { trigger: '.direkt', start: 'top 92%', once: true }, defaults: { duration: 1.2, ease: 'power3.out', svgOrigin: '300 300' } })
@@ -445,7 +475,7 @@ if (window.gsap && matchMedia('(pointer:fine)').matches) {
 
 const seite = window.auraSeite = {
   starten(neu) {
-    if (neu !== false) { if (!this.bedient) { auswahl(); formulare(); trichter(); panorama(); this.bedient = true } }
+    if (neu !== false) { if (!this.bedient) { auswahl(); formulare(); trichter(); panorama(); orbit(); stimmen(); this.bedient = true } }
     lichter = $$('[data-aura]').map(l => new Licht(l))
     this.ranken = []; zeigRuhe()
     const los = () => { this.ranken = $$('[data-ranke]').map(ranke) }
