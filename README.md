@@ -43,11 +43,11 @@ Das Hero-Bild `paar.webp`, alle Bilder `v2-*.webp`, die Häuser und die Skyline 
 
 Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne automatische Animationen und ohne Animationsbibliotheken. Gemeinsame Texte und Bausteine stehen in `teile.mjs`, gemeinsame Regeln in `basis.css`.
 
-- **v3 Klassisch:** großes helles Foto, weiße Texttafel, Leistungen in einer Reihe, Treppe in vier Farben.
+- **v3:** ruhig, aber reich: Einstieg in Ebenen, Foto-Kacheln, Anfrage-Planer, farbige Treppe, Stimmen-Mosaik, häufige Fragen. Eigene Bedienung in `v3.js`. Die Treppe baut sich einmal auf, sonst bewegt sich nichts von allein.
 - **v4 Übersicht:** Serifenschrift, große Texte, Leistungen als Verzeichnis.
 - **v5 Zwei Hände:** die Hände aus dem Logo halten das Bild im Einstieg, Farbflächen, Postkarten.
 
-KI-generiert sind darin `paar.webp`, `v2-gespraech.webp`, `v2-spaziergang.webp`, Skyline und Auto. Schriften Source Serif 4, Source Sans 3 und Figtree: SIL Open Font License, lokal eingebunden.
+KI-generiert sind darin `paar.webp`, `strasse-mittag.webp`, `v2-zuhause.webp`, `v2-gespraech.webp`, `v2-spaziergang.webp`, Skyline und Auto. Schriften Source Serif 4, Source Sans 3 und Figtree: SIL Open Font License, lokal eingebunden.
 
 ## Animationen (Version 1 und 2)
 

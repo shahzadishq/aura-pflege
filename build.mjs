@@ -38,6 +38,6 @@ for (const [v, seite] of Object.entries({ v3, v4, v5 })) {
   mkdirSync(join(out, v), { recursive: true })
   writeFileSync(join(out, v, 'index.html'), seite())
   writeFileSync(join(out, v, 'style.css'), lies('src/ruhig/basis.css') + lies(`src/ruhig/${v}.css`))
-  writeFileSync(join(out, v, 'main.js'), lies('src/ruhig/main.js') + teil(lies('src/main.js'), 'function formulare()', '// Geführte Anfrage') + 'formulare()\n')
+  writeFileSync(join(out, v, 'main.js'), lies(v === 'v3' ? 'src/ruhig/v3.js' : 'src/ruhig/main.js') + teil(lies('src/main.js'), 'function formulare()', '// Geführte Anfrage') + 'formulare()\n')
 }
 console.log(`${pages.length} Seiten gebaut`)

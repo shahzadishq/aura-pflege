@@ -66,7 +66,7 @@ export const fuss = (logo = 'logo') => `<div class="r fuss-zeile"><img src="${R}
   <nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav>
   <p>© 2026 AURA Pflegedienst GmbH</p></div>`
 
-export const seite = (inhalt, { oben = '', fuss: f }) => `<!doctype html>
+export const seite = (inhalt, { kopf = '', fuss: f }) => `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -79,12 +79,12 @@ export const seite = (inhalt, { oben = '', fuss: f }) => `<!doctype html>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-${oben}<header class="kopf"><div class="r kopf-zeile">
+${kopf || `<header class="kopf"><div class="r kopf-zeile">
   <a class="marke" href="#oben"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst, zum Seitenanfang" width="755" height="282"></a>
   <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue">Menü</button>
   <nav id="menue" aria-label="Hauptmenü">${menue.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
   ${anrufen('knopf')}
-</div></header>
+</div></header>`}
 <main id="inhalt">
 ${inhalt}
 </main>
