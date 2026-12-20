@@ -3,7 +3,7 @@ import * as t from './teile.mjs'
 const { R, bild, firma, icon, stimmen, halt, team } = t
 
 const i = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`
-const z = {
+export const z = {
   haus: i('<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.500V20h13V9.500"/><path d="M12 17.200s-3-1.800-3-3.900a1.600 1.600 0 0 1 3-.8 1.600 1.600 0 0 1 3 .8c0 2.100-3 3.900-3 3.900Z"/>'),
   schule: i('<path d="m2.500 9.500 9.500-4.500 9.500 4.500L12 14Z"/><path d="M6.500 11.700V16c1.500 1.600 3.300 2.400 5.500 2.400s4-.8 5.500-2.400v-4.300M21.500 9.500v5"/>'),
   puls: i('<path d="M2.500 12.500H7l2.300-6 4.200 12 2.500-6h5.500"/>'),
@@ -25,19 +25,19 @@ const kacheln = [
 const klein = [[icon.herz, 'blatt'], [z.schule, 'blau'], [icon.rat, 'orange']]
 const stufen = [icon.rat, z.brett, z.papier, icon.herz]
 const pille = (typ, feld, w, an, extra = '') => `<label class="pille"><input type="${typ}" name="${feld}" value="${w}"${an ? ' checked' : ''}${extra}><span>${w}</span></label>`
-const fragen = [
+export const fragen = [
   ['Ist das Erstgespräch verbindlich?', 'Nein, es verpflichtet Sie zu nichts. Sie müssen dafür auch nichts vorbereiten.'],
   ['Wo findet das Erstgespräch statt?', 'Am Telefon, bei Ihnen zu Hause oder noch im Krankenhaus oder in der Reha. Wie es für Sie am einfachsten ist.'],
   ['Helfen Sie bei Anträgen?', 'Ja. Wir helfen Ihnen, Pflegeleistungen zu beantragen, und sprechen mit Kostenträgern und Behörden.'],
   ['Die Entlassung aus der Klinik steht bevor. Was nun?', 'Rufen Sie uns möglichst früh an. Wir klären gemeinsam, welche Versorgung zu Hause gebraucht wird, und organisieren den Übergang.'],
   ['Was passiert, wenn sich der Bedarf ändert?', 'Dann passen wir den Pflegeplan an.']
 ]
-const jobs = [['Pflegefachkraft (m/w/d)', 'Außerklinische Intensivpflege'], ['Pädagogische Pflegekraft (m/w/d)', 'Schul- und Kitabegleitung'], ['Quereinstieg (m/w/d)', 'Schul- und Kitabegleitung']]
+export const jobs = [['Pflegefachkraft (m/w/d)', 'Außerklinische Intensivpflege'], ['Pädagogische Pflegekraft (m/w/d)', 'Schul- und Kitabegleitung'], ['Quereinstieg (m/w/d)', 'Schul- und Kitabegleitung']]
 const zitat = (n, k) => `<li class="${k}">${stimmen[n][2] ? '<p class="aus-team">Aus unserem Team</p>' : t.sterne}<blockquote>${stimmen[n][0]}</blockquote><p class="quelle">${t.quelle(stimmen[n])}</p></li>`
 const menue = [['#leistungen', 'Leistungen'], ['#ueber', 'Über uns'], ['#ablauf', 'Ablauf'], ['#team', 'Team'], ['#karriere', 'Karriere'], ['#kontakt', 'Kontakt']]
 const links = liste => liste.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')
 
-const kopf = `<div class="dienst"><div class="r"><span>${icon.uhr}${firma.zeiten}</span><a href="mailto:${firma.mail}">${icon.mail}${firma.mail}</a><a href="${firma.karte}" rel="noopener">${icon.ort}${firma.strasse}, ${firma.ort}</a></div></div>
+export const kopf = `<div class="dienst"><div class="r"><span>${icon.uhr}${firma.zeiten}</span><a href="mailto:${firma.mail}">${icon.mail}${firma.mail}</a><a href="${firma.karte}" rel="noopener">${icon.ort}${firma.strasse}, ${firma.ort}</a></div></div>
 <header class="kopf"><div class="r kopf-zeile">
   <a class="marke" href="#oben"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst, zum Seitenanfang" width="755" height="282"></a>
   <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue">Menü</button>
@@ -45,6 +45,12 @@ const kopf = `<div class="dienst"><div class="r"><span>${icon.uhr}${firma.zeiten
   <a class="kopf-tel" href="${firma.telHref}">${icon.telefon}<span>${firma.tel}</span></a>
   <a class="knopf kopf-knopf" href="#anfrage">Beratung anfragen</a>
 </div></header>`
+
+export const fussVoll = `<div class="r fuss-raster"><div><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>Pflege, Begleitung und Beratung in Hannover.</p></div>
+  <nav aria-label="Leistungen"><h2>Leistungen</h2><ul>${links([...kacheln.map(k => ['#leistungen', k[6]]), ...t.weitere.map(w => ['#leistungen', w[0]])])}</ul></nav>
+  <nav aria-label="AURA"><h2>AURA</h2><ul>${links(menue.slice(1))}</ul></nav>
+  <div><h2>Kontakt</h2><ul><li><a href="${firma.telHref}">${firma.tel}</a></li><li><a href="mailto:${firma.mail}">${firma.mail}</a></li><li>${firma.strasse}<br>${firma.ort}</li></ul></div></div>
+  <div class="r recht"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>`
 
 export const v3 = () => t.seite(`
 <section class="held" id="oben">
@@ -153,9 +159,5 @@ export const v3 = () => t.seite(`
   <ul class="wege"><li><i>${icon.uhr}</i><span>Bürozeiten</span><b>${firma.zeiten}</b></li><li><i>${icon.mail}</i><span>E-Mail</span><a href="mailto:${firma.mail}">${firma.mail}</a></li><li><i>${icon.ort}</i><span>Büro</span><a href="${firma.karte}" rel="noopener">${firma.strasse}, ${firma.ort}</a></li><li><i>${icon.notruf}</i><span>Bei Lebensgefahr</span><a href="tel:112">Notruf 112</a></li></ul>
 </div>${t.stadt()}</section>`, {
   kopf,
-  fuss: `<div class="r fuss-raster"><div><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>Pflege, Begleitung und Beratung in Hannover.</p></div>
-  <nav aria-label="Leistungen"><h2>Leistungen</h2><ul>${links([...kacheln.map(k => ['#leistungen', k[6]]), ...t.weitere.map(w => ['#leistungen', w[0]])])}</ul></nav>
-  <nav aria-label="AURA"><h2>AURA</h2><ul>${links(menue.slice(1))}</ul></nav>
-  <div><h2>Kontakt</h2><ul><li><a href="${firma.telHref}">${firma.tel}</a></li><li><a href="mailto:${firma.mail}">${firma.mail}</a></li><li>${firma.strasse}<br>${firma.ort}</li></ul></div></div>
-  <div class="r recht"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>`
+  fuss: fussVoll
 })

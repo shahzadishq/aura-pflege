@@ -1,16 +1,61 @@
-// Nur Bedienung, keine Animationen: Menü, Bewertungen blättern, Thema im Formular vorwählen
+// Einmalige Auftritte beim Hineinscrollen. auftritte: [[Auswahl, Richtung], …]
+function auftreten(auftritte) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return
+  const alle = new Set()
+  auftritte.forEach(([wer, wie]) => $$(wer).forEach(e => {
+    if (alle.has(e) || e.matches('.gruende, .jobs')) return
+    e.classList.add('auftritt'); if (wie) e.classList.add(wie); alle.add(e)
+  }))
+  const fertig = e => e.classList.remove('auftritt', 'da', 'von-links', 'von-rechts', 'wachsend')
+  const waechter = new IntersectionObserver(liste => {
+    liste.filter(x => x.isIntersecting || x.boundingClientRect.top < 0).forEach(({ target: e }, n) => {
+      const v = Math.min(n * .1, .5)
+      e.style.setProperty('--v', v + 's'); e.classList.add('da'); waechter.unobserve(e)
+      setTimeout(() => { fertig(e); e.style.removeProperty('--v') }, v * 1000 + 950)
+    })
+  }, { rootMargin: '0px 0px -8% 0px' })
+  alle.forEach(e => waechter.observe(e))
+}
+// Menü, Leistungs-Reiter, Auswahlkarte im Einstieg, Stimmen blättern
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)]
 const knopf = $('.menue-knopf'), menue = $('#menue')
 const schalte = auf => { knopf.setAttribute('aria-expanded', auf); menue.classList.toggle('offen', auf); knopf.textContent = auf ? 'Schließen' : 'Menü' }
 knopf.addEventListener('click', () => schalte(knopf.getAttribute('aria-expanded') !== 'true'))
 menue.addEventListener('click', e => e.target.closest('a') && schalte(false))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menue.classList.contains('offen')) { schalte(false); knopf.focus() } })
-$$('[data-thema]').forEach(a => a.addEventListener('click', () => { $('#f-thema').value = a.dataset.thema }))
-const karten = $$('[data-karten]>li'); let nr = 0
-$$('[data-blatt]').forEach(b => b.addEventListener('click', () => {
-  karten[nr].hidden = true; nr = (nr + +b.dataset.blatt + karten.length) % karten.length; karten[nr].hidden = false
-  $('[data-nr]').textContent = `${nr + 1} von ${karten.length}`
+
+const reiter = $$('[role=tab]'), felder = $$('[role=tabpanel]'), thema = $('#f-thema')
+const zeige = (n, fokus) => {
+  reiter.forEach((r, i) => { r.setAttribute('aria-selected', i === n); r.tabIndex = i === n ? 0 : -1 })
+  felder.forEach((f, i) => { f.hidden = i !== n })
+  thema.selectedIndex = n
+  if (fokus) reiter[n].focus()
+}
+zeige(0)
+reiter.forEach((r, i) => {
+  r.addEventListener('click', () => zeige(i))
+  r.addEventListener('keydown', e => {
+    const s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
+    if (s) { e.preventDefault(); zeige((i + s + reiter.length) % reiter.length, true) }
+  })
+})
+$$('[data-thema]').forEach(a => a.addEventListener('click', () => { thema.value = a.dataset.thema }))
+// Die Auswahl im Einstieg öffnet unten das passende Angebot und füllt das Formular vor
+$$('[data-reiter]').forEach((b, _, alle) => b.addEventListener('click', () => {
+  alle.forEach(x => x.setAttribute('aria-pressed', x === b)); zeige(+b.dataset.reiter)
 }))
+const band = $('.band'), schub = $$('[data-schub]')
+const stand = () => { schub[0].disabled = band.scrollLeft < 8; schub[1].disabled = band.scrollLeft > band.scrollWidth - band.clientWidth - 8 }
+schub.forEach(b => b.addEventListener('click', () => band.scrollBy({ left: b.dataset.schub * (band.firstElementChild.offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })))
+band.addEventListener('scroll', stand, { passive: true }); stand()
+
+auftreten([
+  ['main>section:not(.held) h2, main>section:not(.held) h2~*:not(.fragen-raster)', ''],
+  ['.kopf-paar>p, .reiter-liste>button, .weitere>li, .gruende>li, .farbzahlen>li, .kapseln>li, .band, .jobs>li, details, .pfeile', ''],
+  ['.reiter-buehne, .formkarte', 'wachsend'],
+  ['.ueber-foto>p, .weg>li', ''],
+  ['.karriere-foto', 'von-rechts']
+])
 function formulare() {
   $$('form[data-mailto]').forEach(form => {
     const status = $('[data-status]', form)
