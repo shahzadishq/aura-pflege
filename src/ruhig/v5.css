@@ -1,0 +1,28 @@
+@font-face{font-family:Figtree;src:url(../assets/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--titel:Figtree,"Segoe UI",sans-serif;--text:Figtree,"Segoe UI",sans-serif;--radius:.7rem;--blattform:0 4.5rem 0 4.5rem}
+h1{font-size:clamp(2.3rem,4.6vw,3.9rem);line-height:1.06;font-weight:750;letter-spacing:-.025em}h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.14;font-weight:750;letter-spacing:-.02em}h3{line-height:1.25;font-weight:700}
+h2+p{margin-top:1rem}
+main>.held{background:var(--himmel);padding:0;overflow:hidden}
+.held-raster{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center}.held .gross{margin-top:1.3rem;max-width:32rem}.held-text{padding-block:3rem}
+.held-bild{position:relative;align-self:end;padding-top:2rem}.held-bild .halt{width:min(100%,37rem);margin-inline:auto}.held-bild .halt-bild{background:#fff}
+.held-bild .paar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(82%,31rem)}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 2.5rem;margin-top:2.2rem}.felder li{display:grid;grid-template-columns:14rem 1fr;gap:1.5rem;align-items:center}.felder img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:0 3rem 0 3rem}.felder h3{font-size:1.4rem;margin-bottom:.5rem}.felder p{margin-bottom:.4rem}
+.weitere{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--linie)}.weitere h3{font-size:1.15rem;margin-bottom:.3rem}main>.ueber{padding-top:0}.ueber-foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--blattform)}
+.ueber .zahlen{margin-top:3.2rem;gap:1rem}.zahlen li{border-radius:var(--radius);padding:1.5rem 1.6rem;font-weight:600}.zahlen li b{color:inherit}
+.zahlen .f-blau{background:var(--blau);color:#fff}.zahlen .f-orange{background:var(--orange-tief);color:#fff}.zahlen .f-gruen{background:var(--blatt)}.zahlen .f-tinte{background:var(--himmel)}
+.menschen{background:#eef4dc}.menschen h2{margin-bottom:2rem}.menschen .halt-bild{background:#fff}
+.bahn{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.2rem;counter-reset:s}.bahn li{counter-increment:s;padding-right:2rem;position:relative}
+.bahn li::before{content:counter(s);position:relative;z-index:1;display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--f);color:var(--z,#fff);font:750 1.5rem/1 var(--titel);margin-bottom:1.1rem}
+.bahn li:not(:last-child)::after{content:"";position:absolute;left:3.6rem;right:0;top:1.7rem;height:.2rem;background:var(--linie)}.bahn h3{font-size:1.25rem;margin-bottom:.35rem}
+.bahn li:nth-child(1){--f:var(--blau)}.bahn li:nth-child(2){--f:var(--blatt);--z:var(--tinte)}.bahn li:nth-child(3){--f:var(--orange-tief)}.bahn li:nth-child(4){--f:var(--tief)}
+main>.psyche{padding-top:0}.psyche-foto img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--blattform)}.psyche .hakenliste{margin-top:1.4rem}.psyche .haken{color:var(--gruen)}
+.stimmen{background:var(--himmel)}.kopf-paar{display:grid;grid-template-columns:1fr 1fr;gap:1rem 5rem;align-items:end}
+.postkarten{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.2rem}.postkarten li{background:#fff;padding:1.7rem;border-radius:.3rem;box-shadow:0 1px 3px rgb(11 44 69/.18);display:flex;flex-direction:column;position:relative}
+.marke-post{position:absolute;right:1.3rem;top:1.3rem;width:3.2rem;height:3.6rem;object-fit:contain;padding:.4rem;background:var(--himmel)}.postkarten :is(.sterne,.aus-team){min-height:3.6rem;margin-bottom:.8rem}.postkarten .sterne{align-items:flex-start}.postkarten .quelle{margin-top:auto;padding-top:1.2rem}
+main>.karriere{padding:0;background:var(--orange-tief);color:#fff;display:grid;grid-template-columns:1fr 1.25fr}.karriere-foto{position:relative;min-height:30rem}.karriere-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.karriere-text{padding:var(--abstand) clamp(1.25rem,6vw,6rem);max-width:48rem}.karriere .hakenliste{margin-block:1.6rem 2rem}
+.kontakt .zwei{align-items:start}
+.stadt{background:linear-gradient(#fff,var(--himmel))}
+@media(max-width:78rem){.felder li{grid-template-columns:11rem 1fr}}
+@media(max-width:64rem){.felder{grid-template-columns:1fr}.felder li{grid-template-columns:14rem 1fr}.bahn{grid-template-columns:1fr 1fr;gap:2rem 0}.bahn li:nth-child(2)::after{display:none}.postkarten{grid-template-columns:1fr}}
+@media(max-width:52rem){.held-raster,.kopf-paar,.weitere,main>.karriere{grid-template-columns:1fr}.held-text{padding-bottom:0}.held-bild{width:min(100%,28rem);margin-inline:auto}.karriere-foto{min-height:20rem}}
+@media(max-width:34rem){.felder li{grid-template-columns:1fr}.felder img{aspect-ratio:3/2}.bahn{grid-template-columns:1fr}.bahn li::after{display:none}:root{--blattform:0 3rem 0 3rem}}

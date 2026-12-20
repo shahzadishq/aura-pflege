@@ -39,7 +39,17 @@ Settings, Pages, Deploy from a branch, `main`, Ordner `/docs`.
 
 Das Hero-Bild `paar.webp`, alle Bilder `v2-*.webp`, die Häuser und die Skyline der Tour (`haus-*.webp`), die Straße (`strasse-*.webp`) und das Auto (`auto.webp`, `rad-*.webp`) sind KI-generiert (Kling). Straße und Auto zeigen keinen echten Ort und keinen echten Dienstwagen; das Logo wurde nachträglich aufgesetzt. `strasse-*-vorn.webp` sind Masken ohne Himmel, damit die Sonne hinter den Häusern aufgeht. Die Personen sind nicht real und dürfen nicht als Team oder Klienten bezeichnet werden.
 
-## Animationen
+## Drei ruhige Entwürfe (Version 3 bis 5)
+
+Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne automatische Animationen und ohne Animationsbibliotheken. Gemeinsame Texte und Bausteine stehen in `teile.mjs`, gemeinsame Regeln in `basis.css`.
+
+- **v3 Klassisch:** großes helles Foto, weiße Texttafel, Leistungen in einer Reihe, Treppe in vier Farben.
+- **v4 Übersicht:** Serifenschrift, große Texte, Leistungen als Verzeichnis.
+- **v5 Zwei Hände:** die Hände aus dem Logo halten das Bild im Einstieg, Farbflächen, Postkarten.
+
+KI-generiert sind darin `paar.webp`, `v2-gespraech.webp`, `v2-spaziergang.webp`, Skyline und Auto. Schriften Source Serif 4, Source Sans 3 und Figtree: SIL Open Font License, lokal eingebunden.
+
+## Animationen (Version 1 und 2)
 
 GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher können Animationen über den Knopf unten rechts im Einstieg anhalten und fortsetzen. Wer im Betriebssystem reduzierte Bewegung eingestellt hat, sieht die ruhige Fassung automatisch.
 

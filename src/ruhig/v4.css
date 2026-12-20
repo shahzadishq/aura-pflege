@@ -1,0 +1,29 @@
+@font-face{font-family:"Source Serif 4";src:url(../assets/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--titel:"Source Serif 4",Georgia,serif;--text:"Source Sans 3","Segoe UI",sans-serif;--radius:.2rem;--breite:72rem}
+body{font-size:1.19rem;line-height:1.55}.gross{font-size:1.32rem;line-height:1.5}
+h1,h2,h3{font-weight:600}h1{font-size:clamp(2.4rem,4.9vw,4.1rem);line-height:1.08;letter-spacing:-.02em}h2{font-size:clamp(1.9rem,3.1vw,2.7rem);line-height:1.15;letter-spacing:-.012em}h3{font-size:1.4rem;line-height:1.25}
+h2+p{margin-top:1rem}
+.kopf{border-bottom:0;box-shadow:inset 0 .35rem 0 var(--blau)}.kopf-zeile{padding-top:.35rem;min-height:5.4rem}
+.kopf .knopf{background:none;color:var(--tinte);padding-inline:0;font-size:1.25rem;font-weight:700}.kopf .knopf .icon{color:var(--orange-tief)}.kopf .knopf:hover{text-decoration:underline}
+main>.held{padding-block:clamp(1.5rem,3vw,2.5rem) var(--abstand)}
+.held-raster{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}.held .gross{margin-top:1.4rem}
+.held-foto img{width:100%;aspect-ratio:1/1.02;object-fit:cover}
+main>.leistungen{padding-top:0}
+.verzeichnis{margin-top:1.8rem;border-top:2px solid var(--tinte)}
+.verzeichnis li{display:grid;grid-template-columns:9rem 1.05fr 1.5fr auto;gap:2rem;align-items:center;padding-block:1.3rem;border-bottom:1px solid var(--linie)}
+.verzeichnis img{width:9rem;height:6.2rem;object-fit:cover}.verzeichnis h3{font-size:1.55rem}
+.weitere{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.4rem}.weitere h3{font-size:1.25rem;margin-bottom:.3rem}
+.ueber{background:var(--himmel)}.ueber-kopf{max-width:46rem}.ueber .zahlen{margin-block:3rem;border-block:1px solid #a9c2d4;padding-block:1.8rem}
+.ueber-foto img{width:100%;aspect-ratio:4/3;object-fit:cover}.ueber .punkte{margin:0}.punkte li{display:block}.punkte h3{font-size:1.3rem;color:var(--tinte)}
+.linie{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.4rem;counter-reset:s}.linie li{counter-increment:s;border-top:.4rem solid var(--f);padding-top:1.1rem}.linie li::before{content:counter(s);display:block;font:600 3rem/1 var(--titel);color:var(--z,var(--f));margin-bottom:.8rem;font-variant-numeric:lining-nums}.linie h3{margin-bottom:.4rem}
+.linie li:nth-child(1){--f:var(--blau)}.linie li:nth-child(2){--f:var(--blatt);--z:var(--gruen)}.linie li:nth-child(3){--f:var(--orange);--z:var(--orange-tief)}.linie li:nth-child(4){--f:var(--tinte)}
+main>.psyche{padding-top:0}.psyche-raster{display:grid;grid-template-columns:1fr 1fr}.psyche-foto img{width:100%;height:100%;object-fit:cover}.psyche-text{background:#eef4dc;padding:clamp(1.6rem,4vw,3.6rem)}.psyche .hakenliste{margin-top:1.4rem}.psyche .haken{color:var(--gruen)}
+main>.menschen{padding-top:0}.menschen-raster{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,6rem);align-items:center}.menschen .team{grid-template-columns:1fr 1fr;gap:2.4rem 2.6rem}.team h3{font-size:1.3rem}
+.stimmen{background:var(--himmel)}.zitate{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem;margin-top:2.2rem}.zitate li{display:flex;flex-direction:column}.zitate blockquote{font:400 1.3rem/1.45 var(--titel)}.zitate .quelle{margin-top:auto;padding-top:1.2rem}.alle{margin-top:2.4rem}
+.karriere{background:var(--orange-tief);color:#fff}.karriere .knopf{margin-top:1.6rem}
+.kontakt .zwei{align-items:start}.feld input,.feld select,.feld textarea{font-size:1.15rem}.knopf{font-size:1.12rem}
+.fuss{background:#fff;color:var(--tinte);border-top:1px solid var(--linie)}
+@media(max-width:64rem){.verzeichnis li{grid-template-columns:9rem 1fr;gap:.4rem 1.6rem;align-items:start}.verzeichnis img{grid-row:1/4}.linie{grid-template-columns:1fr 1fr}.zitate{grid-template-columns:1fr}.zitate li{max-width:42rem}.menschen-raster{grid-template-columns:1fr}}
+@media(max-width:52rem){.held-raster,.psyche-raster,.weitere{grid-template-columns:1fr}.held-foto img{aspect-ratio:4/3}.psyche-foto img{aspect-ratio:3/2}}
+@media(max-width:34rem){body{font-size:1.1rem}.gross{font-size:1.2rem}.verzeichnis li{grid-template-columns:1fr}.verzeichnis img{grid-row:auto;width:100%;height:11rem;margin-bottom:.6rem}.linie{grid-template-columns:1fr}.menschen .team{gap:1.6rem 1.2rem}.kopf .knopf{font-size:1.1rem}}
