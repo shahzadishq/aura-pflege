@@ -20,10 +20,10 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObser
   // Auswahl und Richtung; Geschwister treten nacheinander auf
   const auftritte = [
     ['main>section:not(.held) h2, main>section:not(.held) h2~*:not(form)', ''],
-    ['.kopf-paar>p, .wand>li, .menschen .team>li, details, .wege>li, .klein, .gruende>li', ''],
+    ['.kopf-paar>p, .wand>li:not(.w-foto), .menschen .team>li, details, .wege>li, .klein, .gruende>li', ''],
     ['.kachel:not(.klein), .planer', 'wachsend'],
-    ['.c-gross, .karriere-foto', 'von-links'],
-    ['.c-klein, .psyche-foto>.ansprech', 'von-rechts'],
+    ['.karriere-foto', 'von-links'],
+    ['.psyche-foto>.ansprech', 'von-rechts'],
     ['.c-zitat, .psyche-text>.neu, .jobs>li', '']
   ]
   const alle = new Set()

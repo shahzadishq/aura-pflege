@@ -195,9 +195,8 @@ main{overflow-x:clip}
   .auftritt{opacity:0;translate:0 2.4rem;transition:opacity .75s ease var(--v,0s),translate .85s cubic-bezier(.2,.7,.2,1) var(--v,0s),scale .85s cubic-bezier(.2,.7,.2,1) var(--v,0s)!important}
   .auftritt.von-links{translate:-3rem 0}.auftritt.von-rechts{translate:3rem 0}.auftritt.wachsend{translate:0 0;scale:.93}
   .auftritt.da{opacity:1;translate:0 0;scale:1}
-  @keyframes hoch{from{opacity:0;translate:0 2rem}}@keyframes wachsen{from{opacity:0;scale:.94}}
+  @keyframes hoch{from{opacity:0;translate:0 2rem}}
   .held-text>*{animation:hoch .8s cubic-bezier(.2,.7,.2,1) backwards}.held-text>:nth-child(2){animation-delay:.12s}.held-text>:nth-child(3){animation-delay:.24s}.held-text>:nth-child(4){animation-delay:.36s}
-  .szene-blatt,.szene-foto{animation:wachsen .9s cubic-bezier(.2,.7,.2,1) backwards}.szene-foto{animation-delay:.1s}.szene-paar{animation:hoch .9s cubic-bezier(.2,.7,.2,1) .3s backwards}
-  .schwebe-a{animation:hoch .7s ease .8s backwards}.schwebe-b{animation:hoch .7s ease 1s backwards}.zahlen{animation:hoch .8s ease .5s backwards}
+  .schwebe-a{animation:hoch .7s ease .5s backwards}.schwebe-b{animation:hoch .7s ease .7s backwards}.zahlen{animation:hoch .8s ease .5s backwards}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
