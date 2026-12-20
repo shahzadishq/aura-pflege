@@ -76,8 +76,8 @@ main>.menschen{padding-top:0}.menschen .team li{text-align:center;background:lin
 .wand .w-team{background:var(--blatt)}.w-team .aus-team,.w-team .quelle span{color:var(--tinte)}
 .wand .w-google{background:var(--blau);color:#fff}.w-google b{font-size:4.6rem;line-height:1;font-weight:750;letter-spacing:-.05em}.w-google span{font-size:1.1rem;font-weight:600;margin-top:.5rem}.w-google a{color:#fff;margin-top:auto;font-weight:700}
 /* Karriere */
-main>.karriere{background:var(--orange-tief);color:#fff;margin-top:7rem;padding-block:clamp(3rem,5vw,5rem)}.karriere-raster{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(2rem,5vw,5rem);align-items:end}
-.karriere-foto{margin-top:-11rem;margin-bottom:calc(-1*clamp(3rem,5vw,5rem));align-self:stretch;position:relative;min-height:34rem}.karriere-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0 8rem 0 0}
+main>.karriere{background:var(--orange-tief);color:#fff}.karriere-raster{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(2rem,5vw,5rem);align-items:stretch}
+.karriere-foto{position:relative;min-height:30rem}.karriere-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .karriere .hakenliste{grid-template-columns:1fr 1fr;gap:.7rem 1.8rem;margin:1.6rem 0 2rem}
 .jobs{display:grid;gap:.7rem}.jobs a{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#fff;color:var(--tinte);text-decoration:none;border-radius:.9rem;padding:1.05rem 1.4rem}.jobs b{display:block;font-size:1.08rem}.bewerben{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--orange-tief)}.jobs a:hover .bewerben{text-decoration:underline}
 /* Fragen */
@@ -102,7 +102,7 @@ main>.kontakt{background:linear-gradient(#d3e6f3,#f3f8fb);padding-bottom:0}.kont
   .collage{max-width:36rem}.zettel{border-radius:0 0 1.4rem 1.4rem}.zettel>img{top:1.4rem}
   .treppe{margin-top:2rem;grid-template-columns:1fr 1fr}.treppe li{height:auto;border-radius:1.2rem}main>.ablauf{padding-bottom:var(--abstand)}.ablauf::after{display:none}main>.psyche{padding-top:0}
   .psyche .ansprech{left:1.2rem;bottom:1.2rem}.wand{grid-template-columns:1fr 1fr}
-  main>.karriere{margin-top:0;padding-top:0}.karriere-foto{margin:0 calc(-1*clamp(1.25rem,4vw,3.5rem));min-height:24rem}.karriere-foto img{border-radius:0;object-position:50% 20%}
+  .karriere-foto{min-height:0;aspect-ratio:3/2}.karriere-foto img{object-position:50% 40%!important}
   .fuss-raster{grid-template-columns:1fr 1fr}
 }
 @media(max-width:52rem){.kopf-paar{grid-template-columns:1fr}.dienst a{display:none}.k-a,.k-b,.k-c,.k-d,.klein{grid-column:1/-1}.kachel:not(.klein){min-height:29rem}}
@@ -119,4 +119,15 @@ main>.kontakt{background:linear-gradient(#d3e6f3,#f3f8fb);padding-bottom:0}.kont
   .kachel:not(.klein){min-height:0;flex-direction:column;align-items:stretch;background:#0a2a41}.kachel:not(.klein)>img{position:static;height:15rem}.kachel:not(.klein)::before{display:none}
 }
 @media(max-width:24.5rem){.kopf-tel{position:relative}.kopf-tel span{position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.planer-wahl,.zettel{padding-inline:1.1rem}}
+/* Auftritte: einmalig, beim Laden (Einstieg) und beim Hineinscrollen (v3.js) */
+main{overflow-x:clip}
+@media(prefers-reduced-motion:no-preference){
+  .auftritt{opacity:0;translate:0 2.4rem;transition:opacity .75s ease var(--v,0s),translate .85s cubic-bezier(.2,.7,.2,1) var(--v,0s),scale .85s cubic-bezier(.2,.7,.2,1) var(--v,0s)!important}
+  .auftritt.von-links{translate:-3rem 0}.auftritt.von-rechts{translate:3rem 0}.auftritt.wachsend{translate:0 0;scale:.93}
+  .auftritt.da{opacity:1;translate:0 0;scale:1}
+  @keyframes hoch{from{opacity:0;translate:0 2rem}}@keyframes wachsen{from{opacity:0;scale:.94}}
+  .held-text>*{animation:hoch .8s cubic-bezier(.2,.7,.2,1) backwards}.held-text>:nth-child(2){animation-delay:.12s}.held-text>:nth-child(3){animation-delay:.24s}.held-text>:nth-child(4){animation-delay:.36s}
+  .szene-blatt,.szene-foto{animation:wachsen .9s cubic-bezier(.2,.7,.2,1) backwards}.szene-foto{animation-delay:.1s}.szene-paar{animation:hoch .9s cubic-bezier(.2,.7,.2,1) .3s backwards}
+  .schwebe-a{animation:hoch .7s ease .8s backwards}.schwebe-b{animation:hoch .7s ease 1s backwards}.zahlen{animation:hoch .8s ease .5s backwards}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

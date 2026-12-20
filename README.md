@@ -41,9 +41,9 @@ Das Hero-Bild `paar.webp`, alle Bilder `v2-*.webp`, die Häuser und die Skyline 
 
 ## Drei ruhige Entwürfe (Version 3 bis 5)
 
-Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne automatische Animationen und ohne Animationsbibliotheken. Gemeinsame Texte und Bausteine stehen in `teile.mjs`, gemeinsame Regeln in `basis.css`.
+Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne Animationsbibliotheken; v4 und v5 ohne Animationen. Gemeinsame Texte und Bausteine stehen in `teile.mjs`, gemeinsame Regeln in `basis.css`.
 
-- **v3:** ruhig, aber reich: Einstieg in Ebenen, Foto-Kacheln, Anfrage-Planer, farbige Treppe, Stimmen-Mosaik, häufige Fragen. Eigene Bedienung in `v3.js`. Die Treppe baut sich einmal auf, sonst bewegt sich nichts von allein.
+- **v3:** ruhig, aber reich: Einstieg in Ebenen, Foto-Kacheln, Anfrage-Planer, farbige Treppe, Stimmen-Mosaik, häufige Fragen. Eigene Bedienung in `v3.js`. Abschnitte treten beim Hineinscrollen einmal sanft auf (Liste `auftritte` in `v3.js`); bei reduzierter Bewegung im Betriebssystem bleibt alles ruhig.
 - **v4 Übersicht:** Serifenschrift, große Texte, Leistungen als Verzeichnis.
 - **v5 Zwei Hände:** die Hände aus dem Logo halten das Bild im Einstieg, Farbflächen, Postkarten.
 

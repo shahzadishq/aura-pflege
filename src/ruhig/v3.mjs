@@ -137,7 +137,7 @@ export const v3 = () => t.seite(`
 </div></section>
 
 <section class="karriere" id="karriere" aria-labelledby="k-t"><div class="r karriere-raster">
-  <div class="karriere-foto">${bild(R, 'tour-karte', 'Mitarbeiterin von AURA an der offenen Tür des Dienstwagens', '50% 30%', 'loading="lazy"')}</div>
+  <div class="karriere-foto">${bild(R, 'zuhause', 'Pflegerin und Seniorin schauen gemeinsam ein Fotoalbum an', '30% 50%', 'loading="lazy"')}</div>
   <div><h2 id="k-t">Sie pflegen gern? Dann pflegen Sie mit uns.</h2>
     <ul class="hakenliste">${t.jobPunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul>
     <ul class="jobs">${jobs.map(([a, b]) => `<li><a href="mailto:${firma.mail}?subject=${encodeURIComponent('Bewerbung: ' + a + ', ' + b)}"><span><b>${a}</b>${b}</span><span class="bewerben">Bewerben${z.pfeil}</span></a></li>`).join('')}</ul></div>
