@@ -21,6 +21,13 @@ const reiter = [
 const wahl = [[z.haus, 'Ambulante Pflege', 0], [z.schule, 'Kita- & Schul&shy;begleitung', 1], [kopfsache, 'Psychiatrische Pflege', 3]]
 const schilder = [icon.rat, z.brett, z.papier, icon.herz]
 
+// Kontaktspalte im Fuß mit Symbolen
+const fussKontakt = fussVoll.replace(/<h2>Kontakt<\/h2><ul>.*?<\/ul>/s, `<h2>Kontakt</h2><ul class="fuss-kontakt">
+    <li>${icon.telefon}<a href="${firma.telHref}">${firma.tel}</a></li>
+    <li>${icon.mail}<a href="mailto:${firma.mail}">${firma.mail}</a></li>
+    <li>${icon.ort}<a href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></li>
+    <li>${icon.uhr}<span>${firma.zeiten}</span></li></ul>`)
+
 export const v4 = () => t.seite(`
 <section class="held" id="oben">
   ${bild(R, 'spaziergang', 'Pflegerin hält die Hand eines älteren Herrn, beide lächeln', '50% 22%', 'class="held-foto" fetchpriority="high"')}
@@ -90,10 +97,10 @@ export const v4 = () => t.seite(`
 
 <section class="fragen" aria-labelledby="f-t"><div class="r">
   <h2 id="f-t">Häufige Fragen</h2>
-  <div class="fragen-raster">${[fragen.slice(0, 3), fragen.slice(3)].map((s, y) => `<div>${s.map(([a, b], x) => `<details${x || y ? '' : ' open'}><summary>${a}<i></i></summary><p>${b}</p></details>`).join('')}${y ? `<p class="frage-tel">Noch etwas unklar? <a href="${firma.telHref}">${firma.tel}</a></p>` : ''}</div>`).join('')}</div>
+  <div class="fragen-raster">${[fragen.slice(0, 3), fragen.slice(3)].map((s, y) => `<div>${s.map(([a, b], x) => `<details name="fragen"${x || y ? '' : ' open'}><summary>${a}<i></i></summary><p>${b}</p></details>`).join('')}${y ? `<p class="frage-tel">Noch etwas unklar? <a href="${firma.telHref}">${firma.tel}</a></p>` : ''}</div>`).join('')}</div>
 </div></section>
 
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kontakt-raster">
   <div><h2 id="c-t">Sie brauchen Unterstützung? Wir sind für Sie da.</h2><p class="gross">Am schnellsten geht es am Telefon.</p>${t.daten()}</div>
   <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3>${t.formular()}</div>
-</div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', `>Termin vereinbaren${z.pfeil}<`), fuss: fussVoll })
+</div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', `>Termin vereinbaren${z.pfeil}<`), fuss: fussKontakt })

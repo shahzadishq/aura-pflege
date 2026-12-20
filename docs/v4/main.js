@@ -44,6 +44,9 @@ $$('[data-thema]').forEach(a => a.addEventListener('click', () => { thema.value 
 $$('[data-reiter]').forEach((b, _, alle) => b.addEventListener('click', () => {
   alle.forEach(x => x.setAttribute('aria-pressed', x === b)); zeige(+b.dataset.reiter)
 }))
+// Immer nur eine Frage offen, auch in Browsern ohne <details name>
+const fragen = $$('.fragen details')
+fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false }) }))
 const band = $('.band'), schub = $$('[data-schub]')
 const stand = () => { schub[0].disabled = band.scrollLeft < 8; schub[1].disabled = band.scrollLeft > band.scrollWidth - band.clientWidth - 8 }
 schub.forEach(b => b.addEventListener('click', () => band.scrollBy({ left: b.dataset.schub * (band.firstElementChild.offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })))
