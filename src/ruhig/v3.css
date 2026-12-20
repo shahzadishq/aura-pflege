@@ -91,6 +91,7 @@ main>.kontakt{background:linear-gradient(#d3e6f3,#f3f8fb);padding-bottom:0}.kont
 .stadt{height:clamp(9rem,17vw,16rem)}
 /* Fuß */
 .fuss h2{font-size:1.05rem;letter-spacing:0;margin-bottom:.9rem}.fuss-raster{display:grid;grid-template-columns:1.3fr 1.4fr .8fr 1.2fr;gap:2.5rem;padding-block:3.5rem 2.5rem}.fuss-raster img{width:10rem;margin-bottom:1.1rem}.fuss nav{display:block;margin:0!important}.fuss li a{display:inline-block;text-decoration:none}.fuss li a:hover{text-decoration:underline}
+.fuss-kontakt{display:grid;gap:.7rem}.fuss-kontakt li{display:flex;gap:.8rem;align-items:flex-start}.fuss-kontakt .icon{color:#ffb27c;margin-top:.2rem}.fuss .fuss-kontakt a{padding-block:0;overflow-wrap:anywhere}
 .recht{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;justify-content:space-between;padding-block:1.3rem}.recht p{width:auto}.fuss .recht nav{display:flex;gap:.3rem 1.4rem}
 .recht{border-top:1px solid rgb(255 255 255/.2)}
 @media(max-width:80rem){.kopf nav{gap:1.15rem}.kopf-zeile{gap:1.1rem}.schwebe-a{right:0}.schwebe-b{left:0}.c-zitat{left:0}.zahlen li{padding-inline:1.2rem;gap:.8rem}}

@@ -41,13 +41,13 @@ Das Hero-Bild `paar.webp`, alle Bilder `v2-*.webp`, die Häuser und die Skyline 
 
 ## Drei ruhige Entwürfe (Version 3 bis 5)
 
-Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne Animationsbibliotheken; v5 ohne Animationen. Gemeinsame Texte und Bausteine stehen in `teile.mjs`, gemeinsame Regeln in `basis.css`.
+Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne Animationsbibliotheken. Gemeinsame Texte und Bausteine stehen in `teile.mjs`, gemeinsame Regeln in `basis.css`.
 
 - **v3:** ruhig, aber reich: Einstieg in Ebenen, Foto-Kacheln, Anfrage-Planer, farbige Treppe, Stimmen-Mosaik, häufige Fragen. Eigene Bedienung in `v3.js`. Abschnitte treten beim Hineinscrollen einmal sanft auf (Liste `auftritte` in `v3.js`); bei reduzierter Bewegung im Betriebssystem bleibt alles ruhig.
 - **v4:** Einstieg 2 von `startseite-2` (dunkles Foto, Auswahlkarte, Siegel), dazu Leistungs-Reiter, farbige Zahlen, Weg auf der Straße, Team-Kapseln, Stimmen zum Blättern, Kontakt am Abend. Bedienung in `v4.js`, Auftritte in `auftritt.js`.
-- **v5 Zwei Hände:** die Hände aus dem Logo halten das Bild im Einstieg, Farbflächen, Postkarten.
+- **v5:** Einstieg 3 von `startseite-2` (blauer Verlauf, Bogenfoto, Siegel). Bogen und gestrichelte Linie kehren in Leistungen, Über uns, Ablauf und Team wieder, dazu ein Postkartenstapel. Bedienung in `v5.js`.
 
-KI-generiert sind darin `paar.webp`, `strasse-mittag.webp`, `v2-zuhause.webp`, `v2-gespraech.webp`, `v2-spaziergang.webp`, Skyline und Auto. Schriften Source Serif 4, Source Sans 3 und Figtree: SIL Open Font License, lokal eingebunden.
+KI-generiert sind darin `paar.webp`, `strasse-mittag.webp`, `v2-zuhause.webp`, `v2-gespraech.webp`, `v2-spaziergang.webp`, Skyline und Auto.
 
 ## Animationen (Version 1 und 2)
 

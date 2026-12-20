@@ -3,8 +3,8 @@ import * as t from './teile.mjs'
 import { z, kopf, fussVoll, fragen, jobs } from './v3.mjs'
 const { R, bild, icon, firma, team, stimmen } = t
 
-const kopfsache = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3.200H7.500A2 2 0 0 1 5.500 15.800V13.500L3.800 12.500l1.900-3.200A7 7 0 1 1 16.500 15.500V21"/><path d="M12.500 13s-2.800-1.600-2.800-3.600a1.500 1.500 0 0 1 2.800-.8 1.500 1.500 0 0 1 2.800.8c0 2-2.800 3.600-2.800 3.600Z"/></g></svg>`
-const siegel = (id, rund, gross, klein, unten, farbe) => `<svg class="siegel" viewBox="0 0 200 200" role="img" aria-label="${[gross, klein, unten, rund].filter(Boolean).join(' ')}">
+export const kopfsache = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3.200H7.500A2 2 0 0 1 5.500 15.800V13.500L3.800 12.500l1.900-3.200A7 7 0 1 1 16.500 15.500V21"/><path d="M12.500 13s-2.800-1.600-2.800-3.600a1.500 1.500 0 0 1 2.800-.8 1.500 1.500 0 0 1 2.800.8c0 2-2.800 3.600-2.800 3.600Z"/></g></svg>`
+export const siegel = (id, rund, gross, klein, unten, farbe) => `<svg class="siegel" viewBox="0 0 200 200" role="img" aria-label="${[gross, klein, unten, rund].filter(Boolean).join(' ')}">
   <defs><path id="s-${id}" d="M22 108A79 79 0 1 1 178 108"/><clipPath id="c-${id}"><circle cx="100" cy="100" r="67"/></clipPath></defs>
   <circle cx="100" cy="100" r="98" fill="#e4ebf1"/><circle cx="100" cy="100" r="67" fill="#fff"/><rect x="30" y="126" width="140" height="45" fill="${farbe}" clip-path="url(#c-${id})"/>
   <text class="s-rund"><textPath href="#s-${id}" startOffset="50%" text-anchor="middle">${rund}</textPath></text>
@@ -20,13 +20,6 @@ const reiter = [
 ]
 const wahl = [[z.haus, 'Ambulante Pflege', 0], [z.schule, 'Kita- & Schul&shy;begleitung', 1], [kopfsache, 'Psychiatrische Pflege', 3]]
 const schilder = [icon.rat, z.brett, z.papier, icon.herz]
-
-// Kontaktspalte im Fuß mit Symbolen
-const fussKontakt = fussVoll.replace(/<h2>Kontakt<\/h2><ul>.*?<\/ul>/s, `<h2>Kontakt</h2><ul class="fuss-kontakt">
-    <li>${icon.telefon}<a href="${firma.telHref}">${firma.tel}</a></li>
-    <li>${icon.mail}<a href="mailto:${firma.mail}">${firma.mail}</a></li>
-    <li>${icon.ort}<a href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></li>
-    <li>${icon.uhr}<span>${firma.zeiten}</span></li></ul>`)
 
 export const v4 = () => t.seite(`
 <section class="held" id="oben">
@@ -103,4 +96,4 @@ export const v4 = () => t.seite(`
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kontakt-raster">
   <div><h2 id="c-t">Sie brauchen Unterstützung? Wir sind für Sie da.</h2><p class="gross">Am schnellsten geht es am Telefon.</p>${t.daten()}</div>
   <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3>${t.formular()}</div>
-</div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', `>Termin vereinbaren${z.pfeil}<`), fuss: fussKontakt })
+</div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', `>Termin vereinbaren${z.pfeil}<`), fuss: fussVoll })

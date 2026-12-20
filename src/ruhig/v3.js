@@ -13,6 +13,9 @@ planer.addEventListener('change', schreibe); schreibe()
 $$('[data-thema]').forEach(a => a.addEventListener('click', () => {
   $$('input[name=Anliegen]', planer).forEach(x => { x.checked = x.value === a.dataset.thema }); schreibe()
 }))
+// Immer nur eine Frage offen, auch in Browsern ohne <details name>
+const fragen = $$('.fragen details')
+fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false }) }))
 const treppe = $('.treppe')
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
   treppe.classList.add('wartet')

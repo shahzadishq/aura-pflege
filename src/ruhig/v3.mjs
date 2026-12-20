@@ -49,7 +49,11 @@ export const kopf = `<div class="dienst"><div class="r"><span>${icon.uhr}${firma
 export const fussVoll = `<div class="r fuss-raster"><div><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>Pflege, Begleitung und Beratung in Hannover.</p></div>
   <nav aria-label="Leistungen"><h2>Leistungen</h2><ul>${links([...kacheln.map(k => ['#leistungen', k[6]]), ...t.weitere.map(w => ['#leistungen', w[0]])])}</ul></nav>
   <nav aria-label="AURA"><h2>AURA</h2><ul>${links(menue.slice(1))}</ul></nav>
-  <div><h2>Kontakt</h2><ul><li><a href="${firma.telHref}">${firma.tel}</a></li><li><a href="mailto:${firma.mail}">${firma.mail}</a></li><li>${firma.strasse}<br>${firma.ort}</li></ul></div></div>
+  <div><h2>Kontakt</h2><ul class="fuss-kontakt">
+    <li>${icon.telefon}<a href="${firma.telHref}">${firma.tel}</a></li>
+    <li>${icon.mail}<a href="mailto:${firma.mail}">${firma.mail}</a></li>
+    <li>${icon.ort}<a href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></li>
+    <li>${icon.uhr}<span>${firma.zeiten}</span></li></ul></div></div>
   <div class="r recht"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>`
 
 export const v3 = () => t.seite(`
@@ -151,7 +155,7 @@ export const v3 = () => t.seite(`
 
 <section class="fragen" aria-labelledby="f-t"><div class="r fragen-raster">
   <div><h2 id="f-t">Gut zu wissen</h2><p class="gross">Ihre Frage ist nicht dabei? Rufen Sie uns an, ${firma.zeiten}.</p><p class="knoepfe">${t.anrufen('knopf')}</p></div>
-  <div class="akkordeon">${fragen.map(([a, b], x) => `<details${x ? '' : ' open'}><summary>${a}<i></i></summary><p>${b}</p></details>`).join('')}</div>
+  <div class="akkordeon">${fragen.map(([a, b], x) => `<details name="fragen"${x ? '' : ' open'}><summary>${a}<i></i></summary><p>${b}</p></details>`).join('')}</div>
 </div></section>
 
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kontakt-raster">
