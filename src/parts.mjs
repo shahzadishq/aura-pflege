@@ -5,7 +5,7 @@ export const firma = {
   // Leer: Das Formular öffnet stattdessen das E-Mail-Programm mit fertiger Nachricht an firma.mail.
   formular: '',
   strasse: 'Sokelantstraße 5', ort: '30165 Hannover',
-  zeiten: 'Montag bis Freitag, 8 bis 16 Uhr',
+  zeiten: 'Mo.–Fr.: 8:00–16:00 Uhr',
   karte: 'https://www.google.com/maps/search/?api=1&query=AURA+Pflegedienst+Sokelantstra%C3%9Fe+5+30165+Hannover'
 }
 

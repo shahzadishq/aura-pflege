@@ -45,6 +45,8 @@ Quelle in `src/ruhig/`, gebaut nach `docs/v3/`, `docs/v4/` und `docs/v5/`. Ohne 
 
 - **v3:** ruhig, aber reich: Einstieg in Ebenen, Foto-Kacheln, Anfrage-Planer, farbige Treppe, Stimmen-Mosaik, häufige Fragen. Eigene Bedienung in `v3.js`. Abschnitte treten beim Hineinscrollen einmal sanft auf (Liste `auftritte` in `v3.js`); bei reduzierter Bewegung im Betriebssystem bleibt alles ruhig.
 - **v4:** Einstieg 2 von `startseite-2` (dunkles Foto, Auswahlkarte, Siegel), dazu Leistungs-Reiter, farbige Zahlen, Weg auf der Straße, Team-Kapseln, Stimmen zum Blättern, Kontakt am Abend. Bedienung in `v4.js`, Auftritte in `auftritt.js`.
+- **v6:** Flyer-Stil (Creme, Salbei, Serifenschrift), Texte aus dem Flyer zur psychiatrischen Pflege, Ansprechpartner mit Zitaten.
+- **v7:** geteilter Einstieg mit Neu-Stempel, Leistungen im Wechsel, Zeitleiste, große Bewertung.
 - **v5:** Einstieg 3 von `startseite-2` (blauer Verlauf, Bogenfoto, Siegel). Bogen und gestrichelte Linie kehren in Leistungen, Über uns, Ablauf und Team wieder, dazu ein Postkartenstapel. Bedienung in `v5.js`.
 
 KI-generiert sind darin `paar.webp`, `strasse-mittag.webp`, `v2-zuhause.webp`, `v2-gespraech.webp`, `v2-spaziergang.webp`, Skyline und Auto.

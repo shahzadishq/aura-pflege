@@ -1,0 +1,71 @@
+@font-face{font-family:"Source Serif 4";src:url(../assets/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--titel:"Source Serif 4",Georgia,serif;--text:"Source Sans 3","Segoe UI",sans-serif;--tinte:#1c4651;--creme:#f7f1e6;--salbei:#e4ead6;--pfirsich:#f2dccb;--radius:1rem;--breite:76rem;--abstand:clamp(4rem,7.5vw,7rem)}
+body{font-size:1.12rem;line-height:1.6;background:var(--creme)}.gross{font-size:1.2rem}em{font-style:normal}
+h1,h2,h3{font-weight:500;letter-spacing:-.01em}h1{font-size:clamp(2.3rem,4.4vw,3.9rem);line-height:1.1}h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.15}h3{font-size:1.35rem;line-height:1.25}h2+p{margin-top:1rem}
+.knopf{border-radius:2rem}.knopf-rand{background:transparent}
+.kopf-paar{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem 5rem;align-items:end;margin-bottom:2.8rem}.kopf-paar p{margin:0}
+.kreis{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}section{position:relative;isolation:isolate}
+.neu{display:inline-block;background:var(--orange-tief);color:#fff;font:700 .95rem var(--text);border-radius:2rem;padding:.25rem .9rem}
+.orange{display:grid;gap:.7rem}.orange li{position:relative;padding-left:1.4rem}.orange li::before{content:"";position:absolute;left:0;top:.62em;width:.48rem;height:.48rem;border-radius:50%;background:var(--orange)}
+.schluss{font:500 1.3rem var(--titel);margin-top:1.8rem}.schluss::before{content:"";display:block;width:2.6rem;height:2px;background:var(--orange);margin-bottom:.8rem}
+/* Kopf */
+.dienst{background:var(--tief);color:#fff;font-size:.9rem}.dienst .r{display:flex;gap:2rem;min-height:2.5rem;align-items:center}.dienst :is(span,a){display:flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none}.dienst a:hover{text-decoration:underline}.dienst span{margin-right:auto}.dienst .icon{color:#ffb27c}
+.kopf{border:0;box-shadow:0 1px 0 var(--linie)}.kopf-zeile{gap:1.5rem;min-height:5.2rem}.kopf nav{gap:1.4rem}.kopf nav a{font-size:.98rem}
+.kopf-tel{display:flex;align-items:center;gap:.5rem;color:var(--tinte);font-weight:700;text-decoration:none;white-space:nowrap}.kopf-tel .icon{color:var(--orange-tief)}.kopf-knopf{white-space:nowrap}
+.kopf{background:var(--creme)}.dienst{background:var(--tinte)}
+/* Einstieg */
+main>.held{overflow:hidden;padding-block:clamp(2.5rem,5vw,5rem) clamp(3rem,5vw,5rem)}.k1{width:34rem;height:34rem;background:var(--salbei);right:-9rem;top:-11rem}.k2{width:20rem;height:20rem;background:var(--pfirsich);left:-9rem;bottom:-11rem}
+.held-raster{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}.gruss{font:500 1.25rem var(--titel);color:var(--orange-tief);margin-bottom:1rem}.held .gross{margin-top:1.3rem;max-width:34rem}
+.dreiklang{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;margin-top:1.4rem;font-weight:700;color:var(--orange-tief)}
+.held-bild{position:relative;padding:0 0 2.5rem 2.5rem}.held-bild>img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:2rem}
+.neu-karte{position:absolute;right:-1rem;top:2rem;display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:1rem;padding:.8rem 1.1rem;max-width:15rem;box-shadow:0 1rem 2.4rem -1rem rgb(28 70 81/.4);color:var(--tinte);text-decoration:none;font-weight:700;line-height:1.3}.neu-karte b{flex:none;background:var(--orange-tief);color:#fff;border-radius:2rem;padding:.2rem .7rem}.neu-karte:hover span{text-decoration:underline}
+.zufrieden{position:absolute;left:0;bottom:0;background:var(--tinte);color:#fff;border-radius:1rem;padding:1rem 1.3rem;line-height:1.3}.zufrieden b{display:block;font:500 2.2rem var(--titel)}.zufrieden .sterne{margin:.4rem 0 0}.zufrieden .sterne svg{width:1rem;fill:#ffc04d}
+/* Zahlen */
+main>.zahlen-band{padding:0}.zahlen{border-block:1px solid #d9cfbd;padding-block:1.8rem;gap:0}.zahlen li{text-align:center}.zahlen li+li{border-left:1px solid #d9cfbd}.zahlen b{font-family:var(--titel);font-weight:500;color:var(--tinte)!important}
+/* Leistungen */
+.karten{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}.karten li{position:relative;background:#fff;border-radius:1.4rem;overflow:hidden;display:flex;flex-direction:column;padding-bottom:1.5rem}.karten img{width:100%;aspect-ratio:4/3.3;object-fit:cover;margin-bottom:1.2rem}.karten :is(h3,p,a){padding-inline:1.4rem}.karten p{margin:.5rem 0 1rem;font-size:1.03rem}.karten a{margin-top:auto;font-weight:700;color:var(--orange-tief)}.karten a::after{content:"";position:absolute;inset:0}.karten li:hover h3{text-decoration:underline}.karten .neu{position:absolute;top:1rem;left:1rem}
+.weitere{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.6rem}.weitere li{border-top:2px solid var(--orange);padding-top:1rem}.weitere h3{font-size:1.2rem;margin-bottom:.3rem}
+/* Über uns */
+.ueber{background:var(--salbei)}.ueber-raster{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}.ueber-bild img{width:100%;aspect-ratio:1/1.12;object-fit:cover;border-radius:50% 50% 2rem 2rem/40% 40% 2rem 2rem}
+.werte{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin-top:2rem}.werte dt{font:500 1.2rem var(--titel);margin-bottom:.2rem}.werte dd{margin:0;font-size:1.03rem}
+/* Psychiatrie */
+main>.psyche{overflow:hidden}.k3{width:28rem;height:28rem;background:var(--pfirsich);right:-12rem;top:-8rem}.psyche-kopf{max-width:48rem}.psyche-kopf h2{margin-top:1rem}
+.psyche-raster{display:grid;grid-template-columns:1fr 1fr .9fr;gap:2rem;margin-top:2.8rem;align-items:start}.spalte h3{font-size:1.25rem;margin-bottom:1.1rem}.spalte li{font-size:1.04rem}.kasse{background:var(--salbei);border-radius:1.6rem;padding:1.8rem}.kasse .schluss{margin-block:1.2rem}
+/* Team */
+.menschen{background:#fff}.personen{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}.personen li{background:var(--creme);border-radius:1.6rem;padding:1.5rem;display:grid;grid-template-columns:7.5rem 1fr;gap:1.2rem;align-items:start}.personen img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.8rem}.rolle{font-size:1rem;margin-top:.15rem}.tel a{font-weight:700;color:var(--blau)}.personen blockquote{grid-column:1/-1;font:italic 400 1.1rem/1.55 var(--titel);margin-top:.9rem}.personen li>div{align-self:center}
+/* Ablauf */
+.schritte{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.4rem;counter-reset:s}.schritte li{counter-increment:s;border-left:2px solid #d9cfbd;padding-left:1.3rem}.schritte li::before{content:counter(s,decimal-leading-zero);display:block;font:500 2.6rem/1 var(--titel);color:var(--orange-tief);margin-bottom:.8rem}.schritte h3{margin-bottom:.4rem}
+/* Stimmen */
+.stimmen{background:var(--salbei)}.zitate{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}.zitate li{background:#fff;border-radius:1.6rem;padding:1.8rem;display:flex;flex-direction:column}.zitate blockquote{font:400 1.18rem/1.55 var(--titel)}.zitate .quelle{margin-top:auto;padding-top:1.2rem}.zitate .sterne svg{fill:#e8960c}
+/* Karriere */
+main>.karriere{overflow:hidden;background:var(--pfirsich)}.k4{width:22rem;height:22rem;background:#f8e9dc;left:-8rem;top:-8rem}.karriere-raster{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:stretch}.karriere .orange{margin:1.6rem 0}
+.jobs{display:grid;gap:.7rem}.jobs a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;background:#fff;border-radius:1rem;padding:1rem 1.3rem;color:var(--tinte);text-decoration:none}.jobs b{font-weight:700}.jobs a:hover b{text-decoration:underline}
+.karriere-bild{position:relative;min-height:26rem}.karriere-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1.6rem}
+/* Fragen */
+.fragen-raster{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(2rem,6vw,6rem)}details{border-bottom:1px solid #d9cfbd}details:first-child{border-top:1px solid #d9cfbd}summary{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;padding:1.2rem 0;font:500 1.25rem var(--titel);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary i{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:linear-gradient(var(--tinte),var(--tinte)) center/.9rem 2px no-repeat,linear-gradient(var(--tinte),var(--tinte)) center/2px .9rem no-repeat,var(--salbei)}details[open] summary i{background:linear-gradient(#fff,#fff) center/.9rem 2px no-repeat,var(--orange-tief)}details p{padding:0 3rem 1.4rem 0}
+/* Kontakt */
+.kontakt{background:var(--salbei)}.kontakt-raster{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,5rem);align-items:start}.formkarte{background:#fff;border-radius:1.8rem;padding:clamp(1.4rem,3vw,2.5rem);scroll-margin-top:6rem}.formkarte h3{margin-bottom:1.2rem;font-size:1.6rem}.formkarte .knopf{justify-self:stretch}
+/* Fuß */
+.fuss{background:#0a2a41}.fuss h2{font-size:1.05rem;letter-spacing:0;margin-bottom:.9rem}.fuss-raster{display:grid;grid-template-columns:1.3fr 1.4fr .8fr 1.2fr;gap:2.5rem;padding-block:3.5rem 2.5rem}.fuss-raster img{width:10rem;margin-bottom:1.1rem}.fuss nav{display:block;margin:0!important}.fuss li a{display:inline-block;text-decoration:none}.fuss li a:hover{text-decoration:underline}
+.fuss-kontakt{display:grid;gap:.7rem}.fuss-kontakt li{display:flex;gap:.8rem;align-items:flex-start}.fuss-kontakt .icon{color:#ffb27c;margin-top:.2rem}.fuss .fuss-kontakt a{padding-block:0;overflow-wrap:anywhere}
+.recht{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;justify-content:space-between;padding-block:1.3rem;border-top:1px solid rgb(255 255 255/.2)}.recht p{width:auto}.fuss .recht nav{display:flex;gap:.3rem 1.4rem}
+.fuss{background:var(--tinte)}
+@media(max-width:64rem){.held-raster,.ueber-raster,.karriere-raster,.fragen-raster,.kontakt-raster{grid-template-columns:1fr}.karten,.schritte{grid-template-columns:1fr 1fr}.psyche-raster,.personen{grid-template-columns:1fr 1fr}.kasse{grid-column:1/-1}.zitate{grid-template-columns:1fr}.held-bild{max-width:34rem}.karriere-bild{min-height:0;aspect-ratio:3/2}}
+@media(max-width:52rem){.kopf-paar,.weitere,.personen,.psyche-raster{grid-template-columns:1fr}.zahlen{row-gap:1.4rem}.zahlen li:nth-child(3){border-left:0}}
+@media(max-width:38rem){body{font-size:1.06rem}.karten,.schritte,.werte{grid-template-columns:1fr}.held-bild{padding:0 0 3rem 1rem}.neu-karte{right:.5rem;top:1rem;max-width:13rem;font-size:.95rem}.knoepfe .knopf{width:100%}.personen li{grid-template-columns:5.5rem 1fr;padding:1.2rem}details p{padding-right:0}}
+@media(max-width:76rem){.menue-knopf{display:block;border-radius:2rem}.kopf-zeile{flex-wrap:wrap;padding-block:.7rem;min-height:0}.kopf nav{display:none;order:9;width:100%;flex-direction:column;gap:0}.kopf nav.offen{display:flex}.kopf nav a{padding-block:.85rem;border-top:1px solid var(--linie)}}
+@media(max-width:52rem){.dienst a{display:none}}
+@media(max-width:38rem){.kopf-knopf{display:none}.kopf-tel{min-height:2.9rem;padding-inline:.9rem;border-radius:2rem;background:var(--orange-tief);color:#fff}.kopf-tel .icon{color:#fff}.kopf-tel span{font-size:.92rem}.fuss-raster{grid-template-columns:1fr}}
+@media(max-width:24.5rem){.kopf-tel{position:relative}.kopf-tel span{position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:64rem){.fuss-raster{grid-template-columns:1fr 1fr}}
+main{overflow-x:clip}
+@media(prefers-reduced-motion:no-preference){
+  .auftritt{opacity:0;translate:0 2.2rem;transition:opacity .75s ease var(--v,0s),translate .85s cubic-bezier(.2,.7,.2,1) var(--v,0s),scale .85s cubic-bezier(.2,.7,.2,1) var(--v,0s)!important}
+  .auftritt.von-links{translate:-3rem 0}.auftritt.wachsend{translate:0 0;scale:.95}.auftritt.da{opacity:1;translate:0 0;scale:1}
+  @keyframes hoch{from{opacity:0;translate:0 2rem}}
+  .held-text>*,.held-text>div>*{animation:hoch .8s cubic-bezier(.2,.7,.2,1) backwards}.held-text :nth-child(2){animation-delay:.1s}.held-text :nth-child(3){animation-delay:.2s}.held-text :nth-child(4){animation-delay:.3s}.held-text :nth-child(5){animation-delay:.4s}
+  .neu-karte,.neu-stempel{animation:hoch .7s ease .7s backwards}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.fuss-raster>*{min-width:0}.fuss-kontakt a{overflow-wrap:anywhere}

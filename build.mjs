@@ -8,6 +8,8 @@ import { seiteV2 } from './src/v2/seite.mjs'
 import { v3 } from './src/ruhig/v3.mjs'
 import { v4 } from './src/ruhig/v4.mjs'
 import { v5 } from './src/ruhig/v5.mjs'
+import { v6 } from './src/ruhig/v6.mjs'
+import { v7 } from './src/ruhig/v7.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, 'docs')
@@ -34,7 +36,7 @@ writeFileSync(join(out, 'v2/style.css'), lies('src/v2/style.css') + teil(lies('s
 writeFileSync(join(out, 'v2/main.js'), lies('src/v2/main.js') + teil(lies('src/main.js'), '// Formular füllt', '// Leistungen als Panorama') + 'formulare(); trichter()\n')
 
 // Drei ruhige Entwürfe unter /v3/, /v4/ und /v5/
-for (const [v, seite] of Object.entries({ v3, v4, v5 })) {
+for (const [v, seite] of Object.entries({ v3, v4, v5, v6, v7 })) {
   mkdirSync(join(out, v), { recursive: true })
   writeFileSync(join(out, v, 'index.html'), seite())
   writeFileSync(join(out, v, 'style.css'), lies('src/ruhig/basis.css') + lies(`src/ruhig/${v}.css`))

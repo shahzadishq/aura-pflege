@@ -92,7 +92,7 @@ main>.held{position:relative;overflow:hidden;background:var(--himmel);padding:cl
 .szene-blatt{position:absolute;inset:6.8rem -1.3rem -1.4rem 1.6rem;background:var(--blatt);border-radius:0 11rem 0 11rem}
 .szene-paar{position:absolute;bottom:0;left:49%;transform:translateX(-50%);height:100%;width:auto;max-width:none;clip-path:inset(0 0 0 0)}
 .schwebe{position:absolute;background:#fff;border-radius:.9rem;box-shadow:var(--tief-schatten);padding:1rem 1.2rem}
-.schwebe-a{top:4.4rem;right:-1rem;display:flex;gap:.8rem;align-items:center;font-size:.93rem;line-height:1.4}.schwebe-a b{display:block}.schwebe-a .icon{width:2.5rem;height:2.5rem;padding:.5rem;border-radius:.6rem;background:var(--himmel);color:var(--blau)}
+.schwebe-a{top:4.4rem;right:-1rem;color:var(--tinte);text-decoration:none;border:2px solid var(--blatt);display:flex;gap:.8rem;align-items:center;font-size:.93rem;line-height:1.4}.schwebe-a b{display:block}.schwebe-a .icon{width:2.5rem;height:2.5rem;padding:.5rem;border-radius:.6rem;background:var(--blatt);color:var(--tinte)}.schwebe-a b{color:var(--gruen)}.schwebe-a:hover p{text-decoration:underline}
 .schwebe-b{left:-2rem;bottom:2.2rem;width:15.5rem}.schwebe-b p:not(.sterne){font-weight:700;line-height:1.4}.schwebe-b .sterne{margin-bottom:.5rem}.schwebe-b small{display:block;margin-top:.4rem;font-size:.88rem;color:var(--grau)}
 /* Zahlen */
 main>.zahlen-band{padding:0;margin-top:-4.6rem;position:relative}.zahlen{background:#fff;border-radius:1.2rem;box-shadow:var(--tief-schatten);gap:0;padding:1.9rem 0}

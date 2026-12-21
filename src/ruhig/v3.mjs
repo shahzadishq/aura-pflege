@@ -70,7 +70,7 @@ export const v3 = () => t.seite(`
       <i class="szene-blatt"></i>
       <div class="szene-foto"><img src="${R}assets/img/strasse-mittag.webp" alt="" width="1536" height="864" fetchpriority="high"></div>
       <img class="szene-paar" src="${R}assets/img/paar.webp" alt="Pflegerin und Senior im Rollstuhl lächeln in die Kamera" width="1224" height="1371" fetchpriority="high">
-      <div class="schwebe schwebe-a">${z.schild}<p><b>Festes Team</b>und Pflegeplan</p></div>
+      <a class="schwebe schwebe-a" href="#psyche">${z.puls}<p><b>Neu bei AURA</b>Ambulante psychiatrische Pflege</p></a>
       <div class="schwebe schwebe-b">${t.sterne}<p>„Man fühlt sich sehr gut aufgehoben.“</p><small>SeGi KiDi, Google-Bewertung</small></div>
     </div>
   </div>
@@ -124,7 +124,7 @@ export const v3 = () => t.seite(`
   <ol class="treppe">${t.schritte.map(([a, b], x) => `<li><i>${stufen[x]}</i><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>
 </div></section>
 
-<section class="psyche" aria-labelledby="p-t"><div class="r"><div class="psyche-feld">
+<section class="psyche" id="psyche" aria-labelledby="p-t"><div class="r"><div class="psyche-feld">
   <div class="psyche-text"><em class="neu">Neu in unserem Angebot</em><h2 id="p-t">Ambulante psychiatrische Pflege</h2>
     <p class="gross">Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
     <ul class="hakenliste">${t.psychePunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul></div>

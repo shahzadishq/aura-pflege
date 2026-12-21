@@ -7,7 +7,7 @@ export const R = '../'
 export const haken = '<svg class="haken" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>'
 export const blatt = '<svg class="blatt" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3c9-2 16 3 16 14C8 18 2 12 2 3Z"/></svg>'
 
-export const zahlen = [[110, 'Klientinnen und Klienten', 'blau'], [55, 'Mitarbeitende', 'orange'], [17, 'Jahre Erfahrung', 'gruen'], [5, 'Auszeichnungen', 'tinte']]
+export const zahlen = [[110, 'Klient:innen', 'blau'], [55, 'Mitarbeitende', 'orange'], [17, 'Jahre Erfahrung', 'gruen'], [5, 'Auszeichnungen', 'tinte']]
 export const gruende = [
   ['Persönliche Betreuung', 'Gemeinsam mit Ihnen entwickeln wir ein Pflegekonzept, das zu Ihrem Leben passt.'],
   ['Professionelle Versorgung', 'Ein erfahrenes Team versorgt Sie zuverlässig und sorgfältig.'],
