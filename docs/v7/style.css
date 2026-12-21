@@ -128,8 +128,21 @@ main{overflow-x:clip}
   .auftritt.von-links{translate:-3rem 0}.auftritt.wachsend{translate:0 0;scale:.95}.auftritt.da{opacity:1;translate:0 0;scale:1}
   @keyframes hoch{from{opacity:0;translate:0 2rem}}
   .held-text>*,.held-text>div>*{animation:hoch .8s cubic-bezier(.2,.7,.2,1) backwards}.held-text :nth-child(2){animation-delay:.1s}.held-text :nth-child(3){animation-delay:.2s}.held-text :nth-child(4){animation-delay:.3s}.held-text :nth-child(5){animation-delay:.4s}
-  .neu-karte,.neu-stempel{animation:hoch .7s ease .7s backwards}
+  .neu-siegel{animation:hoch .7s ease .7s backwards}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .fuss-raster>*{min-width:0}.fuss-kontakt a{overflow-wrap:anywhere}
 @media(max-width:64rem){.neu-stempel{font-size:.72rem;padding:.8rem}.neu-stempel b{font-size:1.4rem}.neu-stempel span{hyphens:auto}}
+
+/* Geführte Anfrage */
+.t-unter{margin:-.6rem 0 1.2rem;color:var(--grau)}
+.t-kopf{margin-bottom:1.3rem}.t-kopf p{font-weight:700;font-size:.95rem;margin-bottom:.5rem}.t-balken{height:.45rem;border-radius:1rem;background:var(--linie);overflow:hidden}.t-balken i{display:block;height:100%;width:25%;background:var(--orange-tief);border-radius:inherit;transition:width .35s ease}
+.trichter fieldset{border:0;margin:0;padding:0;min-width:0}.trichter legend{font-weight:700;font-size:1.2rem;padding:0;margin-bottom:1rem}.trichter .feld+.feld{margin-top:1rem}
+.wahlen{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.wahl{position:relative;cursor:pointer}.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wahl span{display:flex;align-items:center;gap:.7rem;min-height:3.6rem;height:100%;padding:.7rem 1rem;border:1.5px solid #b9c9d6;border-radius:.8rem;background:#fff;font-weight:650;line-height:1.3;transition:border-color .15s,background .15s}.wahl .icon{flex:none;width:1.5rem;height:1.5rem;color:var(--orange-tief)}
+.wahl:hover span{border-color:var(--orange-tief)}.wahl input:checked+span{border-color:var(--orange-tief);background:#fdeee3;box-shadow:inset 0 0 0 1px var(--orange-tief)}.wahl input:focus-visible+span{outline:3px solid var(--tinte);outline-offset:2px}
+.t-fuss{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}.t-fuss .knopf{margin-left:auto;min-width:10rem}.t-zurueck{background:none;border:0;padding:.6rem 0;font:700 1rem var(--text);color:var(--tinte);text-decoration:underline;cursor:pointer}
+.trichter .hinweis{margin-top:1rem;font-size:.92rem}
+@media(max-width:38rem){.wahlen{grid-template-columns:1fr}.t-fuss .knopf{min-width:0;flex:1}}
+.neu-siegel{position:absolute;left:-4.2rem;top:14%;width:8.6rem;z-index:2;filter:drop-shadow(0 .8rem 1.2rem rgb(0 0 0/.3))}.neu-siegel img{width:100%;height:auto}.neu-siegel:hover{scale:1.04}@media(max-width:64rem){.neu-siegel{left:auto;right:1rem;top:1rem;width:7rem}}@media(max-width:38rem){.neu-siegel{width:6rem}}
+body{overflow-x:clip}

@@ -21,7 +21,7 @@ export const v7 = () => t.seite(`
     <ul class="held-zahlen">${t.zahlen.slice(0, 3).map(([n, w]) => `<li><b>${n}+</b>${w}</li>`).join('')}</ul>
   </div></div>
   <div class="held-foto">${bild(R, 'paar', 'Pflegerin und Senior im Rollstuhl lächeln in die Kamera', '50% 20%', 'fetchpriority="high"')}
-    <a class="neu-stempel" href="#psyche"><b>Neu</b><span>Ambulante psychia&shy;trische Pflege</span></a></div>
+    ${t.siegelNeu('neu-siegel')}</div>
 </section>
 
 <section class="leistungen" id="leistungen" aria-labelledby="l-t"><div class="r">
@@ -53,7 +53,7 @@ export const v7 = () => t.seite(`
 </div></section>
 
 <section class="karriere" id="karriere" aria-labelledby="k-t"><div class="r karriere-raster">
-  <div class="karriere-bild">${bild(R, 'tour-karte', 'Mitarbeiterin von AURA an der offenen Tür des Dienstwagens', '50% 25%', 'loading="lazy"')}</div>
+  <div class="karriere-bild">${bild(R, 'spaziergang', 'Pflegerin hält die Hand eines älteren Herrn, beide lächeln', '42% 30%', 'loading="lazy"')}</div>
   <div><h2 id="k-t">Werden Sie Teil der AURA-Familie</h2><p class="gross">Wir suchen Pflegefachkräfte, pädagogische Fachkräfte und Quereinsteiger:innen.</p>
     <ul class="vorteile">${[['Faire Vergütung', 'Eine attraktive Vergütung, die Sie und Ihre Arbeit wertschätzt.'], ['Struktur', 'Klare Abläufe und zuverlässige Planbarkeit.'], ['Fortbildungen', '100 % finanzierte Fort- und Weiterbildungen mit Zertifikaten.'], ['Teamgeist', 'Ein unterstützendes Team, das Vertrauen lebt.']].map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>
     <ul class="jobs">${jobs.map(([a, b]) => `<li><a href="mailto:${firma.mail}?subject=${encodeURIComponent('Bewerbung: ' + a + ', ' + b)}"><span><b>${a}</b>${b}</span>${z.pfeil}</a></li>`).join('')}</ul></div>
@@ -65,6 +65,6 @@ export const v7 = () => t.seite(`
 </div></section>
 
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kontakt-raster">
-  <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3>${t.formular()}</div>
+  <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3><p class="t-unter">In vier kurzen Schritten. Wir rufen Sie zurück.</p>${t.trichter()}</div>
   <div><h2 id="c-t">Kontaktieren Sie uns</h2><p class="gross">Wir freuen uns auf Ihre Nachricht!</p>${t.daten()}</div>
 </div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', `>Termin vereinbaren${z.pfeil}<`), fuss: fussVoll })

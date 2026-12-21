@@ -29,7 +29,7 @@ export const v6 = () => t.seite(`
     <p class="knoepfe"><a class="knopf" href="#anfrage">Termin vereinbaren</a>${t.anrufen('knopf knopf-rand')}</p>
   </div>
   <div class="held-bild">${bild(R, 'vorlesen', 'Pflegerin liest einer lächelnden Seniorin auf dem Sofa vor', '30% 40%', 'fetchpriority="high"')}
-    <a class="neu-karte" href="#psyche"><b>Neu</b><span>Ambulante psychiatrische Pflege</span></a>
+    ${t.siegelNeu('neu-siegel')}
     <p class="zufrieden"><b>110+</b><span>zufriedene Klient:innen</span>${t.sterne}</p></div>
 </div></section>
 
@@ -88,5 +88,5 @@ export const v6 = () => t.seite(`
 
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kontakt-raster">
   <div><h2 id="c-t">Wir freuen uns darauf, Sie kennenzulernen</h2><p class="gross">Sie erreichen uns telefonisch, per E-Mail oder über unser Kontaktformular.</p>${t.daten()}</div>
-  <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3>${t.formular()}</div>
+  <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3><p class="t-unter">In vier kurzen Schritten. Wir rufen Sie zurück.</p>${t.trichter()}</div>
 </div></section>`, { kopf: kopf.replace('>Beratung anfragen<', '>Termin vereinbaren<'), fuss: fussVoll })

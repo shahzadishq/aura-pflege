@@ -6,7 +6,7 @@ knopf.addEventListener('click', () => schalte(knopf.getAttribute('aria-expanded'
 menue.addEventListener('click', e => e.target.closest('a') && schalte(false))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menue.classList.contains('offen')) { schalte(false); knopf.focus() } })
 
-$$('[data-thema]').forEach(a => a.addEventListener('click', () => { $('#f-thema').value = a.dataset.thema }))
+/*TRICHTER*/$$('[data-thema]').forEach(a => a.addEventListener('click', () => { const f = $('#f-thema'); if (f) f.value = a.dataset.thema; else $('[data-trichter]').waehle(a.dataset.thema) }))
 // Immer nur eine Frage offen, auch in Browsern ohne <details name>
 const fragen = $$('.fragen details')
 fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false }) }))

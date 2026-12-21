@@ -93,3 +93,20 @@ ${inhalt}
 </body>
 </html>
 `
+
+// Geführte Anfrage in vier Schritten (v6, v7). Bedienung in trichter.js
+export const siegelNeu = (cls) => `<a class="${cls}" href="#psyche"><img src="${R}assets/img/neu-siegel.webp" alt="Neu: Ambulante psychiatrische Pflege" width="360" height="360"></a>`
+const kachel = (name, wert, sym = '') => `<label class="wahl"><input type="radio" name="${name}" value="${wert}" required><span>${sym}${wert}</span></label>`
+export const trichter = () => `<form class="trichter" data-trichter data-mailto="${firma.mail}"${firma.formular ? ` data-ziel="${firma.formular}"` : ''} action="mailto:${firma.mail}" method="post" enctype="text/plain" novalidate>
+  <div class="t-kopf"><p data-schritt aria-live="polite">Schritt 1 von 4</p><div class="t-balken" aria-hidden="true"><i></i></div></div>
+  <fieldset class="t-schritt"><legend>Für wen suchen Sie Unterstützung?</legend><div class="wahlen">${[[icon.person, 'Für mich'], [icon.familie, 'Für meine Eltern'], [icon.kind, 'Für mein Kind'], [icon.herz, 'Für jemand anderen']].map(([i, w]) => kachel('Für wen', w, i)).join('')}</div></fieldset>
+  <fieldset class="t-schritt" hidden><legend>Wobei dürfen wir helfen?</legend><div class="wahlen">${[...leistungen.map(name), ...weitere.map(w => w[0]), 'Ich weiß es noch nicht'].map(w => kachel('Anliegen', w)).join('')}</div></fieldset>
+  <fieldset class="t-schritt" hidden><legend>Wann soll es losgehen?</legend><div class="wahlen">${['So bald wie möglich', 'In den nächsten Wochen', 'Ich informiere mich erst'].map(w => kachel('Beginn', w)).join('')}</div></fieldset>
+  <fieldset class="t-schritt" hidden><legend>Wie erreichen wir Sie?</legend>
+    <div class="feld"><label for="f-name">Ihr Name</label><input id="f-name" name="Name" autocomplete="name" required></div>
+    <div class="feld"><label for="f-tel">Telefon für den Rückruf</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
+    <div class="feld"><label for="f-text">Ihre Nachricht (freiwillig)</label><textarea id="f-text" name="Nachricht" rows="3"></textarea></div>
+    <label class="falle" aria-hidden="true">Bitte leer lassen<input name="_honey" tabindex="-1" autocomplete="off"></label></fieldset>
+  <div class="t-fuss"><button type="button" class="t-zurueck" data-zurueck hidden>Zurück</button><button class="knopf" type="submit" data-weiter>Weiter</button></div>
+  <p class="hinweis" data-status role="status">${firma.formular ? '' : 'Am Ende öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. '}Vertrauliche Gesundheitsangaben besprechen Sie bitte lieber am Telefon.</p>
+</form>`
