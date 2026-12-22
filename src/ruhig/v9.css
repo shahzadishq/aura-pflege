@@ -28,8 +28,9 @@ main>.held{position:relative;overflow:hidden;text-align:center;padding:clamp(1.8
 .karte:hover{translate:0 -.5rem;box-shadow:0 1.6rem 2.6rem -1.2rem rgb(11 44 69/.5)}
 .k-blau{background:var(--blau)}.k-gruen{background:var(--blatt);color:var(--tinte)}.k-tinte{background:var(--tinte)}.k-orange{background:var(--orange-tief)}
 .k-bild{position:relative;aspect-ratio:4/3.2;overflow:hidden}.k-bild img{width:100%;height:100%;object-fit:cover;transition:scale 1s cubic-bezier(.2,.7,.2,1)}.karte:hover .k-bild img{scale:1.07}
-.k-bild i{position:absolute;left:1rem;bottom:-1.4rem;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;color:var(--tinte);box-shadow:0 .4rem 1rem rgb(0 0 0/.2)}
+.k-icon{position:relative;z-index:2;align-self:flex-start;margin:-1.5rem 0 -1.5rem 1rem;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;color:var(--tinte);box-shadow:0 .4rem 1rem rgb(0 0 0/.2)}
 .k-bild em{position:absolute;right:.8rem;top:.8rem;background:var(--blatt);color:var(--tinte);font-weight:800;font-size:.8rem;border-radius:2rem;padding:.2rem .7rem}
+.k-icon .icon{width:1.4rem;height:1.4rem}
 .k-text{display:flex;flex-direction:column;flex:1;padding:2.2rem 1.3rem 1.4rem}.k-text h3{font-size:1.2rem;margin-bottom:.5rem}.k-text p{font-size:.97rem;line-height:1.5;opacity:.92;flex:1}
 .k-text a{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;color:inherit;font-weight:700;text-decoration:none}.k-text a .icon{width:1rem;transition:translate .3s}.k-text a:hover .icon{translate:.25rem 0}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:2rem}.chips li{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;border-radius:2rem;background:var(--himmel);font-weight:650}.chips .icon{color:var(--orange-tief);width:1.2rem}

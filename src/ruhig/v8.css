@@ -94,7 +94,8 @@ main>.menschen{padding-top:0}
 .jobs em{display:flex;align-items:center;gap:.4rem;color:var(--orange-tief);font-weight:700;white-space:nowrap}
 
 /* Fragen */
-.fragen-zwei{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(2rem,6vw,6rem);align-items:start}.fragen-zwei .gross{margin-top:1rem;color:var(--grau)}.fragen-zwei .gross a{font-weight:700;white-space:nowrap}
+.fragen-zwei{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+@media(min-width:64.01rem){.fragen-zwei>div:first-child{position:sticky;top:7rem}}.fragen-zwei .gross{margin-top:1rem;color:var(--grau)}.fragen-zwei .gross a{font-weight:700;white-space:nowrap}
 .fragen-raster{max-width:none;margin:0}
 
 /* Kontakt */

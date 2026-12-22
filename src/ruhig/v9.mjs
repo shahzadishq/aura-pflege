@@ -34,7 +34,7 @@ export const v9 = () => t.seite(`
 
 <section class="leistungen" id="leistungen" aria-labelledby="l-t"><div class="r">
   <div class="mitte"><p class="ober">Unsere Leistungen</p><h2 id="l-t">Wobei dürfen wir Sie unterstützen?</h2></div>
-  <ul class="karten">${karten.map(([f, i, n, k, img, alt, pos], x) => `<li class="karte k-${f}"${x === 3 ? ' id="psyche"' : ''}><div class="k-bild">${bild(R, img, alt, pos, 'loading="lazy"')}<i>${i}</i>${x === 3 ? '<em>Neu</em>' : ''}</div>
+  <ul class="karten">${karten.map(([f, i, n, k, img, alt, pos], x) => `<li class="karte k-${f}"${x === 3 ? ' id="psyche"' : ''}><div class="k-bild">${bild(R, img, alt, pos, 'loading="lazy"')}${x === 3 ? '<em>Neu</em>' : ''}</div><i class="k-icon">${i}</i>
     <div class="k-text"><h3>${n}</h3><p>${k}</p><a href="#anfrage" data-thema="${n}">Termin vereinbaren${z.pfeil}</a></div></li>`).join('')}</ul>
   <ul class="chips">${t.weitere.map(([a], x) => `<li>${[icon.herz, icon.kind, icon.rat][x]}${a}</li>`).join('')}</ul>
 </div></section>
