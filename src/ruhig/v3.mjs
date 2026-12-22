@@ -7,6 +7,7 @@ export const z = {
   haus: i('<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.500V20h13V9.500"/><path d="M12 17.200s-3-1.800-3-3.900a1.600 1.600 0 0 1 3-.8 1.600 1.600 0 0 1 3 .8c0 2.100-3 3.900-3 3.900Z"/>'),
   schule: i('<path d="m2.500 9.500 9.500-4.500 9.500 4.500L12 14Z"/><path d="M6.500 11.700V16c1.500 1.600 3.300 2.400 5.500 2.400s4-.8 5.500-2.400v-4.300M21.500 9.500v5"/>'),
   puls: i('<path d="M2.500 12.500H7l2.300-6 4.200 12 2.500-6h5.500"/>'),
+  kopf: i('<path d="M9 21v-3.200H7.500A2 2 0 0 1 5.500 15.800V13.500L3.800 12.500l1.900-3.200A7 7 0 1 1 16.500 15.500V21"/><path d="M12.500 13s-2.800-1.600-2.800-3.600a1.500 1.500 0 0 1 2.800-.8 1.500 1.500 0 0 1 2.800.8c0 2-2.800 3.600-2.800 3.600Z"/>'),
   medaille: i('<circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.300 7L12 18l4.800 2.500-1.300-7"/>'),
   kalender: i('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>'),
   brett: i('<rect x="5" y="4.500" width="14" height="16.500" rx="2.500"/><path d="M9 4.500V3h6v1.500M8.800 13l2.200 2.200 4.200-4.600"/>'),
@@ -70,7 +71,7 @@ export const v3 = () => t.seite(`
       <i class="szene-blatt"></i>
       <div class="szene-foto"><img src="${R}assets/img/strasse-mittag.webp" alt="" width="1536" height="864" fetchpriority="high"></div>
       <img class="szene-paar" src="${R}assets/img/paar.webp" alt="Pflegerin und Senior im Rollstuhl lächeln in die Kamera" width="1224" height="1371" fetchpriority="high">
-      <a class="schwebe schwebe-a" href="#psyche">${z.puls}<p><b>Neu bei AURA</b>Ambulante psychiatrische Pflege</p></a>
+      <a class="schwebe schwebe-a" href="#psyche">${z.kopf}<p><b>Neu bei AURA</b>Ambulante psychiatrische Pflege</p></a>
       <div class="schwebe schwebe-b">${t.sterne}<p>„Man fühlt sich sehr gut aufgehoben.“</p><small>SeGi KiDi, Google-Bewertung</small></div>
     </div>
   </div>

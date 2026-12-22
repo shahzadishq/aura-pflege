@@ -23,7 +23,7 @@ const schilder = [icon.rat, z.brett, z.papier, icon.herz]
 
 export const v4 = () => t.seite(`
 <section class="held" id="oben">
-  ${bild(R, 'spaziergang', 'Pflegerin hält die Hand eines älteren Herrn, beide lächeln', '50% 22%', 'class="held-foto" fetchpriority="high"')}
+  ${bild(R, 'v4-held', 'Pflegerin sitzt bei einer älteren Dame auf dem Sofa, beide lachen und halten sich an den Händen', '66% 78%', `class="held-foto" srcset="${R}assets/img/v4-held-klein.webp 1280w, ${R}assets/img/v4-held.webp 2560w" sizes="100vw" width="2560" height="1446" fetchpriority="high"`)}
   <div class="r held-raster">
     <div class="held-text">
       <p class="willkommen">Willkommen bei der AURA GmbH</p>
