@@ -7,6 +7,8 @@ import { pages } from './src/pages.mjs'
 import { seiteV2 } from './src/v2/seite.mjs'
 import { v3 } from './src/ruhig/v3.mjs'
 import { v4 } from './src/ruhig/v4.mjs'
+import { v8 } from './src/ruhig/v8.mjs'
+import { v9 } from './src/ruhig/v9.mjs'
 import { v5 } from './src/ruhig/v5.mjs'
 import { v6 } from './src/ruhig/v6.mjs'
 import { v7 } from './src/ruhig/v7.mjs'
@@ -36,10 +38,10 @@ writeFileSync(join(out, 'v2/style.css'), lies('src/v2/style.css') + teil(lies('s
 writeFileSync(join(out, 'v2/main.js'), lies('src/v2/main.js') + teil(lies('src/main.js'), '// Formular füllt', '// Leistungen als Panorama') + 'formulare(); trichter()\n')
 
 // Drei ruhige Entwürfe unter /v3/, /v4/ und /v5/
-for (const [v, seite] of Object.entries({ v3, v4, v5, v6, v7 })) {
+for (const [v, seite] of Object.entries({ v3, v4, v5, v6, v7, v8, v9 })) {
   mkdirSync(join(out, v), { recursive: true })
   writeFileSync(join(out, v, 'index.html'), seite())
-  writeFileSync(join(out, v, 'style.css'), lies('src/ruhig/basis.css') + lies(`src/ruhig/${v}.css`))
-  writeFileSync(join(out, v, 'main.js'), (v === 'v3' ? '' : lies('src/ruhig/auftritt.js')) + lies(`src/ruhig/${v}.js`).replace('/*TRICHTER*/', '')+ (['v6', 'v7'].includes(v) ? lies('src/ruhig/trichter.js') : '') + teil(lies('src/main.js'), 'function formulare()', '// Geführte Anfrage') + 'formulare()\n')
+  writeFileSync(join(out, v, 'style.css'), lies('src/ruhig/basis.css') + (['v8', 'v9'].includes(v) ? lies('src/ruhig/gemeinsam.css') : '') + lies(`src/ruhig/${v}.css`))
+  writeFileSync(join(out, v, 'main.js'), (v === 'v3' ? '' : lies('src/ruhig/auftritt.js')) + lies(`src/ruhig/${v}.js`).replace('/*TRICHTER*/', '')+ (['v6', 'v7', 'v8', 'v9'].includes(v) ? lies('src/ruhig/trichter.js') : '') + teil(lies('src/main.js'), 'function formulare()', '// Geführte Anfrage') + 'formulare()\n')
 }
 console.log(`${pages.length} Seiten gebaut`)
