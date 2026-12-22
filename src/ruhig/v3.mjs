@@ -1,5 +1,6 @@
 // Entwurf 3: ruhig, aber reich. Ebenen, Foto-Kacheln, Anfrage-Planer, farbige Treppe, Stimmen-Mosaik, Fragen
 import * as t from './teile.mjs'
+import { anfrageBereich } from './anfrage.mjs'
 const { R, bild, firma, icon, stimmen, halt, team } = t
 
 const i = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`
@@ -98,27 +99,7 @@ export const v3 = () => t.seite(`
     <ul class="gruende">${t.gruende.map(([a, b], x) => `<li><i>${[icon.herz, z.schild, z.papier, icon.person][x]}</i><div><h3>${a}</h3><p>${b}</p></div></li>`).join('')}</ul></div>
 </div></section>
 
-<section class="anfrage" id="anfrage" aria-labelledby="n-t"><div class="r">
-  <div class="kopf-paar"><h2 id="n-t">Ihre Anfrage, in einer Minute zusammengestellt</h2><p class="gross">Tippen Sie an, was passt. Ihre Auswahl ist die Grundlage für unser erstes Gespräch.</p></div>
-  <form class="planer" data-planer data-mailto="${firma.mail}"${firma.formular ? ` data-ziel="${firma.formular}"` : ''} action="mailto:${firma.mail}" method="post" enctype="text/plain" novalidate>
-    <div class="planer-wahl">
-      <fieldset><legend>Für wen suchen Sie Unterstützung?</legend><div>${['Für mich', 'Für meine Eltern', 'Für mein Kind', 'Für jemand anderen'].map((w, x) => pille('radio', 'Für wen', w, !x)).join('')}</div></fieldset>
-      <fieldset><legend>Wobei dürfen wir helfen? <span>Mehreres ist möglich</span></legend><div>${['Ambulante Tourenpflege', 'Kita- und Schulbegleitung', 'Intensivpflege zu Hause', 'Ambulante psychiatrische Pflege', ...t.weitere.map(w => w[0]), 'Ich weiß es noch nicht'].map((w, x) => pille('checkbox', 'Anliegen', w, !x)).join('')}</div></fieldset>
-      <fieldset><legend>Wann soll es losgehen?</legend><div>${['So bald wie möglich', 'In den nächsten Wochen', 'Ich informiere mich erst'].map((w, x) => pille('radio', 'Beginn', w, !x)).join('')}</div></fieldset>
-      <fieldset><legend>Wo sprechen wir zuerst miteinander?</legend><div>${['Am Telefon', 'Bei mir zu Hause', 'In der Klinik oder Reha'].map((w, x) => pille('radio', 'Erstgespräch', w, !x)).join('')}</div></fieldset>
-    </div>
-    <div class="zettel">
-      <img src="${R}assets/img/favicon.svg" alt="">
-      <h3>Ihre Auswahl</h3>
-      <dl aria-live="polite">${['Für wen', 'Anliegen', 'Beginn', 'Erstgespräch'].map(w => `<div><dt>${w === 'Anliegen' ? 'Wobei' : w}</dt><dd data-zeile="${w}"></dd></div>`).join('')}</dl>
-      <div class="feld"><label for="f-name">Ihr Name</label><input id="f-name" name="Name" autocomplete="name" required></div>
-      <div class="feld"><label for="f-tel">Telefon für den Rückruf</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
-      <label class="falle" aria-hidden="true">Bitte leer lassen<input name="_honey" tabindex="-1" autocomplete="off"></label>
-      <button class="knopf" type="submit">${firma.formular ? 'Anfrage senden' : 'E-Mail vorbereiten'}</button>
-      <p class="hinweis" data-status role="status">${firma.formular ? '' : 'Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. '}Vertrauliche Gesundheitsangaben besprechen Sie bitte lieber am Telefon.</p>
-    </div>
-  </form>
-</div></section>
+${anfrageBereich('Ihre Anfrage an AURA', 'In fünf kurzen Schritten. Danach meldet sich unser Team persönlich bei Ihnen.')}
 
 <section class="ablauf" id="ablauf" aria-labelledby="a-t"><div class="r ablauf-raster">
   <div class="ablauf-kopf"><h2 id="a-t">In vier Stufen zu Ihrem festen Team</h2><p class="gross">Das Erstgespräch ist unverbindlich.</p></div>

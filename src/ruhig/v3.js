@@ -5,14 +5,6 @@ const schalte = auf => { knopf.setAttribute('aria-expanded', auf); menue.classLi
 knopf.addEventListener('click', () => schalte(knopf.getAttribute('aria-expanded') !== 'true'))
 menue.addEventListener('click', e => e.target.closest('a') && schalte(false))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menue.classList.contains('offen')) { schalte(false); knopf.focus() } })
-const planer = $('[data-planer]')
-const schreibe = () => $$('[data-zeile]', planer).forEach(d => {
-  d.textContent = $$(`input[name="${d.dataset.zeile}"]:checked`, planer).map(x => x.value).join(', ') || 'Noch offen'
-})
-planer.addEventListener('change', schreibe); schreibe()
-$$('[data-thema]').forEach(a => a.addEventListener('click', () => {
-  $$('input[name=Anliegen]', planer).forEach(x => { x.checked = x.value === a.dataset.thema }); schreibe()
-}))
 // Immer nur eine Frage offen, auch in Browsern ohne <details name>
 const fragen = $$('.fragen details')
 fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false }) }))
@@ -24,7 +16,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObser
   const auftritte = [
     ['main>section:not(.held) h2, main>section:not(.held) h2~*:not(form)', ''],
     ['.kopf-paar>p, .wand>li:not(.w-foto), .menschen .team>li, details, .wege>li, .klein, .gruende>li', ''],
-    ['.kachel:not(.klein), .planer', 'wachsend'],
+    ['.kachel:not(.klein)', 'wachsend'],
     ['.karriere-foto', 'von-links'],
     ['.psyche-foto>.ansprech', 'von-rechts'],
     ['.c-zitat, .psyche-text>.neu, .jobs>li', '']

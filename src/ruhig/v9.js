@@ -5,7 +5,6 @@ const schalte = auf => { knopf.setAttribute('aria-expanded', auf); menue.classLi
 knopf.addEventListener('click', () => schalte(knopf.getAttribute('aria-expanded') !== 'true'))
 menue.addEventListener('click', e => e.target.closest('a') && schalte(false))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menue.classList.contains('offen')) { schalte(false); knopf.focus() } })
-/*TRICHTER*/$$('[data-thema]').forEach(a => a.addEventListener('click', () => { const f = $('[data-trichter]'); f && f.waehle && f.waehle(a.dataset.thema) }))
 const fragen = $$('.fragen details')
 fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false }) }))
 auftreten([

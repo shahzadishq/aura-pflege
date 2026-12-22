@@ -1,5 +1,6 @@
 // Entwurf 4: Einstieg 2 von aura-pflegedienst.com/startseite-2/ mit Auswahlkarte und Siegeln, darunter eine passende Seite
 import * as t from './teile.mjs'
+import { anfrageBereich } from './anfrage.mjs'
 import { z, kopf, fussVoll, fragen, jobs } from './v3.mjs'
 const { R, bild, icon, firma, team, stimmen } = t
 
@@ -93,7 +94,8 @@ export const v4 = () => t.seite(`
   <div class="fragen-raster">${[fragen.slice(0, 3), fragen.slice(3)].map((s, y) => `<div>${s.map(([a, b], x) => `<details name="fragen"${x || y ? '' : ' open'}><summary>${a}<i></i></summary><p>${b}</p></details>`).join('')}${y ? `<p class="frage-tel">Noch etwas unklar? <a href="${firma.telHref}">${firma.tel}</a></p>` : ''}</div>`).join('')}</div>
 </div></section>
 
+${anfrageBereich()}
+
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kontakt-raster">
-  <div><h2 id="c-t">Sie brauchen Unterstützung? Wir sind für Sie da.</h2><p class="gross">Am schnellsten geht es am Telefon.</p>${t.daten()}</div>
-  <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3>${t.formular()}</div>
+  <div><h2 id="c-t">Sie brauchen Unterstützung? Wir sind für Sie da.</h2><p class="gross">Am schnellsten geht es am Telefon.</p></div><div class="kontakt-daten">${t.daten()}</div>
 </div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', `>Termin vereinbaren${z.pfeil}<`), fuss: fussVoll })

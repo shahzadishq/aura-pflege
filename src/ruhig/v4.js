@@ -10,7 +10,6 @@ const reiter = $$('[role=tab]'), felder = $$('[role=tabpanel]'), thema = $('#f-t
 const zeige = (n, fokus) => {
   reiter.forEach((r, i) => { r.setAttribute('aria-selected', i === n); r.tabIndex = i === n ? 0 : -1 })
   felder.forEach((f, i) => { f.hidden = i !== n })
-  thema.selectedIndex = n
   if (fokus) reiter[n].focus()
 }
 zeige(0)
@@ -21,7 +20,6 @@ reiter.forEach((r, i) => {
     if (s) { e.preventDefault(); zeige((i + s + reiter.length) % reiter.length, true) }
   })
 })
-$$('[data-thema]').forEach(a => a.addEventListener('click', () => { thema.value = a.dataset.thema }))
 // Die Auswahl im Einstieg öffnet unten das passende Angebot und füllt das Formular vor
 $$('[data-reiter]').forEach((b, _, alle) => b.addEventListener('click', () => {
   alle.forEach(x => x.setAttribute('aria-pressed', x === b)); zeige(+b.dataset.reiter)

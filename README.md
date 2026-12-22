@@ -58,3 +58,7 @@ GSAP mit ScrollTrigger und SplitText, Lenis für weiches Scrollen. Besucher kön
 Der Wegweiser ist eine feste Entscheidungsfolge in `src/main.js` (`fragen`), keine KI. Er speichert nichts.
 
 Lizenzen: GSAP Standard License (gsap.com/standard-license), Lenis MIT. Schrift: Montserrat wie auf der bisherigen Website, SIL Open Font License, lokal eingebunden.
+
+
+## Geführte Anfrage (v3, v4, v8, v9)
+`src/ruhig/anfrage.mjs`, `anfrage.css`, `anfrage.js`: fünf Schritte nach dem Vorbild des KinderKompass-Formulars. Felder mit „(freiwillig)“ sind wirklich freiwillig, Zusatzfragen erscheinen von selbst, keine Auswahllisten. Ohne Formulardienst (`firma.formular`) öffnet sich am Ende das E-Mail-Programm mit allen Angaben.

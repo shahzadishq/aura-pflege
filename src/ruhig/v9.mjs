@@ -1,5 +1,6 @@
 // Entwurf 9 „Fächer“: zentrierter Einstieg mit aufgefächerten Fotos, Leistungen als farbige Karten
 import * as t from './teile.mjs'
+import { anfrageBereich } from './anfrage.mjs'
 import { z, kopf, fussVoll, fragen, jobs } from './v3.mjs'
 import { kopfsache } from './v4.mjs'
 const { R, bild, icon, firma, stimmen, team } = t
@@ -79,7 +80,8 @@ export const v9 = () => t.seite(`
   <div class="fragen-raster">${fragen.map(([a, b], x) => `<details name="fragen"${x ? '' : ' open'}><summary>${a}<i></i></summary><p>${b}</p></details>`).join('')}</div>
 </div></section>
 
+${anfrageBereich()}
+
 <section class="kontakt" id="kontakt" aria-labelledby="c-t"><div class="r kon-raster">
-  <div><p class="ober">Kontakt</p><h2 id="c-t">Lernen wir uns kennen</h2><p class="gross">Am schnellsten geht es am Telefon. Oder Sie schicken uns Ihre Anfrage, und wir rufen Sie zurück.</p>${t.daten()}</div>
-  <div class="formkarte" id="anfrage"><h3>Termin vereinbaren</h3><p class="t-unter">In vier kurzen Schritten.</p>${t.trichter()}</div>
+  <div><p class="ober">Kontakt</p><h2 id="c-t">Lernen wir uns kennen</h2><p class="gross">Am schnellsten geht es am Telefon. Oder Sie schicken uns Ihre Anfrage, und wir rufen Sie zurück.</p></div><div class="kontakt-daten">${t.daten()}</div>
 </div>${t.stadt()}</section>`, { kopf: kopf.replace('>Beratung anfragen<', '>Termin vereinbaren<'), fuss: fussVoll })
