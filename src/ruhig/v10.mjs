@@ -31,15 +31,21 @@ const kopf = `<div class="vorhang" aria-hidden="true"><img src="${R}assets/img/l
   <div class="bm-fuss"><a href="${firma.telHref}">${firma.tel}</a><a href="mailto:${firma.mail}">${firma.mail}</a><span>${firma.zeiten}</span></div></div>`
 
 const fuss = `<div class="r">
-  <div class="schluss"><h2 class="schluss-titel">Lassen Sie uns <i>reden.</i></h2>
-    <a class="rund-knopf magnet" href="${firma.telHref}"><span>${icon.telefon}Jetzt anrufen</span></a></div>
-  <div class="fuss-raster">
-    <div><p class="f-klein">Telefon</p><a class="f-gross" href="${firma.telHref}">${firma.tel}</a><p class="f-klein">${firma.zeiten}</p></div>
-    <div><p class="f-klein">E-Mail</p><a class="f-mittel" href="mailto:${firma.mail}">${firma.mail}</a></div>
-    <div><p class="f-klein">Büro</p><a class="f-mittel" href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></div>
-    <nav aria-label="Seiten"><p class="f-klein">Seiten</p>${menue.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</nav>
+  <div class="f-karte">
+    <div class="f-links"><p class="marke-klein">Kontakt</p><h2 class="schluss-titel">Lassen Sie uns <i>reden.</i></h2>
+      <div class="f-team"><span class="avatare">${team.map(([i, n, , p]) => bild(R, i, '', p, 'loading="lazy"')).join('')}</span><p>Wir sind für Sie erreichbar:<br><b>${firma.zeiten}</b></p></div></div>
+    <div class="f-aktion"><a class="rund-knopf magnet" href="${firma.telHref}"><span>${icon.telefon}Jetzt anrufen</span></a>
+      <a class="f-termin" href="#anfrage">Termin online anfragen${pfeil}</a></div>
   </div>
-  <div class="recht"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>
+  <div class="fuss-raster">
+    <div><p class="f-klein">Telefon</p><a class="f-gross strich" href="${firma.telHref}">${firma.tel}</a></div>
+    <div><p class="f-klein">E-Mail</p><a class="f-mittel strich" href="mailto:${firma.mail}">${firma.mail}</a></div>
+    <div><p class="f-klein">Büro</p><a class="f-mittel strich" href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></div>
+    <nav aria-label="Seiten"><p class="f-klein">Seiten</p>${menue.map(([h, n]) => `<a class="strich" href="${h}">${n}</a>`).join('')}</nav>
+  </div>
+  <p class="riesig" aria-hidden="true">${[...'AURA'].map(b => `<span><span>${b}</span></span>`).join('')}</p>
+  <div class="recht"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>© 2026 AURA Pflegedienst GmbH · Pflege mit Herz in Hannover</p><nav aria-label="Rechtliches"><a class="strich" href="https://aura-pflegedienst.com/impressum/">Impressum</a><a class="strich" href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a class="strich" href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav>
+    <a class="nach-oben" href="#oben" aria-label="Nach oben">${pfeil}</a></div>
 </div>`
 
 const seite = () => t.seite(`

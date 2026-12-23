@@ -83,7 +83,7 @@ function start() {
     gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true }, onComplete: () => s.revert() })
   })
   // Text und Listen blenden auf
-  ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .karte, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .fuss-raster > *', {
+  ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .karte, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .fuss-raster > *, .f-team', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 36, duration: .9, stagger: .07, ease: 'power3.out', clearProps: 'transform' })
   })
@@ -120,6 +120,10 @@ function start() {
 
   // Der Satz über AURA wird beim Lesen hell
   gsap.fromTo('.aussage .w', { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.aussage', start: 'top 80%', end: 'bottom 45%', scrub: true } })
+
+  // Große Wortmarke im Fuß steigt auf
+  gsap.from('.riesig>span>span', { yPercent: 100, duration: 1.2, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.riesig', start: 'top 92%', once: true } })
+  gsap.from('.f-karte', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.f-karte', start: 'top 88%', once: true } })
 
   // Zahlen zählen hoch
   $$('[data-zahl]').forEach(el => {

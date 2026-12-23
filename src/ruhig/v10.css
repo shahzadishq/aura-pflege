@@ -205,20 +205,40 @@ main .anfrage-bereich{background:var(--sand);color:var(--tinte)}
 .kontakt{padding-block:var(--abstand)}
 .kon{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem clamp(2rem,6vw,6rem);align-items:start}.kon h2{margin-bottom:1.4rem}.kontakt-daten .daten{margin-top:0}
 
-/* Fuß: hell */
-.fuss{background:#fff;color:var(--tinte);padding-top:var(--abstand);border-top:1px solid var(--linie)}
-.schluss{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem;padding-bottom:clamp(3rem,6vw,5rem);border-bottom:1px solid var(--linie)}
-.schluss-titel{font-size:clamp(3rem,9vw,9rem);line-height:.95;letter-spacing:-.065em;font-weight:500;color:var(--tinte)}.schluss-titel i{color:var(--orange-tief)}
-.fuss .rund-knopf{display:grid;place-items:center;width:clamp(9rem,14vw,12rem);aspect-ratio:1;border-radius:50%;background:var(--tinte);color:#fff;font-weight:600;text-decoration:none;text-align:center;transition:background .3s}
-.rund-knopf span{display:flex;flex-direction:column;align-items:center;gap:.5rem}.rund-knopf .icon{width:1.5rem;height:1.5rem;color:var(--orange)}.fuss .rund-knopf:hover{background:var(--orange-tief);color:#fff}.rund-knopf:hover .icon{color:#fff}
-.fuss .fuss-raster{display:grid;grid-template-columns:1.4fr 1.2fr 1fr .8fr;gap:2.5rem;padding-block:clamp(2.5rem,5vw,4rem)}
-.fuss-raster>div,.fuss-raster>nav{padding-top:1.2rem;border-top:2px solid var(--tinte)}
-.fuss .f-klein{width:auto;font-size:.88rem;color:var(--grau);margin-bottom:.6rem}
-.fuss .f-gross{display:block;font-size:clamp(1.6rem,2.6vw,2.3rem);letter-spacing:-.045em;line-height:1.1;color:var(--tinte);text-decoration:none;margin-bottom:.6rem;padding:0}.f-gross:hover{color:var(--orange-tief)}
-.fuss .f-mittel{color:var(--tinte);text-decoration:none;font-size:1.05rem;font-weight:500;line-height:1.5;overflow-wrap:anywhere;padding:0}.f-mittel:hover{color:var(--orange-tief)}
-.fuss .fuss-raster nav{display:grid;gap:.45rem;align-content:start;margin:0}.fuss .fuss-raster nav a{color:var(--tinte);text-decoration:none;padding:0;font-weight:500}.fuss .fuss-raster nav a:hover{color:var(--orange-tief)}
-.recht{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;padding-block:1.6rem 2rem;border-top:1px solid var(--linie)}
-.recht img{width:7.5rem}.fuss .recht p{width:auto;margin-right:auto;font-size:.92rem;color:var(--grau)}.fuss .recht nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin:0}.fuss .recht nav a{color:var(--tinte);font-size:.92rem;padding:0}
+/* Fuß: hell mit blauer Karte, großer Wortmarke */
+.fuss{background:#fff;color:var(--tinte);padding-top:clamp(3rem,6vw,5rem);overflow:hidden}
+.f-karte{position:relative;display:grid;grid-template-columns:1fr auto;gap:2.5rem 4rem;align-items:end;padding:clamp(2rem,5vw,4.5rem);border-radius:2rem;background:var(--blau);color:#fff;overflow:hidden;isolation:isolate}
+.f-karte::before,.f-karte::after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.f-karte::before{width:34rem;height:34rem;right:-10rem;top:-16rem;border:1px solid rgb(255 255 255/.18)}
+.f-karte::after{width:22rem;height:22rem;right:-3rem;top:-9rem;border:1px solid rgb(255 255 255/.14)}
+.f-karte .marke-klein{color:#fff}.f-karte .marke-klein::before{background:var(--orange)}
+.schluss-titel{font-size:clamp(2.8rem,7.5vw,7.2rem);line-height:.95;letter-spacing:-.06em;font-weight:500;color:#fff}.schluss-titel i{color:#ffc79e}
+.f-team{display:flex;align-items:center;gap:1.2rem;margin-top:2.2rem}
+.avatare{display:flex}.avatare img{width:3.2rem;height:3.2rem;border-radius:50%;object-fit:cover;border:3px solid var(--blau);margin-left:-.8rem;background:var(--sand)}.avatare img:first-child{margin-left:0}
+.f-team p{width:auto;font-size:.98rem;line-height:1.45;color:#d6e6f2}.f-team b{color:#fff;font-weight:600;white-space:nowrap}
+.f-aktion{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.fuss .rund-knopf{display:grid;place-items:center;width:clamp(9rem,13vw,11.5rem);aspect-ratio:1;border-radius:50%;background:var(--orange);color:#0b1b28;font-weight:600;text-decoration:none;text-align:center;padding:0;transition:background .3s,color .3s}
+.rund-knopf span{display:flex;flex-direction:column;align-items:center;gap:.5rem}.rund-knopf .icon{width:1.5rem;height:1.5rem}
+.fuss .rund-knopf:hover{background:#fff;color:var(--blau)}
+.fuss .f-termin{display:inline-flex;align-items:center;gap:.5rem;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;padding:0}.f-termin .icon{width:1em;height:1em;transition:translate .3s var(--kurve)}.f-termin:hover .icon{translate:.3rem 0}
+.fuss .fuss-raster{display:grid;grid-template-columns:1.3fr 1.3fr 1fr .9fr;gap:2.5rem;padding-block:clamp(3rem,6vw,5rem) 1rem}
+.fuss .f-klein{width:auto;font-size:.85rem;color:var(--grau);margin-bottom:.8rem;letter-spacing:.02em}
+.fuss .f-gross{display:inline-block;font-size:clamp(1.6rem,2.5vw,2.2rem);letter-spacing:-.045em;line-height:1.1;color:var(--tinte);text-decoration:none;padding:0}
+.fuss .f-mittel{display:inline;color:var(--tinte);text-decoration:none;font-size:1.05rem;font-weight:500;line-height:1.6;overflow-wrap:anywhere;padding:0}
+.fuss .fuss-raster nav{display:grid;gap:.4rem;justify-items:start;align-content:start;margin:0}.fuss .fuss-raster nav a{color:var(--tinte);text-decoration:none;padding:0;font-weight:500}
+.strich{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--kurve),color .3s}
+.strich:hover{background-size:100% 1.5px;color:var(--orange-tief)!important}
+.fuss .riesig{display:flex;justify-content:space-between;width:100%;margin:0;font-size:clamp(6rem,28vw,26rem);font-weight:600;letter-spacing:0;line-height:.8;user-select:none}
+.riesig>span{display:block;overflow:hidden;padding:0 .03em .02em}
+.riesig>span>span{display:block;color:transparent;-webkit-text-stroke:1.5px #cfc5b4;transition:color .5s var(--kurve),-webkit-text-stroke-color .5s}
+.riesig>span:nth-child(1):hover>span{color:var(--blau);-webkit-text-stroke-color:var(--blau)}
+.riesig>span:nth-child(2):hover>span{color:var(--blatt);-webkit-text-stroke-color:var(--blatt)}
+.riesig>span:nth-child(3):hover>span{color:var(--orange);-webkit-text-stroke-color:var(--orange)}
+.riesig>span:nth-child(4):hover>span{color:var(--tinte);-webkit-text-stroke-color:var(--tinte)}
+.fuss .recht{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;padding-block:1.6rem 2rem;border-top:1px solid var(--linie)}
+.recht img{width:7.5rem}.fuss .recht p{width:auto;margin-right:auto;font-size:.92rem;color:var(--grau)}.fuss .recht nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin:0}.fuss .recht nav a{color:var(--tinte);font-size:.92rem;padding:0;text-decoration:none}
+.fuss .nach-oben{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--linie);color:var(--tinte);padding:0;transition:background .3s,color .3s}
+.nach-oben .icon{width:1.1rem;height:1.1rem;rotate:-90deg}.fuss .nach-oben:hover{background:var(--tinte);color:#fff}
 
 /* Mit Bewegung und genug Breite: Galerie wird waagerecht, Ablauf wird Bühne */
 @media(min-width:64.01rem){
@@ -249,7 +269,7 @@ main .anfrage-bereich{background:var(--sand);color:var(--tinte)}
   .werte{grid-template-columns:1fr 1fr}
   .c{display:none}
   .psy-bild{aspect-ratio:4/3}
-  .fuss .fuss-raster{grid-template-columns:1fr 1fr}.karten{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fuss .fuss-raster{grid-template-columns:1fr 1fr}.f-karte{grid-template-columns:1fr}.f-aktion{flex-direction:row;flex-wrap:wrap;align-items:center;gap:1.5rem}.karten{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:40rem){
   .held{padding-top:7rem}.held-titel{font-size:clamp(3rem,15.5vw,4.6rem)}
