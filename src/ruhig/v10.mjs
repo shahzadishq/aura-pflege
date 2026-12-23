@@ -39,7 +39,7 @@ const fuss = `<div class="r">
     <div><p class="f-klein">Büro</p><a class="f-mittel" href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></div>
     <nav aria-label="Seiten"><p class="f-klein">Seiten</p>${menue.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</nav>
   </div>
-  <div class="recht"><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>
+  <div class="recht"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst" width="755" height="282" loading="lazy"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches"><a href="https://aura-pflegedienst.com/impressum/">Impressum</a><a href="https://aura-pflegedienst.com/datenschutz/">Datenschutz</a><a href="https://aura-pflegedienst.com/barrierefreiheit/">Barrierefreiheit</a></nav></div>
 </div>`
 
 const seite = () => t.seite(`
@@ -107,8 +107,10 @@ const seite = () => t.seite(`
 
 <section class="menschen" id="team" aria-labelledby="t-t"><div class="r">
   <div class="kopfzeile"><p class="marke-klein">Team</p><h2 id="t-t">Die Menschen <i>hinter</i> AURA.</h2><p class="gross">Und über 55 Mitarbeitende, die jeden Tag in Hannover unterwegs sind.</p></div>
-  <ul class="namen">${team.map(([i, n, f, p], x) => `<li data-bild="${x}"><span class="n-nr">0${x + 1}</span><span class="n-foto">${bild(R, i, `Porträt von ${n}`, p, 'loading="lazy"')}</span><h3>${n}</h3><p>${f}</p></li>`).join('')}</ul>
-  <div class="schwebebild" aria-hidden="true">${team.map(([i, , , p]) => bild(R, i, '', p, 'loading="lazy"')).join('')}</div>
+  <ul class="karten">${team.map(([i, n, f, p], x) => `<li class="karte"><div class="k-foto">${bild(R, i, `Porträt von ${n}`, p, 'loading="lazy"')}
+      <button type="button" class="k-plus" aria-expanded="false" aria-controls="k-mehr-${x}" aria-label="Mehr zu ${n}"><i></i><i></i></button>
+      <div class="k-mehr" id="k-mehr-${x}" hidden><p>${f} bei AURA in Hannover.</p><a href="#anfrage">Kontakt aufnehmen${pfeil}</a></div></div>
+    <h3>${n}</h3><p class="k-rolle">${f}</p><p class="k-bereich">${['Geschäftsführung', 'Pflege', 'Psychiatrie', 'Psychologie'][x]}</p></li>`).join('')}</ul>
 </div></section>
 
 <section class="stimmen" id="stimmen" aria-labelledby="s-t"><div class="r">

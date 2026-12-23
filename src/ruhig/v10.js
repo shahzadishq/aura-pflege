@@ -17,6 +17,11 @@ mKnopf.addEventListener('click', () => menue(mKnopf.getAttribute('aria-expanded'
 bm.addEventListener('click', e => e.target.closest('a') && menue(false))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden) { menue(false); mKnopf.focus() } })
 
+// Team: Plus öffnet die Karte
+$$('.k-plus').forEach(k => k.addEventListener('click', () => {
+  const auf = k.getAttribute('aria-expanded') !== 'true'; k.setAttribute('aria-expanded', auf); $('#' + k.getAttribute('aria-controls')).hidden = !auf
+}))
+
 // Fragen: eine zugleich offen
 const fragen = $$('.fragen details')
 fragen.forEach(d => d.addEventListener('toggle', () => { if (d.open) fragen.forEach(x => { if (x !== d) x.open = false }) }))
@@ -78,7 +83,7 @@ function start() {
     gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true }, onComplete: () => s.revert() })
   })
   // Text und Listen blenden auf
-  ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .namen li, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .fuss-raster > *', {
+  ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .karte, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .fuss-raster > *', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 36, duration: .9, stagger: .07, ease: 'power3.out', clearProps: 'transform' })
   })
@@ -144,14 +149,6 @@ function start() {
       k.addEventListener('pointerleave', () => { mx(0); my(0) })
     })
 
-    // Team: Bild folgt dem Mauszeiger
-    const sb = $('.schwebebild'), bilder = $$('img', sb)
-    const sx = gsap.quickTo(sb, 'x', { duration: .6, ease: 'power3' }), sy = gsap.quickTo(sb, 'y', { duration: .6, ease: 'power3' })
-    $$('.namen li').forEach(li => {
-      li.addEventListener('pointerenter', () => { sb.classList.add('an'); bilder.forEach((b, n) => b.classList.toggle('an', n === +li.dataset.bild)) })
-      li.addEventListener('pointerleave', () => sb.classList.remove('an'))
-      li.addEventListener('pointermove', e => { sx(e.clientX + 30); sy(e.clientY - 150) })
-    })
   }
 
   addEventListener('load', () => ScrollTrigger.refresh())
