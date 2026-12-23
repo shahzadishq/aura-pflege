@@ -81,7 +81,7 @@ h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.02em}
 .knopf{border-radius:var(--radius);background:var(--blau);color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;font-weight:700;padding:.9rem 1.6rem;min-height:3.3rem;transition:background .3s,color .3s}
 .knopf:hover{background:var(--orange-tief)}.knopf .icon{width:1.1em;height:1.1em}
 .knopf-linie{background:none;border:1.5px solid rgb(255 255 255/.75)}.knopf-linie:hover{background:#fff;color:var(--nacht)}
-.knopf-gruen{background:#dfeca8;color:var(--tinte)}.knopf-gruen:hover{background:var(--gruen);color:var(--tinte)}
+.knopf-gruen{background:var(--gruen);color:var(--tinte)}.knopf-gruen:hover{background:var(--orange-tief);color:#fff}
 .knopf-weiss{background:#fff;color:var(--orange-tief)}.knopf-weiss:hover{background:var(--nacht);color:#fff}
 .mehr-link{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte);text-decoration:none}
 .mehr-link .icon{width:1.2rem;height:1.2rem;color:var(--orange-tief);transition:translate .3s}.mehr-link:hover .icon{translate:.3rem 0}
@@ -93,11 +93,11 @@ h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.02em}
 @media(prefers-reduced-motion:no-preference){.js .auf{opacity:0;translate:0 2.2rem;transition:opacity .8s ease var(--v,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--v,0s)}.js .auf.da{opacity:1;translate:0 0}}
 
 /* Infoleiste und Kopf */
-.infoleiste{background:var(--nacht);color:#fff;font-size:.9rem}
+.infoleiste{background:#0b3350;color:#fff;font-size:.9rem}
 .il-zeile{display:flex;justify-content:space-between;align-items:center;min-height:2.6rem;gap:1rem}
 .il-blau{display:flex;gap:2rem;align-self:stretch;align-items:center;position:relative;padding-right:3rem;z-index:0}
-.il-blau::before{content:"";position:absolute;inset:0 0 0 -100vw;background:var(--blau);clip-path:polygon(0 0,100% 0,calc(100% - 1.4rem) 100%,0 100%);z-index:-1}
-.il-blau span,.il-mail{display:flex;align-items:center;gap:.5rem;font-weight:600}.il-blau .icon,.il-mail .icon{width:1rem;height:1rem;color:#dfeca8}
+.il-blau::before{content:"";position:absolute;inset:0 0 0 -100vw;background:var(--orange-tief);clip-path:polygon(0 0,100% 0,calc(100% - 1.4rem) 100%,0 100%);z-index:-1}
+.il-blau span,.il-mail{display:flex;align-items:center;gap:.5rem;font-weight:600}.il-blau .icon,.il-mail .icon{width:1rem;height:1rem;color:#fff}.il-mail .icon{color:var(--gruen)}
 .il-blau a,.il-mail{color:#fff;text-decoration:none}
 .kopf{position:absolute;left:0;right:0;top:2.6rem;z-index:20;background:none;border:0}
 .kopf-karte{display:flex;align-items:center;gap:1.6rem;min-height:4.6rem;padding:.6rem .7rem .6rem 1.6rem;background:#fff;border-radius:.5rem;box-shadow:0 1.2rem 2.5rem -1.5rem rgb(10 34 54/.5)}
@@ -112,34 +112,34 @@ h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.02em}
 .kopf-knopf{min-height:2.9rem;padding:.6rem 1.4rem}
 
 /* Einstieg */
-.held{position:relative;background:var(--nacht);color:#c7d3de;overflow:hidden;padding-top:9rem}
-.held::before{content:"";position:absolute;left:-7rem;top:-7rem;width:16rem;height:16rem;border-radius:50%;border:2.2rem solid #13385a}
+.held{position:relative;background:#0f3d5e;color:#c7d3de;overflow:hidden;padding-top:9rem}
+.held::before{content:"";position:absolute;left:-7rem;top:-7rem;width:16rem;height:16rem;border-radius:50%;border:2.2rem solid #165075}
 .held-raster{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:2rem;min-height:clamp(34rem,72vh,40rem)}
 .held-text{align-self:center;padding-block:3rem 4rem;position:relative;z-index:2}
-.etikett{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border:1px solid #dfeca8;border-radius:2rem;color:#fff;font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.etikett .icon{width:1rem;height:1rem;color:#dfeca8;fill:#dfeca8}
+.etikett{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border:1px solid var(--gruen);border-radius:2rem;color:#fff;font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.etikett .icon{width:1rem;height:1rem;color:var(--gruen);fill:var(--gruen)}
 .held h1{color:#fff;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.12;margin:1.2rem 0 1.4rem}
-.held .gross{color:#b7c6d3;max-width:32rem;font-size:1.05rem;line-height:1.7}
-.held .knoepfe{margin-top:2.4rem;gap:1rem}
+.held .gross{color:#c9dbe8;max-width:32rem;font-size:1.05rem;line-height:1.7}
+.held .knoepfe{margin-top:2.4rem;gap:1rem}.held .knopf:not(.knopf-linie){background:var(--orange-tief)}.held .knopf:not(.knopf-linie):hover{background:var(--gruen);color:var(--tinte)}
 .held-bild{position:relative;align-self:end;height:100%;min-height:34rem}
 .held-bild img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:94%;width:auto;max-width:none;z-index:3;filter:drop-shadow(0 2rem 2rem rgb(0 0 0/.25))}
 .kreuz{position:absolute;left:50%;bottom:-4rem;translate:-50% 0;aspect-ratio:1;z-index:1}
 .kreuz::before,.kreuz::after{content:"";position:absolute;background:var(--f);border-radius:2.6rem}
 .kreuz::before{inset:0 31%}.kreuz::after{inset:31% 0}
 .kreuz{bottom:auto;top:12%}
-.k1{width:min(36rem,96%);--f:var(--hellblau);top:17%}
-.k2{width:min(40rem,106%);--f:#205f93;top:13%}
-.k3{width:min(44rem,116%);--f:#173f63;top:9%}
-.plus-klein{position:absolute;left:10%;top:14%;width:3.4rem;height:3.4rem;z-index:2;animation:schwebe 4s ease-in-out infinite}.plus-klein::before,.plus-klein::after{content:"";position:absolute;background:var(--hellblau);border-radius:.4rem}.plus-klein::before{inset:0 33%}.plus-klein::after{inset:33% 0}
+.k1{width:min(36rem,96%);--f:var(--orange);top:17%}
+.k2{width:min(40rem,106%);--f:#2a86c4;top:13%}
+.k3{width:min(44rem,116%);--f:#1b6090;top:9%}
+.plus-klein{position:absolute;left:10%;top:14%;width:3.4rem;height:3.4rem;z-index:2;animation:schwebe 4s ease-in-out infinite}.plus-klein::before,.plus-klein::after{content:"";position:absolute;background:var(--gruen);border-radius:.4rem}.plus-klein::before{inset:0 33%}.plus-klein::after{inset:33% 0}
 @keyframes schwebe{50%{translate:0 -.8rem}}
-.ekg{position:absolute;left:-30%;right:-20%;top:40%;width:150%;height:12rem;z-index:0}.ekg path{fill:none;stroke:#1e4a6e;stroke-width:2.5;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ekg 3.5s ease-out .3s forwards}
+.ekg{position:absolute;left:-30%;right:-20%;top:40%;width:150%;height:12rem;z-index:0}.ekg path{fill:none;stroke:#2a6f9f;stroke-width:2.5;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ekg 3.5s ease-out .3s forwards}
 @keyframes ekg{to{stroke-dashoffset:0}}
-.punkte{position:absolute;right:-6%;bottom:1.5rem;width:6rem;height:5rem;z-index:2;background:radial-gradient(#2f6a96 1.4px,transparent 1.6px) 0 0/.9rem .9rem}
+.punkte{position:absolute;right:-6%;bottom:1.5rem;width:6rem;height:5rem;z-index:2;background:radial-gradient(var(--gruen) 1.4px,transparent 1.6px) 0 0/.9rem .9rem}
 .zitatkarte{position:absolute;right:clamp(1.25rem,4vw,3.5rem);top:1.5rem;z-index:4;width:min(20rem,30%);margin:0;padding:1.5rem 1.6rem;border-radius:.8rem;background:rgb(255 255 255/.08);backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.08)}
 .zitatkarte::after{content:"”";position:absolute;right:1.2rem;bottom:-1.2rem;font:700 6rem/1 Georgia,serif;color:rgb(255 255 255/.12)}
 .zitatkarte blockquote{color:#e6eef5;font-style:italic;line-height:1.6;font-size:1rem}
-.zitatkarte figcaption{margin-top:1rem;color:#dfeca8;font-style:italic;display:flex;align-items:center;gap:.7rem}.zitatkarte figcaption::before{content:"";width:1.6rem;height:2px;background:#dfeca8}
-.seitenleiste{position:absolute;right:0;top:50%;translate:0 -50%;z-index:5;display:grid;gap:.4rem;padding:1rem .6rem;background:var(--blau);border-radius:1.6rem 0 0 1.6rem}
+.zitatkarte figcaption{margin-top:1rem;color:#cfe48a;font-style:italic;display:flex;align-items:center;gap:.7rem}.zitatkarte figcaption::before{content:"";width:1.6rem;height:2px;background:var(--gruen)}
+.seitenleiste{position:absolute;right:0;top:50%;translate:0 -50%;z-index:5;display:grid;gap:.4rem;padding:1rem .6rem;background:var(--orange-tief);border-radius:1.6rem 0 0 1.6rem}
 .seitenleiste a{display:grid;place-items:center;width:2.4rem;height:2.4rem;color:#fff;border-radius:50%}.seitenleiste a:hover{background:rgb(255 255 255/.15)}.seitenleiste .icon{width:1.05rem;height:1.05rem}
 
 /* Über uns (Carer) */
