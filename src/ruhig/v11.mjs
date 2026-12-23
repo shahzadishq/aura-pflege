@@ -66,7 +66,7 @@ const seite = () => t.seite(`
     <svg class="ekg" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 120h300l20-30 18 60 26-140 26 200 22-120 16 30h372"/></svg>
     <span class="kreuz k3"></span><span class="kreuz k2"></span><span class="kreuz k1"></span>
     <span class="plus-klein"></span>
-    <img src="${R}assets/img/v11-held.webp" alt="" width="900" height="1232" fetchpriority="high">
+    <img src="${R}assets/img/v11-held.webp" alt="" width="900" height="1358" fetchpriority="high">
     <i class="punkte"></i>
   </div>
 </div>
