@@ -18,10 +18,10 @@ const tafeln = [
 const ueberText = 'Ein würdevolles Leben ist keine Selbstverständlichkeit, sondern ein Recht. Dafür sind wir jeden Tag in Hannover unterwegs.'
 const zitate = [0, 2, 3, 5, 1, 4].filter(n => stimmen[n])
 
-const kopf = `<div class="vorhang" aria-hidden="true"><img src="${R}assets/img/logo-weiss.svg" alt="" width="755" height="282"><span class="v-zahl">0</span></div>
+const kopf = `<div class="vorhang" aria-hidden="true"><img src="${R}assets/img/logo.svg" alt="" width="755" height="282"><span class="v-zahl">0</span></div>
 <div class="zeiger" aria-hidden="true"><span>Ansehen</span></div>
 <header class="kopf"><div class="kopf-zeile">
-  <a class="marke" href="#oben"><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst, zum Seitenanfang" width="755" height="282"></a>
+  <a class="marke" href="#oben"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst, zum Seitenanfang" width="755" height="282"></a>
   <nav class="kopf-nav" aria-label="Hauptmenü">${menue.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</nav>
   <a class="kopf-tel" href="${firma.telHref}">${icon.telefon}<span>${firma.tel}</span></a>
   <a class="knopf kopf-knopf magnet" href="#anfrage"><span>Termin vereinbaren</span></a>
