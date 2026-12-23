@@ -166,15 +166,15 @@ h2.marke-klein{font-size:.9rem;letter-spacing:.02em;line-height:1.4;font-weight:
 .z-zahl{color:var(--hell);font-variant-numeric:tabular-nums}.z-zahl span{color:var(--tinte)}
 
 /* Karriere */
-.karriere{background:var(--orange);color:#1b1006;padding-block:0 var(--abstand);overflow:hidden}
-.laufschrift{padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid rgb(27 16 6/.18);margin-bottom:clamp(3rem,6vw,5rem)}
+.karriere{background:var(--orange);color:#fff;padding-block:0 var(--abstand);overflow:hidden}
+.laufschrift{padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid rgb(255 255 255/.3);margin-bottom:clamp(3rem,6vw,5rem)}
 .ls-spur{display:flex;width:max-content;white-space:nowrap;font-size:clamp(3rem,9vw,8.5rem);letter-spacing:-.06em;line-height:1;font-weight:500;animation:lauf 40s linear infinite}
 .ls-spur i{font-family:var(--serif);font-size:.6em;vertical-align:.15em;padding-inline:.3em}
 @keyframes lauf{to{transform:translateX(-50%)}}
 .kar{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem clamp(2rem,6vw,6rem);align-items:end}
-.kar h2{font-size:clamp(2.2rem,4.6vw,4.4rem);margin-bottom:1.4rem}.kar .gross{color:#3b2412}.kar .hakenliste{margin-top:2rem}
-.jobs{border-top:1px solid rgb(27 16 6/.25)}
-.jobs a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 0;border-bottom:1px solid rgb(27 16 6/.25);color:inherit;text-decoration:none;isolation:isolate;transition:color .3s,padding .45s var(--kurve)}
+.kar h2{font-size:clamp(2.2rem,4.6vw,4.4rem);margin-bottom:1.4rem}.kar .gross{color:rgb(255 255 255/.9)}.karriere .marke-klein{opacity:.9}.karriere .marke-klein::before{background:#fff}.karriere h2,.karriere h3,.karriere b,.karriere li{color:#fff}.kar .hakenliste{margin-top:2rem}
+.jobs{border-top:1px solid rgb(255 255 255/.35)}
+.jobs a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 0;border-bottom:1px solid rgb(255 255 255/.35);color:inherit;text-decoration:none;isolation:isolate;transition:color .3s,padding .45s var(--kurve)}
 .jobs a::before{content:"";position:absolute;inset:0 -1rem;background:var(--nacht);border-radius:1rem;scale:1 0;transition:scale .45s var(--kurve);z-index:-1}
 .jobs a:hover{color:#fff}.jobs a:hover::before{scale:1 1}
 .j-text b{display:block;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:600;letter-spacing:-.03em}.j-text span{opacity:.75}
@@ -292,7 +292,7 @@ main .anfrage-bereich{background:var(--sand);color:var(--tinte)}
   details p{padding:0 0 1.6rem 3.5rem}summary{grid-template-columns:2rem 1fr auto}
   .jobs a::before{inset:0 -.5rem}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ls-spur{white-space:normal;width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ls-spur{transform:none}}
 /* Galerie darf die Seite nicht verbreitern; Masken lassen Unterlängen stehen */
 .leistungen{overflow:clip}
 main [class$="-mask"]{padding-block:.06em .16em;margin-block:-.06em -.16em}
