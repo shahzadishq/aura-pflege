@@ -109,7 +109,7 @@ const seite = () => t.seite(`
   <div class="st-links">${titel('Stimmen', 'Was Menschen über AURA sagen', 's-t')}
     <p class="st-vertrauen"><i>${icon.familie}</i><span>5,0 von 5 Sternen aus<br><b>33 Google-Bewertungen</b></span></p>
     <p class="st-knoepfe"><button type="button" class="rund z-zurueck" data-schritt="-1" aria-label="Vorherige Bewertungen">${pfeil}</button><button type="button" class="rund" data-schritt="1" aria-label="Nächste Bewertungen">${pfeil}</button></p></div>
-  <ul class="st-band" tabindex="0" aria-label="Bewertungen">${stimmen.map(([s, n, rolle]) => `<li><div class="st-kopf"><span class="st-av">${initialen(n)}</span><div><h3>${n}</h3><p>${rolle ? rolle + ' bei AURA' : 'Google-Bewertung'}</p></div>${rolle ? '' : t.sterne.replace('<p', '<span').replace('</p>', '</span>')}</div><blockquote>„${s}“</blockquote></li>`).join('')}</ul>
+  <ul class="st-band" tabindex="0" aria-label="Bewertungen">${stimmen.map(([s, n, rolle]) => `<li><div class="st-kopf"><span class="st-av">${initialen(n)}</span><div><h3>${n}</h3><p>${rolle ? rolle + ' bei AURA' : 'Google-Bewertung'}</p>${rolle ? '' : t.sterne.replace('<p', '<span').replace('</p>', '</span>')}</div></div><blockquote>„${s}“</blockquote></li>`).join('')}</ul>
 </div></section>
 
 <section class="galerie" id="ablauf" aria-labelledby="a-t"><div class="r g-kopf">
