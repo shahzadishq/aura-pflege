@@ -69,7 +69,6 @@ const seite = () => t.seite(`
     <img src="${R}assets/img/v11-held.webp" alt="" width="900" height="1008" fetchpriority="high">
     <i class="punkte"></i>
   </div>
-  <figure class="zitatkarte"><blockquote>„${stimmen[2][0].replace(' Effizient, lösungsorientiert, schnell und ehrliche Hilfe. DANKE', '')}“</blockquote><figcaption>${stimmen[2][1]}, Google-Bewertung</figcaption></figure>
 </div>
 <ul class="seitenleiste"><li><a href="${firma.telHref}" aria-label="Anrufen">${icon.telefon}</a></li><li><a href="mailto:${firma.mail}" aria-label="E-Mail schreiben">${icon.mail}</a></li><li><a href="${firma.karte}" rel="noopener" aria-label="Route zum Büro">${icon.ort}</a></li></ul>
 </section>
