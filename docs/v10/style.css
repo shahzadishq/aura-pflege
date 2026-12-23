@@ -291,11 +291,24 @@ main .anfrage-bereich{background:var(--sand);color:var(--tinte)}
 .rund-knopf span{display:flex;flex-direction:column;align-items:center;gap:.5rem}.rund-knopf .icon{width:1.5rem;height:1.5rem}
 .fuss .rund-knopf:hover{background:#fff;color:var(--blau)}
 .fuss .f-termin{display:inline-flex;align-items:center;gap:.5rem;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;padding:0}.f-termin .icon{width:1em;height:1em;transition:translate .3s var(--kurve)}.f-termin:hover .icon{translate:.3rem 0}
-.fuss .fuss-raster{display:grid;grid-template-columns:1.3fr 1.3fr 1fr .9fr;gap:2.5rem;padding-block:clamp(3rem,6vw,5rem) 1rem}
-.fuss .f-klein{width:auto;font-size:.85rem;color:var(--grau);margin-bottom:.8rem;letter-spacing:.02em}
-.fuss .f-gross{display:inline-block;font-size:clamp(1.6rem,2.5vw,2.2rem);letter-spacing:-.045em;line-height:1.1;color:var(--tinte);text-decoration:none;padding:0}
-.fuss .f-mittel{display:inline;color:var(--tinte);text-decoration:none;font-size:1.05rem;font-weight:500;line-height:1.6;overflow-wrap:anywhere;padding:0}
-.fuss .fuss-raster nav{display:grid;gap:.4rem;justify-items:start;align-content:start;margin:0}.fuss .fuss-raster nav a{color:var(--tinte);text-decoration:none;padding:0;font-weight:500}
+.f-kontakt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:clamp(2rem,4vw,3rem)}
+.fuss .f-kachel{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:1.8rem 1.8rem 1.6rem;border-radius:1.4rem;background:var(--leinen);color:var(--tinte);text-decoration:none;overflow:hidden;isolation:isolate;transition:color .4s var(--kurve),translate .4s var(--kurve)}
+.f-kachel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tinte);clip-path:circle(0% at 2.9rem 2.9rem);transition:clip-path .6s var(--kurve)}
+.fuss .f-kachel:hover{color:#fff;translate:0 -.3rem}.f-kachel:hover::before{clip-path:circle(150% at 2.9rem 2.9rem)}
+.f-ico{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;margin-bottom:1.4rem;color:#fff;transition:background .4s}
+.f-ico .icon{width:1.15rem;height:1.15rem}
+.k-tel .f-ico{background:var(--orange-tief)}.k-mail .f-ico{background:var(--blau)}.k-ort .f-ico{background:#5f8410}
+.f-kachel:hover .f-ico{background:rgb(255 255 255/.15)}
+.f-art{font-size:.85rem;color:var(--grau);transition:color .4s}.f-kachel:hover .f-art,.f-kachel:hover small{color:#b9cbd9}
+.f-kachel b{font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:600;letter-spacing:-.03em;line-height:1.25;overflow-wrap:anywhere}
+.k-tel b{font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:-.045em}
+.f-kachel small{font-size:.9rem;color:var(--grau);transition:color .4s}
+.f-pfeil{position:absolute;right:1.4rem;top:1.6rem;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--linie);transition:rotate .45s var(--kurve),border-color .4s,background .4s}
+.f-pfeil .icon{width:1.05rem;height:1.05rem}
+.f-kachel:hover .f-pfeil{rotate:-45deg;border-color:transparent;background:var(--orange);color:#0b1b28}
+.fuss .f-seiten{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 clamp(2.5rem,5vw,4rem)}
+.fuss .f-seiten a{padding:.6rem 1.15rem;border-radius:var(--radius);border:1px solid var(--linie);color:var(--tinte);text-decoration:none;font-size:.95rem;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.fuss .f-seiten a:hover{background:var(--tinte);border-color:var(--tinte);color:#fff}
 .strich{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--kurve),color .3s}
 .strich:hover{background-size:100% 1.5px;color:var(--orange-tief)!important}
 .fuss .riesig{display:flex;justify-content:space-between;width:100%;margin:0;font-size:clamp(6rem,28vw,26rem);font-weight:600;letter-spacing:0;line-height:.8;user-select:none}
@@ -339,7 +352,7 @@ main .anfrage-bereich{background:var(--sand);color:var(--tinte)}
   .werte{grid-template-columns:1fr 1fr}
   .c{display:none}
   .psy-bild{aspect-ratio:4/3}
-  .fuss .fuss-raster{grid-template-columns:1fr 1fr}.f-karte{grid-template-columns:1fr}.f-aktion{flex-direction:row;flex-wrap:wrap;align-items:center;gap:1.5rem}.karten{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-kontakt{grid-template-columns:1fr}.f-karte{grid-template-columns:1fr}.f-aktion{flex-direction:row;flex-wrap:wrap;align-items:center;gap:1.5rem}.karten{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:40rem){
   .held{padding-top:7rem}.held-titel{font-size:clamp(3rem,15.5vw,4.6rem)}
@@ -347,7 +360,6 @@ main .anfrage-bereich{background:var(--sand);color:var(--tinte)}
   .werte{grid-template-columns:1fr}
   .k-plus{width:2.5rem;height:2.5rem;right:.6rem;top:.6rem}.k-plus i{width:.9rem;margin-left:-.45rem}.k-mehr{padding:1rem}.k-mehr p{font-size:.92rem}.karte h3{margin-left:.4rem;font-size:1.3rem}.k-rolle,.k-bereich{margin-left:.4rem}
   details p{padding:0 0 1.6rem 3.5rem}summary{grid-template-columns:2rem 1fr auto}
-  .fuss .fuss-raster{grid-template-columns:1fr}
   .jobs a::before{inset:0 -.5rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ls-spur{white-space:normal;width:auto}}

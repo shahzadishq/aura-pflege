@@ -101,7 +101,7 @@ function start() {
     gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true }, onComplete: () => s.revert() })
   })
   // Text und Listen blenden auf
-  ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .karte, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .fuss-raster > *, .f-team', {
+  ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .karte, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .f-kachel, .f-seiten a, .f-team', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 36, duration: .9, stagger: .07, ease: 'power3.out', clearProps: 'transform' })
   })
