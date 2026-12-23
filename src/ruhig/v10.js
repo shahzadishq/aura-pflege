@@ -63,7 +63,7 @@ function start() {
   tl.to(zahl, { n: 100, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { $('.v-zahl').textContent = Math.round(zahl.n) } })
     .to(vorhang, { yPercent: -100, duration: .9, ease: 'expo.inOut' })
     .add(() => vorhang.remove())
-  if (titel) tl.to(titel.chars, { yPercent: 0, duration: 1, stagger: .022, ease: 'expo.out' }, '-=.45')
+  if (titel) tl.to(titel.chars, { yPercent: 0, duration: 1, stagger: .022, ease: 'expo.out', onComplete: () => titel.revert() }, '-=.45')
   tl.to('.held-oben, .held-unten', { opacity: 1, y: 0, duration: .9, stagger: .1, ease: 'power3.out' }, '-=.8')
 
   // Das Fenster öffnet sich zum ganzen Bild
@@ -75,7 +75,7 @@ function start() {
   // Überschriften steigen zeilenweise auf
   if (window.SplitText) $$('main h2:not(.marke-klein):not(.nv), .schluss-titel').forEach(h => {
     const s = new SplitText(h, { type: 'lines', mask: 'lines', linesClass: 'zeile' })
-    gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } })
+    gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true }, onComplete: () => s.revert() })
   })
   // Text und Listen blenden auf
   ScrollTrigger.batch('.gross:not(.held .gross), .marke-klein, .werte li, .kennzahlen li, .auch li, .namen li, .b-links .b-zahl, .hakenliste li, .ansprech, .jobs li, details, .daten > div, .psy-zitat, .st-wertung, .zitat-steuer, .fuss-raster > *', {
