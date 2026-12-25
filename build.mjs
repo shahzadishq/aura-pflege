@@ -1,5 +1,6 @@
 // Baut alle Seiten aus src/ nach docs/. Aufruf: node build.mjs
 import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { layout } from './src/layout.mjs'
@@ -45,8 +46,10 @@ writeFileSync(join(out, 'v2/main.js'), lies('src/v2/main.js') + teil(lies('src/m
 const neu = ['v3', 'v4', 'v8', 'v9', 'v10', 'v11', 'v13', 'v14'] // mit der neuen geführten Anfrage
 for (const [v, seite] of Object.entries({ v3, v4, v5, v6, v7, v8, v9, v10, v11, v13, v14 })) {
   mkdirSync(join(out, v), { recursive: true })
-  writeFileSync(join(out, v, 'index.html'), seite())
   writeFileSync(join(out, v, 'style.css'), lies('src/ruhig/basis.css') + (['v8', 'v9'].includes(v) ? lies('src/ruhig/gemeinsam.css') : '') + lies(`src/ruhig/${v}.css`) + (neu.includes(v) ? lies('src/ruhig/anfrage.css') : ''))
   writeFileSync(join(out, v, 'main.js'), (v === 'v3' ? '' : lies('src/ruhig/auftritt.js')) + lies(`src/ruhig/${v}.js`).replace('/*TRICHTER*/', '')+ (['v6', 'v7', 'v8', 'v9'].includes(v) ? lies('src/ruhig/trichter.js') : '') + teil(lies('src/main.js'), 'function formulare()', '// Geführte Anfrage') + 'formulare()\n' + (neu.includes(v) ? lies('src/ruhig/anfrage.js') : ''))
+  // Kennung aus dem Inhalt: nach jeder Änderung lädt der Browser Stil und Skript neu
+  const kennung = f => createHash('sha1').update(readFileSync(join(out, v, f))).digest('hex').slice(0, 8)
+  writeFileSync(join(out, v, 'index.html'), seite().replace('href="style.css"', `href="style.css?${kennung('style.css')}"`).replace('src="main.js"', `src="main.js?${kennung('main.js')}"`))
 }
 console.log(`${pages.length} Seiten gebaut`)
