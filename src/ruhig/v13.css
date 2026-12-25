@@ -1,6 +1,6 @@
 /* Entwurf 13: In guten Händen */
 @font-face{font-family:"Host Grotesk";src:url(../assets/fonts/host-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
-:root{--titel:"Host Grotesk",system-ui,sans-serif;--text:"Host Grotesk",system-ui,sans-serif;--tinte:#08293d;--nacht:#08293d;--blau:#175d8e;--laub:#c5e24d;--nebel:#eff4f3;--grau:#4b6373;--rund:clamp(1.3rem,2.2vw,2.2rem);--rand:0rem;--breite:84rem;--abstand:clamp(4.5rem,9vw,8.5rem);--sanft:cubic-bezier(.22,.8,.24,1)}
+:root{--titel:"Host Grotesk",system-ui,sans-serif;--text:"Host Grotesk",system-ui,sans-serif;--tinte:#08293d;--nacht:#08293d;--blau:#175d8e;--laub:#c5e24d;--nebel:#eff4f3;--grau:#4b6373;--rund:clamp(1.3rem,2.2vw,2.2rem);--rand:clamp(.5rem,1vw,.9rem);--breite:84rem;--abstand:clamp(4.5rem,9vw,8.5rem);--sanft:cubic-bezier(.22,.8,.24,1)}
 body{font-size:1.125rem;line-height:1.5}
 h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.05}
 h2{font-size:clamp(2.3rem,4.7vw,4.3rem)}
@@ -23,7 +23,7 @@ h3{font-size:1.6rem;letter-spacing:-.025em;line-height:1.15}h4{margin:0}
 .menue-knopf i{position:absolute;left:30%;right:30%;top:calc(50% - 4px);height:2px;background:currentColor;transition:transform .3s}.menue-knopf i+i{top:calc(50% + 3px)}
 .menue-knopf[aria-expanded=true] i{transform:translateY(3.5px) rotate(45deg)}.menue-knopf[aria-expanded=true] i+i{transform:translateY(-3.5px) rotate(-45deg)}
 /* Einstieg */
-main>.held{position:relative;padding:0;margin:var(--rand);height:100svh;min-height:43rem;max-height:70rem;overflow:hidden;background:var(--nacht);color:#fff;isolation:isolate}
+main>.held{position:relative;padding:0;margin:var(--rand);height:calc(100svh - 2*var(--rand));min-height:43rem;max-height:66rem;border-radius:var(--rund);overflow:hidden;background:var(--nacht);color:#fff;isolation:isolate}
 .held-bild{position:absolute;inset:0;z-index:-1}.held-bild img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
 .held-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 41 61/.5) 0,transparent 24%),linear-gradient(78deg,rgb(8 41 61/.9) 0,rgb(8 41 61/.62) 30%,transparent 62%),linear-gradient(0deg,rgb(8 41 61/.6) 0,transparent 45%)}
 .held-inhalt{height:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;padding:clamp(1.2rem,3vw,3rem)}
@@ -72,7 +72,7 @@ main>.ablauf{background:var(--nebel)}
 .schritte h3{font-size:clamp(1.8rem,2.7vw,2.5rem);margin-bottom:.6rem}.schritte p{font-size:1.2rem;color:var(--grau);max-width:27rem}
 /* Stimmen */
 main>.stimmen{padding:0 var(--rand);background:linear-gradient(var(--nebel) 50%,#fff 50%)}
-.stimmen-feld{display:grid;grid-template-columns:1fr 1.25fr;overflow:hidden;background:var(--nacht);color:#fff}
+.stimmen-feld{display:grid;grid-template-columns:1fr 1.25fr;border-radius:var(--rund);overflow:hidden;background:var(--nacht);color:#fff}
 .stimmen-bild{min-height:42rem;position:relative}.stimmen-bild img{position:absolute;width:100%;height:100%;object-fit:cover}
 .stimmen-text{display:flex;flex-direction:column;min-width:0;padding:clamp(1.8rem,4.5vw,4.5rem)}.stimmen h2{font-size:1.6rem;letter-spacing:-.025em}
 .zitate{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-block:auto;gap:2rem}.zitate::-webkit-scrollbar{display:none}
@@ -91,8 +91,8 @@ main .a-schritt h4{color:var(--tinte);font-family:var(--titel);font-weight:500;l
 main .a-fuss .knopf{background:var(--laub);color:var(--nacht)}main .a-fuss .knopf:hover{background:#d5ee68}main .a-balken i.an,main .a-liste [aria-current] b{background:var(--laub);border-color:var(--laub)}
 main .a-feld input,main .a-feld textarea,main .a-kacheln span,main .a-knoepfe span{border-color:#8aa0ae}
 /* Karriere */
-main>.karriere{padding:0}
-.karriere-feld{position:relative;display:flex;justify-content:flex-end;overflow:hidden;padding:clamp(1rem,5vw,5rem);background:#c9d3d6}
+main>.karriere{padding:0 var(--rand);background:linear-gradient(var(--blau) 50%,#fff 50%)}
+.karriere-feld{position:relative;display:flex;justify-content:flex-end;overflow:hidden;border-radius:var(--rund);padding:clamp(.7rem,2vw,1.8rem);background:#c9d3d6}
 .karriere-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .karriere-karte{position:relative;width:min(100%,37rem);padding:clamp(1.5rem,3vw,2.8rem);border-radius:calc(var(--rund) - .4rem);background:#fff}.karriere h2{font-size:clamp(2.1rem,3.4vw,3.1rem)}
 .vorteile{display:grid;gap:.6rem;margin-block:1.8rem}.vorteile li{display:flex;gap:.7rem}.vorteile .haken{color:var(--gruen)}
@@ -124,7 +124,7 @@ main>.karriere{padding:0}
   .leute{grid-template-columns:1fr 1fr}.f-raster{grid-template-columns:1fr 1fr}.f-kontakt ul{grid-template-columns:1fr 1fr;justify-content:stretch}.kopf.fest nav a{border-color:rgb(255 255 255/.2)}
 }
 @media(max-width:56rem){
-  main>.held{height:auto;max-height:none;min-height:100svh;display:flex}
+  main>.held{height:auto;max-height:none;min-height:calc(100svh - 2*var(--rand));display:flex}
   .held-bild{bottom:auto;height:min(33rem,64svh)}.held-bild img{object-position:74% 30%}.held-bild::after{background:linear-gradient(180deg,rgb(8 41 61/.55) 0,transparent 26%),linear-gradient(0deg,var(--nacht) 0,transparent 62%)}
   .held-inhalt{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:2rem;padding-top:min(22rem,42svh)}.starter{width:auto;background:rgb(255 255 255/.08)}
   .held-text>p{font-size:1.15rem}
