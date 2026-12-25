@@ -70,14 +70,14 @@ main>section{padding-block:var(--abstand)}
 @media(max-width:24rem){main :is(h1,h2,h3,p,li){hyphens:auto}h1{font-size:1.8rem}h2{font-size:1.5rem}.team{gap:1.2rem .8rem}.formular{padding:1rem}.blaettern .knopf{padding-inline:.9rem}}
 /* Entwurf 14: Daheim umsorgt */
 @font-face{font-family:Figtree;src:url(../assets/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--titel:Figtree,system-ui,sans-serif;--text:Figtree,system-ui,sans-serif;--tinte:#0c3350;--aprikose:#ffd3ac;--sonne:#ffb573;--himmel:#cfe5f4;--blatt-hell:#dcebb0;--grau:#48637a;--rund:clamp(1.5rem,2.6vw,2.6rem);--rand:0rem;--woge:clamp(2.2rem,7vw,8.5rem);--breite:82rem;--abstand:clamp(4.5rem,9vw,8.5rem);--sanft:cubic-bezier(.25,.8,.25,1)}
+:root{--titel:Figtree,system-ui,sans-serif;--text:Figtree,system-ui,sans-serif;--tinte:#08263d;--aprikose:#ec7327;--sonne:#ec7327;--himmel:#1b6090;--blatt-hell:#98be25;--grau:#48637a;--rund:clamp(1.5rem,2.6vw,2.6rem);--rand:0rem;--woge:clamp(2.2rem,7vw,8.5rem);--breite:82rem;--abstand:clamp(4.5rem,9vw,8.5rem);--sanft:cubic-bezier(.25,.8,.25,1)}
 html{scroll-behavior:smooth;scroll-padding-top:7rem}
 body{font-size:1.125rem;line-height:1.55}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.06}h4{margin:0}
 h2{font-size:clamp(2.3rem,4.6vw,4.2rem)}h3{font-size:1.45rem;letter-spacing:-.02em;line-height:1.2}
 .gross,.mitte p{font-size:1.25rem;line-height:1.5;text-wrap:pretty}
 .mitte{text-align:center;max-width:50rem;margin:0 auto clamp(2.6rem,5vw,4.5rem)}.mitte p{margin-top:1.1rem;color:var(--grau)}
-.knopf{min-height:3.6rem;padding:.9rem 1.9rem;border:0;border-radius:4rem;background:var(--tinte);font-size:1.0625rem;font-weight:650;transition:background .25s,transform .25s var(--sanft)}.knopf:hover{background:#c04a08}.knopf:active{transform:scale(.97)}
+.knopf{min-height:3.6rem;padding:.9rem 1.9rem;border:0;border-radius:4rem;background:var(--tinte);font-size:1.0625rem;font-weight:650;transition:background .25s,transform .25s var(--sanft)}.knopf:hover{background:var(--tinte)}.knopf:active{transform:scale(.97)}
 .wege{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:1.4rem}.wege>a:not(.knopf){color:var(--tinte);font-weight:650}
 .z-aprikose{background:var(--aprikose)}.z-himmel{background:var(--himmel)}.z-blatt{background:var(--blatt-hell)}
 .plus{position:relative;flex:none;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--himmel);transition:background .3s,transform .5s var(--sanft)}.plus::before,.plus::after{content:"";position:absolute;inset:calc(50% - 1px) 32% auto;height:2px;background:var(--tinte)}.plus::after{transform:rotate(90deg)}
@@ -85,7 +85,7 @@ h2{font-size:clamp(2.3rem,4.6vw,4.2rem)}h3{font-size:1.45rem;letter-spacing:-.02
 .kopf{position:fixed;inset:calc(var(--rand) + .6rem) 0 auto;border:0;background:none;padding-inline:calc(var(--rand) + clamp(.6rem,1.6vw,1.6rem));pointer-events:none}
 .kopf-zeile{pointer-events:auto;display:flex;align-items:center;gap:1.4rem;padding:.55rem .6rem .55rem 1.6rem;border-radius:3rem;background:#fff;box-shadow:0 .7rem 2rem -1rem rgb(12 51 80/.35)}
 .marke img{width:7.8rem}.kopf nav{gap:.2rem}.kopf nav a{font-weight:550;font-size:1.0625rem;padding:.55rem .95rem;border-radius:2rem;transition:background .25s}.kopf nav a:hover{background:var(--himmel);text-decoration:none}
-.kopf-tel{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.4rem 1.3rem;border-radius:3rem;background:var(--tinte);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .25s}.kopf-tel:hover{background:#c04a08}.kopf-tel .icon{width:1.1rem}
+.kopf-tel{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.4rem 1.3rem;border-radius:3rem;background:var(--tinte);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .25s}.kopf-tel:hover{background:var(--tinte)}.kopf-tel .icon{width:1.1rem}
 .menue-knopf{border-radius:3rem;padding-inline:1.2rem;border-color:var(--tinte);min-height:3rem}
 /* Einstieg: --w ist die Breite der Personen, daran hängt alles */
 main>.held{--w:min(43vw,70svh);position:relative;height:calc(100svh - 2*var(--rand));min-height:max(39rem,calc(var(--w)*1.12 + 6.5rem));max-height:calc(var(--w)*1.12 + 12.5rem);margin:var(--rand);padding:0;border-radius:var(--rund);overflow:hidden;background:var(--aprikose);isolation:isolate}
@@ -165,6 +165,27 @@ main>:is(.leistungen,.psyche,.anfrage-bereich){margin:0;border-radius:50%/var(--
 main>.psyche{background:var(--blatt-hell)}.psyche-feld{align-items:center;gap:clamp(2rem,5vw,5rem);border-radius:0;overflow:visible;background:none}.psyche-text{padding:0}.psyche-bild{min-height:0;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 clamp(1rem,2.4vw,2.4rem) rgb(255 255 255/.45);margin-right:-7vw}
 main>.karriere{background:var(--himmel);border-radius:50% 50% 0 0/var(--woge) var(--woge) 0 0;padding:calc(var(--abstand) + var(--woge)*.4) 0 calc(var(--abstand) + var(--woge))}.karriere-feld{padding-block:0;border-radius:0;background:none}.jobs a{border-radius:4rem;padding-inline:2.2rem}
 .fuss{margin-top:calc(var(--woge)*-1);clip-path:none;border-radius:50% 50% 0 0/var(--woge) var(--woge) 0 0}
+
+/* Farben genau aus dem Logo: Orange #ec7327, Blau #1b6090, Grün #98be25. Darauf Weiß oder dunkle Tinte, je nach Kontrast */
+h2,.lagen summary,.menschen h3,.bogen h3,.fragen dt{color:var(--himmel)}
+:is(.psyche,.anfrage-bereich,.fuss,.frage-mehr) :is(h2,dt){color:var(--tinte)}
+:is(.leistungen,.karriere) h2{color:#fff}
+.knopf,.kopf-tel{background:var(--himmel);color:#fff}.kopf nav a:hover{color:#fff}
+.sonne i{background:#fff}.sonne i:nth-child(1){opacity:.12}.sonne i:nth-child(2){opacity:.15}.sonne i:nth-child(3){opacity:.24}
+.plus::before,.plus::after{background:#fff}:is([open],.auf) .plus::before,.faecher .plus::before,.faecher .plus::after,.lagen summary:hover .plus::before,.lagen summary:hover .plus::after{background:var(--tinte)}
+.weitere,.weitere a{color:#fff}.z-himmel{color:#fff}.stimmen .z-himmel .sterne svg{fill:#fff}
+.psyche .ansprech,.psyche .ansprech *,.psyche .gross{color:var(--tinte)}
+main .a-seite,main .a-seite :is(.a-intro,.a-tipp),main .a-liste button,main .a-tipp .icon{color:#fff}main .a-seite :is(.a-zahl,.a-tipp,.a-liste [aria-current]){background:rgb(255 255 255/.15)}main .a-liste b{border-color:#fff}main .a-balken i{background:rgb(255 255 255/.3)}main .a-liste [aria-current] b{color:var(--tinte)}main .a-liste .erledigt b{background:#fff;color:var(--himmel)}main .a-liste button:disabled{opacity:.85}
+main>.karriere{color:#fff}.jobs a{color:var(--tinte)}
+.frage-mehr dd{color:var(--tinte)}
+.f-karten i{box-shadow:0 0 0 .6rem rgb(236 115 39/.22)}.f-karten li:nth-child(2) i{color:#fff;box-shadow:0 0 0 .6rem rgb(27 96 144/.18)}.f-karten li:nth-child(3) i{box-shadow:0 0 0 .6rem rgb(152 190 37/.28)}.f-karten a{color:var(--himmel)}
+.f-stadt i{background:rgb(255 255 255/.26);box-shadow:0 0 0 clamp(2rem,4vw,4rem) rgb(255 255 255/.15),0 0 0 clamp(4.5rem,9vw,9rem) rgb(255 255 255/.12)}
+:is(.leistungen,.karriere,.a-seite,.z-himmel) :focus-visible{outline-color:#fff}
+
+/* Helle Töne nur an ruhigen Stellen: Psychiatrie, Stimmen, Formularfläche. Das Original bleibt dort als Akzent */
+main>.psyche{background:#e6f0c8}.psyche-bild{box-shadow:0 0 0 clamp(.8rem,1.8vw,1.8rem) var(--blatt-hell)}.psyche h2{color:var(--himmel)}
+.stimmen .z-aprikose{background:#ffe3cc}.stimmen .z-himmel{background:#dcebf5;color:var(--tinte)}.stimmen .z-blatt{background:#e6f0c8}.stimmen .sterne svg,.stimmen .z-himmel .sterne svg{fill:var(--sonne)}
+main>.anfrage-bereich{background:#ffe3cc}.anfrage-bereich .af-kopf h2{color:var(--himmel)}
 
 @media(max-width:70rem){
   .menue-knopf{display:block}.kopf-zeile{flex-wrap:wrap;gap:.7rem}.kopf nav{display:none;order:9;width:100%;gap:0;padding-bottom:.5rem}.kopf nav.offen{display:flex}.kopf-zeile:has(.offen){border-radius:1.8rem}.kopf nav a{border:0;border-top:1px solid #d5e3ed;border-radius:0;padding:.85rem .2rem}
