@@ -39,6 +39,10 @@ const kontakt = [
   [icon.ort, 'Vorbeikommen', `<a href="${firma.karte}" rel="noopener">${firma.strasse}</a>`, firma.ort]
 ]
 // Heller Fuß mit gewölbter Oberkante: Kontaktkarten mit Symbolen, unten geht die Sonne hinter der Stadt auf
+// Trenner: ein langer Schwung, auf dem zwei spitz auslaufende Bänder liegen, wie die Bögen im Logo.
+// ort: oben/unten, farbe: Fläche dahinter, a/b: Bandfarben, dreh: gespiegelt
+const schwung = (ort, farbe, a, b, dreh = '') => `<svg class="schwung s-${ort} ${dreh && 's-dreh'}" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+<path fill="var(--${b})" d="M0 104C210 96 420 138 660 120 930 98 1130-10 1440 6V180H0Z"/><path fill="var(--${a})" d="M0 104C230 118 440 158 700 134 960 110 1170 12 1440 6V180H0Z"/><path fill="var(--${farbe})" d="M0 104C250 142 470 178 740 150 1000 123 1210 38 1440 6V181H0Z"/></svg>`
 const fuss = `<div class="r">
   <h2 class="f-titel">Wir sind für Sie da.</h2>
   <ul class="f-karten">${kontakt.map(([i, n, w, z]) => `<li><i>${i}</i><h3>${n}</h3>${w}<p>${z}</p></li>`).join('')}</ul>
@@ -52,6 +56,7 @@ export const v14 = () => t.seite(`
   <div class="sonne" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1><span>Daheim</span> <span>umsorgt.</span></h1>
   <img class="held-paar" src="${R}assets/img/paar.webp" alt="Pflegerin steht neben einem Senior im Rollstuhl, beide lächeln" width="1224" height="1371" fetchpriority="high">
+  ${schwung('unten', 'weiss', 'himmel', 'blatt-hell')}
   <div class="held-links"><p>Ihr ambulanter Pflegedienst in Hannover. Wir pflegen und begleiten Menschen dort, wo sie zu Hause sind.</p><a class="knopf" href="#anfrage">Beratung anfragen</a></div>
   <a class="held-rechts" href="#psyche"><b>Neu bei AURA</b>Ambulante psychiatrische Pflege</a>
 </section>
@@ -64,7 +69,7 @@ export const v14 = () => t.seite(`
   </div>
 </div></section>
 
-<section class="leistungen" id="leistungen" aria-labelledby="l-t"><div class="r">
+<section class="leistungen" id="leistungen" aria-labelledby="l-t">${schwung('oben', 'weiss', 'aprikose', 'blatt-hell')}${schwung('unten', 'weiss', 'aprikose', 'blatt-hell', 1)}<div class="r">
   <div class="mitte"><h2 id="l-t">Ein Team für alle Lebenslagen</h2></div>
   <ul class="faecher">${karten.map(([b, alt, pos, l], x) => `<li${x ? '' : ' class="auf"'}>${bild(R, b, alt, pos, lazy)}
     <button type="button" aria-expanded="${!x}" aria-controls="k${x}"><span>${l.name}</span>${plus}</button>
@@ -83,7 +88,7 @@ export const v14 = () => t.seite(`
     <ol>${t.schritte.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>
 </div></section>
 
-<section class="psyche" id="psyche" aria-labelledby="p-t"><div class="r psyche-feld">
+<section class="psyche" id="psyche" aria-labelledby="p-t">${schwung('oben', 'weiss', 'blatt-hell', 'himmel', 1)}${schwung('unten', 'weiss', 'blatt-hell', 'aprikose')}<div class="r psyche-feld">
   <div class="psyche-text"><h2 id="p-t">Neu bei AURA: ambulante psychiatrische Pflege</h2>
     <p class="gross">Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
     <ul>${t.psychePunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul>
@@ -102,14 +107,14 @@ export const v14 = () => t.seite(`
   <ul>${team.map(([b, n, f, p]) => `<li><span class="kopfbild">${bild(R, b, `Porträt von ${n}`, p, lazy)}</span><h3>${n}</h3><p>${f}</p></li>`).join('')}</ul>
 </div></section>
 
-${anfrageBereich('Erzählen Sie uns, was Sie brauchen', 'Fünf kurze Schritte. Danach meldet sich unser Team persönlich bei Ihnen.')}
+${anfrageBereich('Erzählen Sie uns, was Sie brauchen', 'Fünf kurze Schritte. Danach meldet sich unser Team persönlich bei Ihnen.').replace(/<section[^>]*>/, m => m + schwung('oben', 'weiss', 'aprikose', 'himmel') + schwung('unten', 'weiss', 'aprikose', 'himmel', 1))}
 
 <section class="fragen" id="fragen" aria-labelledby="f-t"><div class="r">
   <div class="mitte"><h2 id="f-t">Häufige Fragen</h2></div>
   <dl>${fragen.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div class="frage-mehr"><dt>Ihre Frage ist nicht dabei?</dt><dd>${t.anrufen('knopf')}</dd></div></dl>
 </div></section>
 
-<section class="karriere" id="karriere" aria-labelledby="k-t"><div class="r karriere-feld">
+<section class="karriere" id="karriere" aria-labelledby="k-t">${schwung('oben', 'weiss', 'blatt-hell', 'aprikose', 1)}${schwung('unten', 'aprikose', 'weiss', 'blatt-hell')}<div class="r karriere-feld">
   <div><h2 id="k-t">Sie pflegen gern? Dann pflegen Sie mit uns.</h2>
     <ul class="vorteile">${t.jobPunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul></div>
   <ul class="jobs">${jobs.map(([a, b]) => `<li><a href="mailto:${firma.mail}?subject=${encodeURIComponent('Bewerbung: ' + a + ', ' + b)}"><span><b>${a}</b>${b}</span><span class="los">Bewerben</span></a></li>`).join('')}</ul>
