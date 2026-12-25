@@ -1,0 +1,113 @@
+// Entwurf 14: „Daheim umsorgt“. Hell und warm. Leitmotiv ist die Aura: eine Sonnenscheibe hinter den Menschen,
+// die in Bildern, Zahlen, Ablauf und Fuß wiederkehrt.
+import * as t from './teile.mjs'
+import { anfrageBereich } from './anfrage.mjs'
+import { fragen, jobs } from './v3.mjs'
+const { R, bild, icon, firma, stimmen, team, name } = t
+const L = t.leistungen
+const lazy = 'loading="lazy"'
+const menue = [['#hilfe', 'Hilfe finden'], ['#leistungen', 'Leistungen'], ['#ablauf', 'Ablauf'], ['#team', 'Team'], ['#karriere', 'Karriere']]
+const recht = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['barrierefreiheit', 'Barrierefreiheit']]
+
+// Bild, Ausschnitt, Bildbeschreibung, Lage, Antwort, Vorauswahl im Formular, Unterseite
+const lagen = [
+  ['v2-zuhause', '62% 30%', 'Pflegerin legt einer Seniorin im Sessel die Strickjacke um', 'Meine Eltern schaffen den Alltag nicht mehr allein', 'Unsere Tourenpflege kommt ins Haus: für Grundpflege, Behandlungspflege und Hilfe im Haushalt. Pünktlich und verlässlich.', name(L[0]), L[0].slug],
+  ['v2-intensiv', '40% 40%', 'Pfleger hält die Hand eines Patienten im Pflegebett', 'Jemand braucht rund um die Uhr eine Fachkraft', 'In der Intensivpflege ist eine Fachkraft für einen Menschen da, bis zu 24 Stunden am Tag. Wir begleiten auch den Übergang aus der Klinik.', name(L[2]), L[2].slug],
+  ['v2-schule', '45% 40%', 'Begleiterin hilft einem Jungen beim Schreiben', 'Mein Kind braucht jemanden in Kita oder Schule', 'Eine feste Person begleitet Ihr Kind im Unterricht, in der Pause und in der Gruppe. Auch bei chronischer Erkrankung oder Behinderung.', name(L[1]), L[1].slug],
+  ['v2-spaziergang', '50% 35%', 'Pflegerin und Senior im Rollstuhl im Park', 'Meine Mutter ist viel allein', 'Unsere Seniorenbetreuung bringt Gesellschaft und begleitet durch einen aktiven, selbstbestimmten Alltag.', 'Seniorenbetreuung'],
+  ['v2-beratung', '35% 35%', 'Pflegefachkraft berät eine Seniorin am Küchentisch', 'Wir wissen gar nicht, was uns zusteht', 'Das klären wir gemeinsam. Wir helfen beim Ausfüllen der Anträge und sprechen mit Kostenträgern und Behörden.', 'Ich weiß es noch nicht']
+]
+const karten = [
+  ['zuhause', 'Pflegerin und Seniorin schauen gemeinsam ein Fotoalbum an', '32% 40%', L[0]],
+  ['v2-schulflur', 'Begleiter und Schülerin im Rollstuhl unterhalten sich im Schulflur', '62% 40%', L[1]],
+  ['intensiv', L[2].alt, '50% 30%', L[2]],
+  ['gespraech', L[3].alt, '14% 50%', L[3]]
+]
+const plus = '<i class="plus" aria-hidden="true"></i>'
+const farben = ['z-aprikose', 'z-himmel', 'z-blatt']
+
+const kopf = `<header class="kopf"><div class="kopf-zeile">
+  <a class="marke" href="#oben"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst, zum Seitenanfang" width="755" height="282"></a>
+  <nav id="menue" aria-label="Hauptmenü">${menue.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}</nav>
+  ${t.anrufen('kopf-tel')}
+  <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue">Menü</button>
+</div></header>`
+
+const fuss = `<div class="f-sonne" aria-hidden="true"></div><div class="r">
+  <p class="f-gross">Rufen Sie uns an.</p><a class="f-tel" href="${firma.telHref}">${firma.tel}</a><p class="f-zeit">${firma.zeiten}</p>
+  <div class="f-raster">
+    <div><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" ${lazy}></div>
+    <nav aria-label="Leistungen"><h2>Leistungen</h2><ul>${L.map(l => `<li><a href="${R}${l.slug}/">${l.name}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="AURA"><h2>AURA</h2><ul>${menue.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav>
+    <div><h2>Büro</h2><ul><li><a href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></li><li><a href="mailto:${firma.mail}">${firma.mail}</a></li></ul></div>
+  </div>
+  <div class="f-recht"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches">${recht.map(([h, n]) => `<a href="https://aura-pflegedienst.com/${h}/">${n}</a>`).join('')}</nav></div>
+</div>`
+
+export const v14 = () => t.seite(`
+<section class="held" id="oben">
+  <div class="sonne" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1><span>Daheim</span> <span>umsorgt.</span></h1>
+  <img class="held-paar" src="${R}assets/img/paar.webp" alt="Pflegerin steht neben einem Senior im Rollstuhl, beide lächeln" width="1224" height="1371" fetchpriority="high">
+  <div class="held-links"><p>Ihr ambulanter Pflegedienst in Hannover. Wir pflegen und begleiten Menschen dort, wo sie zu Hause sind.</p><a class="knopf" href="#anfrage">Beratung anfragen</a></div>
+  <a class="held-rechts" href="#psyche"><b>Neu bei AURA</b>Ambulante psychiatrische Pflege</a>
+</section>
+
+<section class="hilfe" id="hilfe" aria-labelledby="h-t"><div class="r">
+  <h2 id="h-t">Was ist gerade los bei Ihnen?</h2>
+  <div class="hilfe-raster">
+    <div class="scheibe"><div class="scheibe-bild">${lagen.map(([b, p, alt], x) => bild(R, b, alt, p, `${lazy}${x ? '' : ' class="an"'}`)).join('')}</div></div>
+    <div class="lagen">${lagen.map(([, , , a, b, w, s], x) => `<details name="lage"${x ? '' : ' open'}><summary>${a}${plus}</summary><div><p>${b}</p><p class="wege"><a class="knopf" href="#anfrage" data-thema="${w}">Beratung anfragen</a>${s ? `<a href="${R}${s}/">Mehr zur Leistung</a>` : ''}</p></div></details>`).join('')}</div>
+  </div>
+</div></section>
+
+<section class="leistungen" id="leistungen" aria-labelledby="l-t"><div class="r">
+  <div class="mitte"><h2 id="l-t">Ein Team für alle Lebenslagen</h2></div>
+  <ul class="faecher">${karten.map(([b, alt, pos, l], x) => `<li${x ? '' : ' class="auf"'}>${bild(R, b, alt, pos, lazy)}
+    <button type="button" aria-expanded="${!x}" aria-controls="k${x}"><span>${l.name}</span>${plus}</button>
+    <div class="faecher-text" id="k${x}"${x ? ' hidden' : ''}><p>${l.kurz}</p><a href="${R}${l.slug}/">Mehr erfahren<span class="nv"> über ${name(l)}</span></a></div></li>`).join('')}</ul>
+  <ul class="weitere">${t.weitere.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p><a href="#anfrage" data-thema="${a}">Beratung anfragen<span class="nv"> zu ${a}</span></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="zahlen-kreise" aria-labelledby="z-t"><div class="r">
+  <h2 id="z-t">Menschen, die für Menschen in Hannover da sind</h2>
+  <ul class="kreise"><li class="z-himmel"><b>55+</b><span>Mitarbeitende</span></li><li class="z-aprikose"><b>110+</b><span>Klientinnen und Klienten</span></li><li class="z-blatt"><b>17+</b><span>Jahre Erfahrung</span></li></ul>
+</div></section>
+
+<section class="ablauf" id="ablauf" aria-labelledby="a-t"><div class="r">
+  <div class="mitte"><h2 id="a-t">So kommen wir zu Ihnen</h2><p>Das Erstgespräch ist unverbindlich. Sie müssen nichts vorbereiten.</p></div>
+  <div class="bogen"><svg viewBox="0 0 1200 260" aria-hidden="true"><path id="bahn" d="M150 236Q600 -100 1050 236"/><path class="gelaufen" pathLength="1" d="M150 236Q600 -100 1050 236"/><circle class="lauf" r="30" cx="150" cy="236"/></svg>
+    <ol>${t.schritte.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>
+</div></section>
+
+<section class="psyche" id="psyche" aria-labelledby="p-t"><div class="psyche-feld">
+  <div class="psyche-text"><h2 id="p-t">Neu bei AURA: ambulante psychiatrische Pflege</h2>
+    <p class="gross">Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
+    <ul>${t.psychePunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul>
+    <p class="wege"><a class="knopf" href="#anfrage" data-thema="${name(L[3])}">Gespräch vereinbaren</a><a href="${R}${L[3].slug}/">Mehr über das Angebot</a></p>${t.maxim}</div>
+  <div class="psyche-bild">${bild(R, 'v2-gespraech', 'Zwei Frauen im Gespräch bei warmem Lampenlicht', '50% 40%', lazy)}</div>
+</div></section>
+
+<section class="stimmen" aria-labelledby="s-t"><div class="r">
+  <div class="mitte"><h2 id="s-t">Das sagen Klienten und Angehörige</h2></div>
+  <ul>${[0, 2, 3].map((n, x) => `<li class="${farben[x]}"><blockquote>${stimmen[n][0]}</blockquote><div>${t.sterne}<p class="quelle">${t.quelle(stimmen[n])}</p></div></li>`).join('')}</ul>
+  <p class="google">Auswahl aus 33 Google-Bewertungen. ${t.google}</p>
+</div></section>
+
+<section class="menschen" id="team" aria-labelledby="t-t"><div class="r">
+  <div class="mitte"><h2 id="t-t">Die Menschen hinter AURA</h2><p>Pflege ist Vertrauenssache. Deshalb sollen Sie wissen, mit wem Sie es zu tun haben.</p></div>
+  <ul>${team.map(([b, n, f, p]) => `<li><span class="kopfbild">${bild(R, b, `Porträt von ${n}`, p, lazy)}</span><h3>${n}</h3><p>${f}</p></li>`).join('')}</ul>
+</div></section>
+
+${anfrageBereich('Erzählen Sie uns, was Sie brauchen', 'Fünf kurze Schritte. Danach meldet sich unser Team persönlich bei Ihnen.')}
+
+<section class="fragen" id="fragen" aria-labelledby="f-t"><div class="r fragen-raster">
+  <h2 id="f-t">Gut zu wissen</h2>
+  <div class="lagen">${fragen.map(([a, b], x) => `<details name="fragen"${x ? '' : ' open'}><summary>${a}${plus}</summary><div><p>${b}</p></div></details>`).join('')}</div>
+</div></section>
+
+<section class="karriere" id="karriere" aria-labelledby="k-t"><div class="karriere-feld">
+  <div><h2 id="k-t">Sie pflegen gern? Dann pflegen Sie mit uns.</h2>
+    <ul class="vorteile">${t.jobPunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul></div>
+  <ul class="jobs">${jobs.map(([a, b]) => `<li><a href="mailto:${firma.mail}?subject=${encodeURIComponent('Bewerbung: ' + a + ', ' + b)}"><span><b>${a}</b>${b}</span><span class="los">Bewerben</span></a></li>`).join('')}</ul>
+</div></section>`, { kopf, fuss }).replace('<script src="main.js"', ['gsap', 'ScrollTrigger'].map(n => `<script src="${R}assets/lib/${n}.min.js" defer></script>`).join('\n') + '\n<script src="main.js"')
