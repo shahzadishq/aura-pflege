@@ -63,7 +63,7 @@ export const v13 = () => t.seite(`
 </section>
 
 <section class="ueber" id="ueber" aria-labelledby="u-t"><div class="r">
-  <h2 id="u-t" class="satz">Ein würdevolles Leben ist keine Selbstverständlichkeit, sondern ein Recht. Dafür sind wir jeden Tag in Hannover unterwegs.</h2>
+  <h2 id="u-t" class="satz">Ein würdevolles Leben ist keine Selbstverständlichkeit, sondern ein Recht. Dafür sind wir jeden Tag in Hannover unterwegs.</h2></div>
   <ul class="kacheln">
     <li class="k k-foto">${bild(R, 'spaziergang', 'Pflegerin hält die Hand eines älteren Herrn, beide lächeln', '55% 30%', lazy)}<div><h3>${t.gruende[0][0]}</h3><p>${t.gruende[0][1]}</p></div></li>
     <li class="k k-jahre"><b><span data-zahl-bis="17">17</span>+</b><p>Jahre Erfahrung in Pflege und Begleitung</p></li>
@@ -71,10 +71,10 @@ export const v13 = () => t.seite(`
     <li class="k k-menschen">${bild(R, 'v2-schule', 'Begleiterin hilft einem Jungen beim Schreiben', '45% 35%', lazy)}<div><b><span data-zahl-bis="110">110</span>+</b><p>Klientinnen und Klienten</p></div></li>
     <li class="k k-preis"><h3>${t.gruende[2][0]}</h3><p>${t.gruende[2][1]}</p></li>
   </ul>
-</div></section>
+</section>
 
 <section class="leistungen" id="leistungen" aria-labelledby="l-t"><div class="r">
-  <div class="kopf-paar"><h2 id="l-t">Hilfe, die zu Ihrem Leben passt</h2><p>Vier Schwerpunkte, ein Team. Wir finden gemeinsam heraus, was Sie brauchen.</p></div>
+  <div class="kopf-paar"><h2 id="l-t">Hilfe, die zu Ihrem Leben passt</h2><p>Vier Schwerpunkte, ein Team. Wir finden gemeinsam heraus, was Sie brauchen.</p></div></div>
   <ol class="stapel">
     ${stapel.map(([l, b, alt, pos, k], x) => `<li style="--i:${x}"><article class="karte ${k}">
       <div class="karte-text">${l.neu ? '<em>Neu bei AURA</em>' : ''}<h3>${l.name}</h3><p>${l.kurz}</p>
@@ -82,10 +82,10 @@ export const v13 = () => t.seite(`
         <div class="karte-fuss">${taste('#anfrage', 'Beratung anfragen', '', `data-thema="${name(l)}"`)}<a href="${R}${l.slug}/">Mehr erfahren<span class="nv"> über ${name(l)}</span></a></div></div>
       <div class="karte-bild">${bild(R, b, alt, pos, lazy)}</div></article></li>`).join('')}
   </ol>
-  <ul class="weitere">${t.weitere.map(([a, b]) => `<li><a href="#anfrage" data-thema="${a}"><h3>${a}</h3><p>${b}</p><i>${pfeil}</i></a></li>`).join('')}</ul>
+  <div class="r"><ul class="weitere">${t.weitere.map(([a, b]) => `<li><a href="#anfrage" data-thema="${a}"><h3>${a}</h3><p>${b}</p><i>${pfeil}</i></a></li>`).join('')}</ul>
 </div></section>
 
-<section class="ablauf" id="ablauf" aria-labelledby="a-t"><div class="r ablauf-raster">
+<section class="ablauf" id="ablauf" aria-labelledby="a-t"><div class="ablauf-raster">
   <div class="ablauf-kopf"><h2 id="a-t">In vier Schritten zu Ihrem festen Team</h2><p>Das Erstgespräch ist unverbindlich. Sie müssen nichts vorbereiten.</p>
     <div class="ablauf-bild">${bild(R, 'v2-beratung', 'Pflegefachkraft berät eine Seniorin am Küchentisch', '50% 35%', lazy)}</div></div>
   <ol class="schritte"><i class="faden" aria-hidden="true"><b></b></i>${t.schritte.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>
@@ -99,9 +99,9 @@ export const v13 = () => t.seite(`
 </div></section>
 
 <section class="menschen" id="team" aria-labelledby="t-t"><div class="r">
-  <div class="kopf-paar"><h2 id="t-t">Die Menschen hinter AURA</h2><p>Pflege ist Vertrauenssache. Deshalb sollen Sie wissen, mit wem Sie es zu tun haben.</p></div>
+  <div class="kopf-paar"><h2 id="t-t">Die Menschen hinter AURA</h2><p>Pflege ist Vertrauenssache. Deshalb sollen Sie wissen, mit wem Sie es zu tun haben.</p></div></div>
   <ul class="leute">${team.map(([b, n, f, p]) => `<li>${bild(R, b, `Porträt von ${n}`, p, lazy)}<div><h3>${n}</h3><p>${f}</p></div></li>`).join('')}</ul>
-</div></section>
+</section>
 
 ${anfrageBereich('Erzählen Sie uns, was Sie brauchen', 'Fünf kurze Schritte. Danach meldet sich unser Team persönlich bei Ihnen.')}
 

@@ -83,7 +83,7 @@ export const v14 = () => t.seite(`
     <ol>${t.schritte.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>
 </div></section>
 
-<section class="psyche" id="psyche" aria-labelledby="p-t"><div class="psyche-feld">
+<section class="psyche" id="psyche" aria-labelledby="p-t"><div class="r psyche-feld">
   <div class="psyche-text"><h2 id="p-t">Neu bei AURA: ambulante psychiatrische Pflege</h2>
     <p class="gross">Wir begleiten Menschen mit psychischer Erkrankung einfühlsam und kompetent, direkt bei ihnen zu Hause in der Region Hannover.</p>
     <ul>${t.psychePunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul>
@@ -109,7 +109,7 @@ ${anfrageBereich('Erzählen Sie uns, was Sie brauchen', 'Fünf kurze Schritte. D
   <dl>${fragen.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div class="frage-mehr"><dt>Ihre Frage ist nicht dabei?</dt><dd>${t.anrufen('knopf')}</dd></div></dl>
 </div></section>
 
-<section class="karriere" id="karriere" aria-labelledby="k-t"><div class="karriere-feld">
+<section class="karriere" id="karriere" aria-labelledby="k-t"><div class="r karriere-feld">
   <div><h2 id="k-t">Sie pflegen gern? Dann pflegen Sie mit uns.</h2>
     <ul class="vorteile">${t.jobPunkte.map(p => `<li>${t.haken}${p}</li>`).join('')}</ul></div>
   <ul class="jobs">${jobs.map(([a, b]) => `<li><a href="mailto:${firma.mail}?subject=${encodeURIComponent('Bewerbung: ' + a + ', ' + b)}"><span><b>${a}</b>${b}</span><span class="los">Bewerben</span></a></li>`).join('')}</ul>
