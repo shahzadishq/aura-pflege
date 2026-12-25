@@ -33,16 +33,19 @@ const kopf = `<header class="kopf"><div class="kopf-zeile">
   <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue">Menü</button>
 </div></header>`
 
-const fuss = `<div class="f-sonne" aria-hidden="true"></div><div class="r">
-  <p class="f-gross">Rufen Sie uns an.</p><a class="f-tel" href="${firma.telHref}">${firma.tel}</a><p class="f-zeit">${firma.zeiten}</p>
-  <div class="f-raster">
-    <div><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" ${lazy}></div>
-    <nav aria-label="Leistungen"><h2>Leistungen</h2><ul>${L.map(l => `<li><a href="${R}${l.slug}/">${l.name}</a></li>`).join('')}</ul></nav>
-    <nav aria-label="AURA"><h2>AURA</h2><ul>${menue.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav>
-    <div><h2>Büro</h2><ul><li><a href="${firma.karte}" rel="noopener">${firma.strasse}<br>${firma.ort}</a></li><li><a href="mailto:${firma.mail}">${firma.mail}</a></li></ul></div>
-  </div>
-  <div class="f-recht"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches">${recht.map(([h, n]) => `<a href="https://aura-pflegedienst.com/${h}/">${n}</a>`).join('')}</nav></div>
-</div>`
+const kontakt = [
+  [icon.telefon, 'Anrufen', `<a href="${firma.telHref}">${firma.tel}</a>`, firma.zeiten],
+  [icon.mail, 'Schreiben', `<a href="mailto:${firma.mail}">${firma.mail}</a>`, 'Wir melden uns bei Ihnen'],
+  [icon.ort, 'Vorbeikommen', `<a href="${firma.karte}" rel="noopener">${firma.strasse}</a>`, firma.ort]
+]
+// Heller Fuß mit gewölbter Oberkante: Kontaktkarten mit Symbolen, unten geht die Sonne hinter der Stadt auf
+const fuss = `<div class="r">
+  <h2 class="f-titel">Wir sind für Sie da.</h2>
+  <ul class="f-karten">${kontakt.map(([i, n, w, z]) => `<li><i>${i}</i><h3>${n}</h3>${w}<p>${z}</p></li>`).join('')}</ul>
+  <nav class="f-links" aria-label="Leistungen">${L.map(l => `<a href="${R}${l.slug}/">${l.name}</a>`).join('')}</nav>
+</div>
+<div class="f-stadt" aria-hidden="true"><i></i><img src="${R}assets/img/haus-stadt.webp" alt="" width="2233" height="329" ${lazy}></div>
+<div class="f-recht"><div class="r"><img src="${R}assets/img/logo.svg" alt="AURA Pflegedienst" width="755" height="282" ${lazy}><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches">${recht.map(([h, n]) => `<a href="https://aura-pflegedienst.com/${h}/">${n}</a>`).join('')}</nav></div></div>`
 
 export const v14 = () => t.seite(`
 <section class="held" id="oben">
@@ -101,9 +104,9 @@ export const v14 = () => t.seite(`
 
 ${anfrageBereich('Erzählen Sie uns, was Sie brauchen', 'Fünf kurze Schritte. Danach meldet sich unser Team persönlich bei Ihnen.')}
 
-<section class="fragen" id="fragen" aria-labelledby="f-t"><div class="r fragen-raster">
-  <h2 id="f-t">Gut zu wissen</h2>
-  <div class="lagen">${fragen.map(([a, b], x) => `<details name="fragen"${x ? '' : ' open'}><summary>${a}${plus}</summary><div><p>${b}</p></div></details>`).join('')}</div>
+<section class="fragen" id="fragen" aria-labelledby="f-t"><div class="r">
+  <div class="mitte"><h2 id="f-t">Häufige Fragen</h2></div>
+  <dl>${fragen.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div class="frage-mehr"><dt>Ihre Frage ist nicht dabei?</dt><dd>${t.anrufen('knopf')}</dd></div></dl>
 </div></section>
 
 <section class="karriere" id="karriere" aria-labelledby="k-t"><div class="karriere-feld">

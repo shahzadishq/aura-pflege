@@ -30,16 +30,24 @@ const kopf = `<header class="kopf"><div class="kopf-zeile">
   <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue"><i></i><i></i><span class="nv">Menü</span></button>
 </div></header>`
 
-const fuss = `<div class="r">
-  <div class="f-ruf"><p>Rufen Sie uns an. Wir hören zu.</p><a href="${firma.telHref}">${firma.tel}</a></div>
+const kontakt = [
+  [icon.telefon, 'Telefon', `<a href="${firma.telHref}">${firma.tel}</a>`],
+  [icon.mail, 'E-Mail', `<a href="mailto:${firma.mail}">${firma.mail}</a>`],
+  [icon.ort, 'Büro', `<a href="${firma.karte}" rel="noopener">${firma.strasse}, ${firma.ort}</a>`],
+  [icon.uhr, 'Bürozeiten', `<span>${firma.zeiten}</span>`]
+]
+// Fuß über die ganze Breite: Straße am Abend, darüber die Telefonnummer, darunter Kontakt mit Symbolen
+const fuss = `<img class="f-bild" src="${R}assets/img/strasse-abend.webp" alt="" width="1536" height="864" ${lazy}>
+<div class="r f-ruf"><p>Rufen Sie uns an. Wir hören zu.</p><a href="${firma.telHref}">${firma.tel}</a></div>
+<div class="f-kontakt"><ul class="r">${kontakt.map(([i, n, w]) => `<li><i>${i}</i><div><small>${n}</small>${w}</div></li>`).join('')}</ul></div>
+<div class="f-grund"><div class="r">
   <div class="f-raster">
     <div><img src="${R}assets/img/logo-weiss.svg" alt="AURA Pflegedienst" width="755" height="282" ${lazy}><p>Pflege, Begleitung und Beratung in Hannover.</p></div>
     <nav aria-label="Leistungen"><h2>Leistungen</h2><ul>${L.map(l => `<li><a href="${R}${l.slug}/">${l.name}</a></li>`).join('')}</ul></nav>
-    <nav aria-label="AURA"><h2>AURA</h2><ul>${menue.slice(1).map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav>
-    <div><h2>Kontakt</h2><ul><li><a href="mailto:${firma.mail}">${firma.mail}</a></li><li><a href="${firma.karte}" rel="noopener">${firma.strasse}, ${firma.ort}</a></li><li>${firma.zeiten}</li></ul></div>
+    <nav aria-label="AURA"><h2>AURA</h2><ul>${[...menue.slice(1), ['#fragen', 'Fragen']].map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav>
   </div>
   <div class="f-recht"><p>© 2026 AURA Pflegedienst GmbH</p><nav aria-label="Rechtliches">${recht.map(([h, n]) => `<a href="https://aura-pflegedienst.com/${h}/">${n}</a>`).join('')}</nav></div>
-</div>`
+</div></div>`
 
 export const v13 = () => t.seite(`
 <section class="held" id="oben">
