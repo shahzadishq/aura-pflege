@@ -40,7 +40,7 @@ $$('[data-vor]').forEach(b => b.addEventListener('click', () => {
 
 if (!ruhe && window.gsap) {
   gsap.registerPlugin(ScrollTrigger, SplitText)
-  const lenis = new Lenis({ anchors: { offset: -79 } })
+  const lenis = new Lenis({ anchors: { offset: -90 } })
   lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(z => lenis.raf(z * 1000)); gsap.ticker.lagSmoothing(0)
 
   // Einstieg: das Bild kommt zur Ruhe, danach die Zeilen
@@ -62,7 +62,7 @@ if (!ruhe && window.gsap) {
   })
   gsap.matchMedia().add('(min-width:56.01rem)', () => {
     const karten = $$('.stapel>li')
-    karten.slice(0, -1).forEach((li, x) => gsap.to($$('.karte-text>*', li), { y: -90, opacity: 0, ease: 'none', scrollTrigger: { trigger: karten[x + 1], start: 'top 80%', end: 'top 25%', scrub: true } }))
+    karten.slice(0, -1).forEach((li, x) => gsap.to($('.karte', li), { scale: .93 + x * .015, ease: 'none', scrollTrigger: { trigger: karten[x + 1], start: 'top 85%', end: 'top 15%', scrub: true } }))
   })
   gsap.from('.faden b', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.schritte', start: 'top 65%', end: 'bottom 65%', scrub: true } })
   gsap.fromTo('.karriere-bild', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.karriere-feld', start: 'top bottom', end: 'bottom bottom', scrub: true } })
