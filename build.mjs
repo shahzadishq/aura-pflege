@@ -12,6 +12,7 @@ import { v8 } from './src/ruhig/v8.mjs'
 import { v9 } from './src/ruhig/v9.mjs'
 import { v10 } from './src/ruhig/v10.mjs'
 import { v11 } from './src/ruhig/v11.mjs'
+import { v16 } from './src/ruhig/v16.mjs'
 import { v15 } from './src/ruhig/v15.mjs'
 import { v14 } from './src/ruhig/v14.mjs'
 import { v13 } from './src/ruhig/v13.mjs'
@@ -44,8 +45,8 @@ writeFileSync(join(out, 'v2/style.css'), lies('src/v2/style.css') + teil(lies('s
 writeFileSync(join(out, 'v2/main.js'), lies('src/v2/main.js') + teil(lies('src/main.js'), '// Formular füllt', '// Leistungen als Panorama') + 'formulare(); trichter()\n')
 
 // Drei ruhige Entwürfe unter /v3/, /v4/ und /v5/
-const neu = ['v3', 'v4', 'v8', 'v9', 'v10', 'v11', 'v13', 'v14', 'v15'] // mit der neuen geführten Anfrage
-for (const [v, seite] of Object.entries({ v3, v4, v5, v6, v7, v8, v9, v10, v11, v13, v14, v15 })) {
+const neu = ['v3', 'v4', 'v8', 'v9', 'v10', 'v11', 'v13', 'v14', 'v15', 'v16'] // mit der neuen geführten Anfrage
+for (const [v, seite] of Object.entries({ v3, v4, v5, v6, v7, v8, v9, v10, v11, v13, v14, v15, v16 })) {
   mkdirSync(join(out, v), { recursive: true })
   writeFileSync(join(out, v, 'style.css'), lies('src/ruhig/basis.css') + (['v8', 'v9'].includes(v) ? lies('src/ruhig/gemeinsam.css') : '') + lies(`src/ruhig/${v}.css`) + (neu.includes(v) ? lies('src/ruhig/anfrage.css') : ''))
   writeFileSync(join(out, v, 'main.js'), (v === 'v3' ? '' : lies('src/ruhig/auftritt.js')) + lies(`src/ruhig/${v}.js`).replace('/*TRICHTER*/', '')+ (['v6', 'v7', 'v8', 'v9'].includes(v) ? lies('src/ruhig/trichter.js') : '') + teil(lies('src/main.js'), 'function formulare()', '// Geführte Anfrage') + 'formulare()\n' + (neu.includes(v) ? lies('src/ruhig/anfrage.js') : ''))
