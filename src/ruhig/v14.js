@@ -33,5 +33,7 @@ else {
     const st = { trigger: '.kreise', start: 'top 92%', end: 'top 35%', scrub: .5 }
     gsap.from('.kreise li:first-child', { xPercent: -28, ease: 'none', scrollTrigger: st }); gsap.from('.kreise li:last-child', { xPercent: 28, ease: 'none', scrollTrigger: st })
   }
+  // Die rechte Spalte der Stimmen zieht beim Scrollen langsam nach oben
+  if (breit) gsap.fromTo('.stimmen ul:last-child', { y: 35 }, { y: -35, ease: 'none', scrollTrigger: { trigger: '.stimmen', start: 'top bottom', end: 'bottom top', scrub: .5 } })
   ScrollTrigger.create({ trigger: '.bogen', start: 'top 80%', end: 'bottom 75%', scrub: .5, onUpdate: s => stelle(s.progress), onRefresh: s => stelle(s.progress) })
 }

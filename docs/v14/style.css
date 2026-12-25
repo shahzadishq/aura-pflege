@@ -132,9 +132,15 @@ main>.psyche{padding:0 var(--rand)}
 .psyche-text{padding:clamp(1.8rem,5vw,5rem)}.psyche h2{font-size:clamp(2.1rem,3.7vw,3.4rem);margin-bottom:1.3rem}.psyche ul{display:grid;gap:.65rem;margin-block:1.7rem}.psyche li,.vorteile li{display:flex;gap:.75rem;font-weight:550}
 .psyche-bild{position:relative;min-height:26rem}.psyche-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.psyche .ansprech a{color:var(--tinte)}
 /* Stimmen */
-.stimmen ul{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(.8rem,1.3vw,1.2rem)}
-.stimmen li{display:flex;flex-direction:column;justify-content:space-between;gap:2.4rem;padding:clamp(1.5rem,2.5vw,2.4rem);border-radius:var(--rund)}.stimmen blockquote{font-weight:600;font-size:clamp(1.25rem,1.75vw,1.55rem);line-height:1.32;letter-spacing:-.02em}.stimmen li:first-child blockquote{font-size:clamp(1.45rem,2.3vw,2.1rem);line-height:1.22}
-.stimmen .sterne svg{fill:var(--tinte)}.stimmen .quelle{margin:0}.stimmen .quelle span{color:inherit}.google{margin-top:1.8rem;text-align:center;color:var(--grau)}
+/* Stimmen als Sprechblasen in zwei versetzten Spalten, links bleibt die Überschrift stehen */
+.stimmen-raster{display:grid;grid-template-columns:1fr 1.12fr 1.12fr;gap:clamp(1.2rem,2.4vw,2.4rem);align-items:start}
+.stimmen-kopf{position:sticky;top:8.5rem;padding-right:1rem}.stimmen-kopf h2{font-size:clamp(2.2rem,3.9vw,3.7rem);text-align:left;text-wrap:balance}.stimmen .sterne svg{fill:var(--sonne)}
+.google{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 1.1rem;margin-top:2rem;color:var(--grau);line-height:1.4}.google b{font-size:4.6rem;line-height:1;letter-spacing:-.05em;color:var(--himmel)}.google a{grid-column:1/-1;justify-self:start;margin-top:1.6rem;padding:.8rem 1.5rem;border:2px solid var(--himmel);border-radius:3rem;color:var(--himmel);font-weight:650;text-decoration:none;transition:background .3s,color .3s}.google a:hover{background:var(--himmel);color:#fff}
+.stimmen ul{display:grid;gap:clamp(2rem,3vw,2.8rem)}.stimmen ul:nth-of-type(1){margin-top:clamp(3rem,6vw,5.5rem)}
+.stimmen blockquote{position:relative;padding:clamp(1.5rem,2.3vw,2.2rem);border-radius:var(--rund);font-weight:600;font-size:clamp(1.25rem,1.6vw,1.45rem);line-height:1.36;letter-spacing:-.015em;text-wrap:pretty}.stimmen .b-orange{font-size:clamp(1.45rem,2.15vw,1.95rem);line-height:1.24;letter-spacing:-.025em}
+.stimmen blockquote::after{content:"";position:absolute;top:calc(100% - 1px);left:2.6rem;width:44px;height:30px;background:inherit;clip-path:path("M0 0H44C40 14 24 27 2 30C11 21 11 9 0 0Z")}
+.b-orange{background:var(--sonne)}.b-blau{background:var(--himmel);color:#fff}.b-gruen{background:var(--blatt-hell)}.b-hellblau{background:#dcebf5}.b-hellorange{background:#ffe3cc}
+.wer{display:flex;align-items:center;gap:.9rem;margin-top:2.3rem}.wer i{display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--himmel);color:#fff;font-style:normal;font-weight:700;font-size:1.2rem}.wer .quelle{margin:0;line-height:1.3}.wer .quelle span{color:var(--grau)}.wer .sterne{margin:0 0 0 auto;gap:.1rem}.wer .sterne svg{width:1.1rem}
 /* Team */
 main>.menschen{padding-top:0}
 .menschen ul{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem clamp(1.2rem,3vw,3rem)}.menschen li{text-align:center}
@@ -174,7 +180,7 @@ h2,.lagen summary,.menschen h3,.bogen h3,.fragen dt{color:var(--himmel)}
 .knopf,.kopf-tel{background:var(--himmel);color:#fff}.kopf nav a:hover{color:#fff}
 .sonne i{background:#fff}.sonne i:nth-child(1){opacity:.12}.sonne i:nth-child(2){opacity:.15}.sonne i:nth-child(3){opacity:.24}
 .plus::before,.plus::after{background:#fff}:is([open],.auf) .plus::before,.faecher .plus::before,.faecher .plus::after,.lagen summary:hover .plus::before,.lagen summary:hover .plus::after{background:var(--tinte)}
-.weitere,.weitere a{color:#fff}.z-himmel{color:#fff}.stimmen .z-himmel .sterne svg{fill:#fff}
+.weitere,.weitere a{color:#fff}.z-himmel{color:#fff}
 .psyche .ansprech,.psyche .ansprech *,.psyche .gross{color:var(--tinte)}
 main .a-seite,main .a-seite :is(.a-intro,.a-tipp),main .a-liste button,main .a-tipp .icon{color:#fff}main .a-seite :is(.a-zahl,.a-tipp,.a-liste [aria-current]){background:rgb(255 255 255/.15)}main .a-liste b{border-color:#fff}main .a-balken i{background:rgb(255 255 255/.3)}main .a-liste [aria-current] b{color:var(--tinte)}main .a-liste .erledigt b{background:#fff;color:var(--himmel)}main .a-liste button:disabled{opacity:.85}
 main>.karriere{color:#fff}.jobs a{color:var(--tinte)}
@@ -183,14 +189,13 @@ main>.karriere{color:#fff}.jobs a{color:var(--tinte)}
 .f-stadt i{background:rgb(255 255 255/.26);box-shadow:0 0 0 clamp(2rem,4vw,4rem) rgb(255 255 255/.15),0 0 0 clamp(4.5rem,9vw,9rem) rgb(255 255 255/.12)}
 :is(.leistungen,.karriere,.a-seite,.z-himmel) :focus-visible{outline-color:#fff}
 
-/* Helle Töne nur an ruhigen Stellen: Psychiatrie, Stimmen, Formularfläche. Das Original bleibt dort als Akzent */
+/* Helle Töne nur an ruhigen Stellen: Psychiatrie, zwei Stimmen, Formularfläche. Das Original bleibt dort als Akzent */
 main>.psyche{background:#e6f0c8}.psyche-bild{box-shadow:0 0 0 clamp(.8rem,1.8vw,1.8rem) var(--blatt-hell)}.psyche h2{color:var(--himmel)}
-.stimmen .z-aprikose{background:#ffe3cc}.stimmen .z-himmel{background:#dcebf5;color:var(--tinte)}.stimmen .z-blatt{background:#e6f0c8}.stimmen .sterne svg,.stimmen .z-himmel .sterne svg{fill:var(--sonne)}
 main>.anfrage-bereich{background:#ffe3cc}.anfrage-bereich .af-kopf h2{color:var(--himmel)}
 
 @media(max-width:70rem){
   .menue-knopf{display:block}.kopf-zeile{flex-wrap:wrap;gap:.7rem}.kopf nav{display:none;order:9;width:100%;gap:0;padding-bottom:.5rem}.kopf nav.offen{display:flex}.kopf-zeile:has(.offen){border-radius:1.8rem}.kopf nav a{border:0;border-top:1px solid #d5e3ed;border-radius:0;padding:.85rem .2rem}
-  .held-rechts{width:13rem}
+  .held-rechts{width:13rem}.stimmen-raster{grid-template-columns:1fr 1fr}.stimmen-kopf{position:static;grid-column:1/-1;padding:0 0 1rem}
 }
 @media(max-width:56rem){
   main>.held{--w:min(88vw,30rem);height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding-top:7.5rem}
@@ -201,10 +206,11 @@ main>.anfrage-bereich{background:#ffe3cc}.anfrage-bereich .af-kopf h2{color:var(
   .fragen dl{grid-template-columns:1fr 1fr}.f-karten{grid-template-columns:1fr}.f-karten li{padding:1.6rem}.hilfe-raster,.psyche-feld,.karriere-feld{grid-template-columns:1fr}.scheibe{width:min(100%,26rem);margin-inline:auto}.lagen details>div{padding-right:0}
   .faecher{flex-direction:column;height:auto}.faecher li{flex:none;height:6.2rem;transition:height .7s var(--sanft)}.faecher .auf{height:27rem}.faecher li:not(.auf)::after{inset:0;background:rgb(12 51 80/.6)}.faecher li:not(.auf) button{flex-direction:row;align-items:center}.faecher li:not(.auf) button span{order:0}
   .faecher .auf button{padding-bottom:11rem}.faecher-text{height:9rem;flex-direction:column;align-items:flex-start;gap:.5rem}
-  .weitere,.stimmen ul{grid-template-columns:1fr}.bogen svg{display:none}.bogen ol{grid-template-columns:1fr 1fr}.menschen ul{grid-template-columns:1fr 1fr}
+  .weitere{grid-template-columns:1fr}.bogen svg{display:none}.bogen ol{grid-template-columns:1fr 1fr}.menschen ul{grid-template-columns:1fr 1fr}
   .psyche-bild{order:-1}
 }
 @media(max-width:38rem){
+  .stimmen-raster{grid-template-columns:1fr;gap:2.4rem}.stimmen ul:nth-of-type(1){margin-top:0}.stimmen li{margin-right:1.6rem}.stimmen ul:nth-of-type(1) li:nth-child(2),.stimmen ul:nth-of-type(2) li:nth-child(2){margin:0 0 0 1.6rem}
   .kreise{flex-direction:column;align-items:center}.kreise li{width:64vw}.kreise li+li{margin:-7vw 0 0}.kreise li:nth-child(2){translate:9vw 0}.kreise li:not(:nth-child(2)){translate:-9vw 0}.kreise b{font-size:4.2rem}
   .bogen ol,.fragen dl{grid-template-columns:1fr}.f-recht .r{flex-direction:column;align-items:flex-start;text-align:left}.menschen ul{gap:2rem 1rem}.menschen h3{font-size:1.15rem}.menschen li p{font-size:1rem;line-height:1.3;hyphens:auto}
   .kopf-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kopf-tel{padding:0;width:3rem;justify-content:center}.marke img{width:7rem}.kopf-zeile{padding-left:1.2rem}.jobs a{padding:1.1rem 1.7rem}.los{white-space:nowrap;hyphens:none}

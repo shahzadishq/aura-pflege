@@ -96,10 +96,9 @@ export const v14 = () => t.seite(`
   <div class="psyche-bild">${bild(R, 'v2-gespraech', 'Zwei Frauen im Gespräch bei warmem Lampenlicht', '50% 40%', lazy)}</div>
 </div></section>
 
-<section class="stimmen" aria-labelledby="s-t"><div class="r">
-  <div class="mitte"><h2 id="s-t">Das sagen Klienten und Angehörige</h2></div>
-  <ul>${[0, 2, 3].map((n, x) => `<li class="${farben[x]}"><blockquote>${stimmen[n][0]}</blockquote><div>${t.sterne}<p class="quelle">${t.quelle(stimmen[n])}</p></div></li>`).join('')}</ul>
-  <p class="google">Auswahl aus 33 Google-Bewertungen. ${t.google}</p>
+<section class="stimmen" aria-labelledby="s-t"><div class="r stimmen-raster">
+  <div class="stimmen-kopf"><h2 id="s-t">Das sagen Klienten und Angehörige</h2><p class="google"><b>33</b><span>Bewertungen bei Google, fünf davon lesen Sie hier.</span>${t.google.replace('Alle Bewertungen bei Google', 'Alle Bewertungen lesen')}</p></div>
+  ${[[[0, 'orange'], [5, 'hellblau']], [[2, 'blau'], [3, 'gruen'], [6, 'hellorange']]].map(spalte => `<ul>${spalte.map(([n, f]) => `<li><blockquote class="b-${f}">${stimmen[n][0]}</blockquote><div class="wer"><i aria-hidden="true">${stimmen[n][1][0]}</i><p class="quelle">${t.quelle(stimmen[n])}</p>${t.sterne}</div></li>`).join('')}</ul>`).join('\n  ')}
 </div></section>
 
 <section class="menschen" id="team" aria-labelledby="t-t"><div class="r">
